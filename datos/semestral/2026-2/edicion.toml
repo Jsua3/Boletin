@@ -3,9 +3,15 @@
 # cuando esté completa. La palabra entre asteriscos de un título sale en letra
 # manuscrita roja. Instrucciones completas: docs/manual-boletin-semestral.md
 #
-# Fuente del contenido: correo de la Coordinación de Proyección Social de Ingeniería
-# del 6 de noviembre de 2026 («📢ACTIVIDADES DE PROYECCIÓN SOCIAL FACULTAD DE
-# INGENIERÍAS Y CIENCIAS BÁSICAS»). Lo que el correo no trae quedó como pendiente.
+# Fuentes del contenido:
+# - correo de la Coordinación de Proyección Social de Ingeniería del 6 de noviembre de 2026
+#   («📢ACTIVIDADES DE PROYECCIÓN SOCIAL FACULTAD DE INGENIERÍAS Y CIENCIAS BÁSICAS»);
+# - indicadores de prácticas de la Coordinación Empresarial (Excel, diciembre de 2026);
+# - noticias y fotos que la Coordinación envió en diciembre: V Encuentro de Egresados,
+#   Encuentro de Proveedores Sostenibles y Diplomado en Sostenibilidad con Urbaser, y
+#   recolección de tapas.
+# El titular y el editorial son una propuesta para que la Coordinación los revise.
+# Lo que no llegó quedó como pendiente.
 
 volumen = 8
 semestre = "2026-2"
@@ -13,32 +19,40 @@ fecha = "Diciembre 2026"
 estado = "borrador"
 
 [portada]
-titular = ""
+titular = "Ecohumboldt, entre las 20 experiencias significativas del país en acción climática"
 foto = "siembra-2026.jpg"
 
 [editorial]
 titulo = "Construyendo *impacto* desde la academia"
-cuerpo = ""
+cuerpo = """
+Cerramos el segundo semestre de 2026 con la certeza de que la ingeniería se demuestra en el territorio. Este boletín reúne lo que estudiantes, docentes, egresados y aliados de la Facultad de Ingenierías y Ciencias Básicas construyeron durante estos meses.
+
+El programa **Ecohumboldt** fue reconocido por el Ministerio de Educación y el IDEAM como una de las 20 experiencias significativas del país en empoderamiento para la acción climática, y obtuvo el segundo lugar del premio Bibo de El Espectador. A esos logros se suman la VII jornada de siembra de árboles, los talleres de huella de carbono, los 39 kilos de tapas recolectados en la universidad y la alianza con Urbaser para llevar la economía circular a los empresarios del departamento.
+
+En las empresas, 129 estudiantes de Ingeniería Industrial y de Ingeniería de Software realizaron su práctica, con indicadores de satisfacción y de impacto por encima de la meta. La ruta de emprendimiento acompañó cuatro emprendimientos, y el V Encuentro de Egresados Humboldt reunió a 28 de nuestros egresados.
+
+Gracias a nuestros docentes, monitores, egresados y empresas aliadas. Seguimos trabajando para que lo que se aprende en la Facultad llegue a donde más se necesita.
+"""
 firma = "Coordinación de Proyección Social"
 
 [[secciones]]
 tipo = "cifras"
 etiqueta = "Cifras"
 titulo = "Proyección social en *cifras*"
-pendiente = "Confirmar con la Coordinación las cifras del semestre (personas sensibilizadas en talleres y eco cápsulas)."
 foto = "ecohumboldt-experiencias-significativas.jpg"
 cifras = [
   { valor = "20", texto = "experiencias significativas del país en empoderamiento para la acción climática; Ecohumboldt es una de ellas (Ministerio de Educación e IDEAM)" },
   { valor = "2.º", texto = "lugar de Ecohumboldt en la categoría Aulas que cuidan del premio Bibo de El Espectador" },
+  { valor = "129", texto = "estudiantes de Ingeniería Industrial y de Software en práctica empresarial este semestre" },
+  { valor = "28", texto = "egresados de Ingeniería Industrial y de Software en el V Encuentro de Egresados Humboldt" },
+  { valor = "39 kg", texto = "de tapas recolectadas en la universidad este año" },
   { valor = "4", texto = "emprendimientos de estudiantes acompañados en la ruta de emprendimiento" },
-  { valor = "4", texto = "proyectos postulados a la convocatoria de proyección social 2027" },
 ]
 
 [[secciones]]
 tipo = "proyectos"
 etiqueta = "Comunidades"
 titulo = "Proyectos que *transforman*"
-pendiente = "Faltan una foto y una descripción corta de cada proyecto en ejecución. Pedir a: Coordinación de Proyección Social."
 
 [[secciones.proyectos]]
 nombre = "Huellas con Bienestar"
@@ -68,13 +82,28 @@ El programa **Ecohumboldt** fue seleccionado por el Ministerio de Educación y e
 Ecohumboldt ocupó además el **segundo lugar** en la categoría Aulas que cuidan del premio Bibo de El Espectador, entre las universidades participantes.
 
 Siguen en ejecución los talleres de huella de carbono con los estudiantes de primer semestre, en la asignatura Cátedra Alexander von Humboldt.
-
-En articulación con la empresa Urbaser se prepara la conferencia «Más allá de los residuos», en la que empresarios del departamento podrán descubrir oportunidades dentro de su cadena de abastecimiento para mejorar sus prácticas ambientales y tener modelos productivos más sostenibles.
 """
 fotos = [
   { archivo = "taller-huella-carbono.jpg", pie = "Taller de huella de carbono en la Cátedra Alexander von Humboldt" },
   { archivo = "ecohumboldt-experiencias-significativas.jpg", pie = "Ecohumboldt entre las 20 experiencias significativas (MinEducación e IDEAM)" },
   { archivo = "premio-bibo.jpg", pie = "Reconocimiento Bibo 2026 de El Espectador" },
+]
+
+[[secciones]]
+tipo = "texto"
+etiqueta = "Sostenibilidad"
+titulo = "Sostenibilidad en *acción*"
+cuerpo = """
+En articulación con la empresa **Urbaser**, el 18 de noviembre se realizó la segunda sesión del **Encuentro de Proveedores Sostenibles**, con la conferencia «Más allá de los residuos. Economía circular y green logistics: oportunidades para transformar la competitividad empresarial», a cargo de la docente Mónica María Vásquez Arias. Asistieron **10 representantes de empresas**, que conocieron oportunidades dentro de su cadena de abastecimiento para mejorar sus prácticas ambientales y tener modelos productivos más sostenibles.
+
+También en articulación con Urbaser, la Facultad acompañó el **Diplomado en Sostenibilidad** y su ceremonia de clausura.
+
+Y en casa: este año se recolectaron **39 kilos de tapas** en la universidad.
+"""
+fotos = [
+  { archivo = "encuentro-proveedores-sostenibles.jpg", pie = "Conferencia «Más allá de los residuos» en el Encuentro de Proveedores Sostenibles, 18 de noviembre" },
+  { archivo = "clausura-diplomado-sostenibilidad.jpg", pie = "Clausura del Diplomado en Sostenibilidad, en articulación con Urbaser" },
+  { archivo = "recoleccion-tapas.jpg", pie = "Recolección de tapas en la universidad" },
 ]
 
 [[secciones]]
@@ -108,16 +137,99 @@ fotos = [
 ]
 
 [[secciones]]
-tipo = "imagen"
+tipo = "sistema"
 etiqueta = "Sistema"
 titulo = "Sistema de *proyección social*"
-pendiente = "Falta la infografía del sistema de proyección social de la Facultad. Pedir a: Coordinación de Proyección Social."
+# El contenido de la infografía del Vol. 7 (página 7): el sistema no cambió en 2026-2.
+# Iconos disponibles: diana, enlace, personas, grafica, hoja, chip, arbol, bombillo, libro,
+# egresado, lupa, lista, caja, barras, medalla.
+objetivo = "Fortalecer la relación universidad–sociedad mediante estrategias de proyección social que integren ingeniería y ciencias básicas para generar soluciones sostenibles, innovadoras y con impacto territorial, alineadas con los ODS y el Plan de Desarrollo Institucional."
+pdi = [
+  { nombre = "Línea PDI", texto = "Fortalecimiento académico: Proyección Social", icono = "diana" },
+  { nombre = "Programa PDI", texto = "Relacionamiento con el sector externo", icono = "enlace" },
+  { nombre = "Proyecto PDI", texto = "Generación de programas de impacto social con la comunidad, articulados a los ODS y a la misión institucional", icono = "personas" },
+]
+sublineas = [
+  { nombre = "Ingeniería para el Desarrollo Sostenible y el Territorio", icono = "arbol" },
+  { nombre = "Innovación, Transformación Digital y Productividad Organizacional", icono = "bombillo" },
+  { nombre = "Articulación Académica y Proyección Formativa", icono = "libro" },
+  { nombre = "Red de Egresados y Vinculación Profesional", icono = "egresado" },
+]
+metodologia = { nombre = "Investigación–participación", texto = "Enfoque colaborativo que integra conocimiento académico y saberes del entorno para generar soluciones con impacto social.", icono = "lupa" }
+teoria_del_cambio = [
+  { nombre = "Insumos", icono = "lista" },
+  { nombre = "Actividades", icono = "personas" },
+  { nombre = "Productos", icono = "caja" },
+  { nombre = "Resultados", icono = "barras" },
+  { nombre = "Impactos", icono = "diana" },
+]
+evaluacion = "Evaluación continua para mejorar la calidad y el impacto."
+
+[[secciones.ejes]]
+numero = "2"
+nombre = "Desarrollo productivo, empresarial y economía solidaria"
+icono = "grafica"
+lineas = [{ codigo = "2.1", nombre = "Fortalecimiento empresarial y emprendimiento" }]
+
+[[secciones.ejes]]
+numero = "3"
+nombre = "Sostenibilidad ambiental y desarrollo territorial"
+icono = "hoja"
+lineas = [
+  { codigo = "3.1", nombre = "Gestión ambiental y educación ecológica" },
+  { codigo = "3.3", nombre = "Desarrollo territorial sostenible" },
+]
+
+[[secciones.ejes]]
+numero = "4"
+nombre = "Innovación, ciencia, tecnología y transformación digital"
+icono = "chip"
+lineas = [
+  { codigo = "4.1", nombre = "Innovación social y productiva" },
+  { codigo = "4.3", nombre = "Transformación digital y uso de TIC para el desarrollo" },
+]
+
+[[secciones.productos]]
+nombre = "Gestión y reconocimiento"
+icono = "medalla"
+items = [
+  "Proyectos en convocatorias internas y externas",
+  "Productos de apropiación social del conocimiento",
+  "Reconocimiento del sector externo",
+]
+
+[[secciones.productos]]
+nombre = "Impacto y calidad"
+icono = "barras"
+items = ["Indicadores de calidad", "Cobertura", "Eficacia", "Eficiencia", "Impacto"]
 
 [[secciones]]
 tipo = "comparativo"
 etiqueta = "Prácticas empresariales"
 titulo = "Indicadores de *prácticas*"
-pendiente = "Faltan los indicadores de prácticas de 2026-2 y de 2025-2, por programa. Pedir a: Coordinación de Prácticas Empresariales."
+periodo_anterior = "2025-2"
+periodo_actual = "2026-2"
+meta = 80
+
+# Fuente: «INDICADORES PRÁCTICAS FACULTAD DE INGENIERIAS.xlsx», Coordinación Empresarial.
+# Ingeniería Civil no tiene datos de 2026-2 en ese archivo.
+[[secciones.grupos]]
+nombre = "Ingeniería Industrial"
+indicadores = [
+  { nombre = "Satisfacción de los estudiantes con los escenarios de práctica", anterior = 96.0, actual = 92.0 },
+  { nombre = "Satisfacción de las empresas con los estudiantes en práctica", anterior = 96.0, actual = 94.0 },
+  { nombre = "Empresas que encontraron un impacto con la práctica", anterior = 94.0, actual = 100.0 },
+  { nombre = "Proyectos de práctica implementados", anterior = 92.0, actual = 94.4 },
+]
+
+[[secciones.grupos]]
+nombre = "Ingeniería de Software"
+indicadores = [
+  { nombre = "Satisfacción de los estudiantes con los escenarios de práctica", anterior = 88.0, actual = 92.0 },
+  { nombre = "Satisfacción de las empresas con los estudiantes en práctica", anterior = 94.0, actual = 94.0 },
+  { nombre = "Empresas que encontraron un impacto con la práctica", anterior = 94.0, actual = 100.0 },
+  { nombre = "Proyectos de práctica implementados", anterior = 92.0, actual = 94.0 },
+]
 
 [[secciones]]
 tipo = "proyectos"
@@ -154,7 +266,14 @@ descripcion = "Postulado a la convocatoria de proyectos de proyección social, v
 tipo = "texto"
 etiqueta = "Egresados"
 titulo = "Vinculación de *egresados*"
-pendiente = "Falta cuántos egresados se vincularon con Team Teaching en 2026-2 y en qué asignaturas. Pedir a: Coordinación de Proyección Social."
+cuerpo = """
+El 12 de noviembre se realizó el **V Encuentro de Egresados Humboldt**, con la participación de **28 egresados** de nuestros programas de Ingeniería Industrial e Ingeniería de Software.
+
+Durante el encuentro, el egresado **Santiago Jaramillo López** obtuvo un reconocimiento en la categoría de emprendimiento.
+"""
+fotos = [
+  { archivo = "encuentro-egresados.jpg", pie = "V Encuentro de Egresados Humboldt, 12 de noviembre de 2026" },
+]
 
 [[secciones]]
 tipo = "cifras"
