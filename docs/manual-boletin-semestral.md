@@ -102,7 +102,7 @@ tienen estos campos:
 
 No se puede escribir HTML: el programa lo muestra tal cual, como texto.
 
-**Los seis tipos de sección**, cada uno con un ejemplo:
+**Los siete tipos de sección**, cada uno con un ejemplo:
 
 `texto`: un texto con fotos. La primera foto va grande arriba; las otras dos, abajo, con su pie.
 
@@ -201,6 +201,38 @@ titulo = "Sistema de *proyección social*"
 archivo = "sistema.png"
 descripcion = "Ejes, líneas y productos del sistema de proyección social de la Facultad"
 ```
+
+`sistema`: la infografía del sistema de proyección social, dibujada con el diseño del boletín.
+Todo va como texto; cada bloque sale solo si se llena. Basta copiarlo de la edición anterior y
+cambiar lo que haya cambiado. El ejemplo completo está en `datos/semestral/2026-2/edicion.toml`.
+
+```toml
+[[secciones]]
+tipo = "sistema"
+etiqueta = "Sistema"
+titulo = "Sistema de *proyección social*"
+objetivo = "Fortalecer la relación universidad–sociedad mediante…"
+pdi = [{ nombre = "Línea PDI", texto = "Fortalecimiento académico: Proyección Social", icono = "diana" }]
+sublineas = [{ nombre = "Red de Egresados y Vinculación Profesional", icono = "egresado" }]
+metodologia = { nombre = "Investigación–participación", texto = "Enfoque colaborativo…", icono = "lupa" }
+teoria_del_cambio = ["Insumos", "Actividades", "Productos", "Resultados", "Impactos"]
+evaluacion = "Evaluación continua para mejorar la calidad y el impacto."
+
+[[secciones.ejes]]
+numero = "3"
+nombre = "Sostenibilidad ambiental y desarrollo territorial"
+icono = "hoja"
+lineas = [{ codigo = "3.1", nombre = "Gestión ambiental y educación ecológica" }]
+
+[[secciones.productos]]
+nombre = "Impacto y calidad"
+icono = "barras"
+items = ["Indicadores de calidad", "Cobertura"]
+```
+
+Los iconos se eligen por su nombre: `diana`, `enlace`, `personas`, `grafica`, `hoja`, `chip`,
+`arbol`, `bombillo`, `libro`, `egresado`, `lupa`, `lista`, `caja`, `barras` y `medalla`. Son
+opcionales; un eje sin icono muestra su número.
 
 **Las fotos**
 
@@ -305,7 +337,7 @@ ediciones anteriores.
 |---|---|
 | `edicion.toml, línea N: no es un TOML válido (...)` | Hay un error de escritura en esa línea: casi siempre una comilla sin cerrar o una coma de más. |
 | `Hay errores en edicion.toml:` seguido de `Sección N («...»), campo ...` | Ve a esa sección y corrige el campo que nombra; el mensaje dice qué esperaba. |
-| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen` | El `tipo` está mal escrito. Usa uno de los seis. |
+| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen, sistema` | El `tipo` está mal escrito. Usa uno de los siete. |
 | `este campo no existe (¿está bien escrito?)` | Ese nombre de campo tiene un error de dedo, o el campo no es de ese tipo de sección. |
 | `vale 101.0 y debe ser como máximo 100.0` | Los valores del comparativo van de 0 a 100. |
 | `el enlace del video debe empezar con https://` | Copia el enlace completo desde el navegador. |

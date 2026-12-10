@@ -1,7 +1,7 @@
 """El HTML del boletín: el mismo documento sirve para la web y para el PDF."""
 
 import pytest
-from conftest import leer_datos
+from conftest import SISTEMA, edicion_con_sistema, leer_datos
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from boletin_semestral.edicion import cargar
@@ -207,3 +207,43 @@ def test_las_secciones_de_texto_alternan_el_lado(carpeta_edicion):
 
     clases = [seccion.attributes["class"].split() for seccion in html.css(".seccion--texto")]
     assert ["seccion--invertida" in c for c in clases] == [False, True, False]
+
+
+def test_sistema_dibuja_cada_bloque(carpeta_edicion):
+    html = HTMLParser(renderizar(edicion_con_sistema(carpeta_edicion), Modo.FINAL))
+
+    seccion = html.css_first("#seccion-07.seccion--sistema")
+    assert "universidad–sociedad" in seccion.css_first(".sistema__objetivo").text()
+    assert len(seccion.css(".sistema__paso")) == 3
+    assert len(seccion.css(".sistema__eje")) == 3
+    codigos = [b.text() for b in seccion.css(".sistema__lineas b")]
+    assert codigos == ["2.1", "3.1", "3.3", "4.1", "4.3"]
+    assert len(seccion.css(".sistema__sublineas li")) == 4
+    pasos = [li.text(strip=True) for li in seccion.css(".sistema__cambio li")]
+    assert pasos == ["Insumos", "Actividades", "Productos", "Resultados", "Impactos"]
+    assert len(seccion.css(".sistema__producto")) == 2
+    iconos = seccion.css("svg.icono")
+    assert len(iconos) == 19  # los 18 que pide el TOML y el del objetivo
+    assert all(svg.attributes.get("aria-hidden") == "true" for svg in iconos)
+
+
+def test_sistema_vacio_no_dibuja_bloques(carpeta_edicion):
+    vacio = {"tipo": "sistema", "etiqueta": "Sistema", "titulo": "Sistema de *proyección social*"}
+
+    html = HTMLParser(renderizar(edicion_con_sistema(carpeta_edicion, vacio), Modo.BORRADOR))
+
+    seccion = html.css_first("#seccion-07")
+    assert seccion.css(".pendiente")
+    bloques = (".sistema__objetivo", ".sistema__pdi", ".sistema__ejes", ".sistema__sublineas")
+    for bloque in (*bloques, ".sistema__metodo", ".sistema__productos"):
+        assert seccion.css_first(bloque) is None, bloque
+
+
+def test_sistema_escapa_el_texto(carpeta_edicion):
+    sucio = dict(SISTEMA, objetivo="A & B <script>x</script>", sublineas=["<b>uno</b>"])
+
+    crudo = renderizar(edicion_con_sistema(carpeta_edicion, sucio), Modo.FINAL)
+
+    assert "<script>x" not in crudo
+    assert "A &amp; B &lt;script&gt;" in crudo
+    assert "&lt;b&gt;uno&lt;/b&gt;" in crudo

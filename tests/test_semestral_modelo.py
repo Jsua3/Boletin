@@ -1,9 +1,11 @@
 """El modelo de la edición: qué archivo es válido y qué cuenta como pendiente."""
 
 import pytest
-from conftest import leer_datos
+import tomli_w
+from conftest import SISTEMA, edicion_con_sistema, leer_datos
 from pydantic import ValidationError
 
+from boletin_semestral.edicion import ErrorEdicion, cargar
 from boletin_semestral.modelo import Edicion, antetitulo, fotos_nombradas, pendientes
 
 
@@ -105,3 +107,45 @@ def test_fotos_nombradas_sin_repetir_en_orden(carpeta_edicion):
     edicion = _edicion(carpeta_edicion)
 
     assert fotos_nombradas(edicion) == ["portada.jpg", "siembra.jpg", "taller.jpg", "sistema.png"]
+
+
+def test_sistema_valido_no_tiene_pendientes(carpeta_edicion):
+    edicion = edicion_con_sistema(carpeta_edicion)
+
+    assert edicion.secciones[-1].tipo == "sistema"
+    assert pendientes(edicion) == []
+
+
+def test_sistema_sin_ejes_queda_pendiente(carpeta_edicion):
+    edicion = edicion_con_sistema(carpeta_edicion, dict(SISTEMA, ejes=[]))
+
+    lugares = [p.lugar for p in pendientes(edicion)]
+    assert lugares == ["07 · Sistema — Sistema de *proyección social*"]
+
+
+def test_sistema_acepta_textos_o_fichas(carpeta_edicion):
+    sistema = dict(
+        SISTEMA,
+        sublineas=["Una", {"nombre": "Dos", "icono": "libro"}],
+        teoria_del_cambio=["Insumos", "Impactos"],
+    )
+
+    seccion = edicion_con_sistema(carpeta_edicion, sistema).secciones[-1]
+
+    assert [(s.nombre, s.icono) for s in seccion.sublineas] == [("Una", None), ("Dos", "libro")]
+    assert [p.nombre for p in seccion.teoria_del_cambio] == ["Insumos", "Impactos"]
+
+
+def test_icono_desconocido_dice_los_validos(carpeta_edicion):
+    datos = leer_datos(carpeta_edicion)
+    metodologia = dict(SISTEMA["metodologia"], icono="lupita")
+    datos["secciones"].append(dict(SISTEMA, metodologia=metodologia))
+    (carpeta_edicion / "edicion.toml").write_text(tomli_w.dumps(datos), encoding="utf-8")
+
+    with pytest.raises(ErrorEdicion) as error:
+        cargar(carpeta_edicion)
+
+    mensaje = str(error.value)
+    assert "icono" in mensaje
+    assert "lupita" in mensaje
+    assert "diana" in mensaje

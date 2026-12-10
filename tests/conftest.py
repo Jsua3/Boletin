@@ -165,3 +165,110 @@ def navegador() -> Iterator[Browser]:
             pytest.skip("Chromium no disponible (BOLETIN_CHROMIUM o playwright install)")
         yield navegador
         navegador.close()
+
+
+# El apartado «Sistema de proyección social» del Vol. 8, con un icono en cada ficha.
+SISTEMA = {
+    "tipo": "sistema",
+    "etiqueta": "Sistema",
+    "titulo": "Sistema de *proyección social*",
+    "objetivo": (
+        "Fortalecer la relación universidad–sociedad mediante estrategias de proyección social "
+        "que integren ingeniería y ciencias básicas para generar soluciones sostenibles, "
+        "innovadoras y con impacto territorial, alineadas con los ODS y el Plan de Desarrollo "
+        "Institucional."
+    ),
+    "pdi": [
+        {
+            "nombre": "Línea PDI",
+            "texto": "Fortalecimiento académico: Proyección Social",
+            "icono": "diana",
+        },
+        {
+            "nombre": "Programa PDI",
+            "texto": "Relacionamiento con el sector externo",
+            "icono": "enlace",
+        },
+        {
+            "nombre": "Proyecto PDI",
+            "texto": "Generación de programas de impacto social con la comunidad, articulados "
+            "a los ODS y a la misión institucional",
+            "icono": "personas",
+        },
+    ],
+    "ejes": [
+        {
+            "numero": "2",
+            "nombre": "Desarrollo productivo, empresarial y economía solidaria",
+            "icono": "grafica",
+            "lineas": [{"codigo": "2.1", "nombre": "Fortalecimiento empresarial y emprendimiento"}],
+        },
+        {
+            "numero": "3",
+            "nombre": "Sostenibilidad ambiental y desarrollo territorial",
+            "icono": "hoja",
+            "lineas": [
+                {"codigo": "3.1", "nombre": "Gestión ambiental y educación ecológica"},
+                {"codigo": "3.3", "nombre": "Desarrollo territorial sostenible"},
+            ],
+        },
+        {
+            "numero": "4",
+            "nombre": "Innovación, ciencia, tecnología y transformación digital",
+            "icono": "chip",
+            "lineas": [
+                {"codigo": "4.1", "nombre": "Innovación social y productiva"},
+                {
+                    "codigo": "4.3",
+                    "nombre": "Transformación digital y uso de TIC para el desarrollo",
+                },
+            ],
+        },
+    ],
+    "sublineas": [
+        {"nombre": "Ingeniería para el Desarrollo Sostenible y el Territorio", "icono": "arbol"},
+        {
+            "nombre": "Innovación, Transformación Digital y Productividad Organizacional",
+            "icono": "bombillo",
+        },
+        {"nombre": "Articulación Académica y Proyección Formativa", "icono": "libro"},
+        {"nombre": "Red de Egresados y Vinculación Profesional", "icono": "egresado"},
+    ],
+    "metodologia": {
+        "nombre": "Investigación–participación",
+        "texto": "Enfoque colaborativo que integra conocimiento académico y saberes del entorno "
+        "para generar soluciones con impacto social.",
+        "icono": "lupa",
+    },
+    "teoria_del_cambio": [
+        {"nombre": "Insumos", "icono": "lista"},
+        {"nombre": "Actividades", "icono": "personas"},
+        {"nombre": "Productos", "icono": "caja"},
+        {"nombre": "Resultados", "icono": "barras"},
+        {"nombre": "Impactos", "icono": "diana"},
+    ],
+    "evaluacion": "Evaluación continua para mejorar la calidad y el impacto.",
+    "productos": [
+        {
+            "nombre": "Gestión y reconocimiento",
+            "icono": "medalla",
+            "items": [
+                "Proyectos en convocatorias internas y externas",
+                "Productos de apropiación social del conocimiento",
+                "Reconocimiento del sector externo",
+            ],
+        },
+        {
+            "nombre": "Impacto y calidad",
+            "icono": "barras",
+            "items": ["Indicadores de calidad", "Cobertura", "Eficacia", "Eficiencia", "Impacto"],
+        },
+    ],
+}
+
+
+def edicion_con_sistema(carpeta_edicion: Path, sistema: dict | None = None) -> Edicion:
+    """La edición de prueba con el apartado del sistema al final (queda como el 07)."""
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"].append(SISTEMA if sistema is None else sistema)
+    return Edicion.model_validate(datos)

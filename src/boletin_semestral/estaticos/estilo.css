@@ -554,3 +554,198 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   .con-movimiento .cifra { opacity: 1; transform: none; transition: none; }
   .cifra, .proyecto, .indicador, figure, .video { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   Apartado «Sistema de proyección social» (tipo `sistema`)
+   Las reglas base sirven para imprimir (A4) y para pantallas de 700 px o más;
+   el celular reorganiza todo en una columna. Diseño aprobado en la maqueta v2:
+   docs/superpowers/specs/2026-12-09-infografia-sistema-design.md
+   ========================================================================== */
+.sistema { display: grid; gap: 38px; }
+.sistema__rotulo {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
+  font: 700 .75rem/1.4 var(--texto-base); letter-spacing: .16em; text-transform: uppercase; color: var(--azul);
+}
+.sistema__rotulo::after { content: ""; flex: 1 0 24px; height: 1px; background: var(--linea); }
+.sistema__subtitulo { margin: 0; font: 700 1.05rem/1.3 var(--texto-base); color: var(--azul); }
+
+/* Iconos: trazo, del color del texto que los rodea. */
+.icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sistema__icono {
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%;
+  background: #e3ebf5; color: var(--azul);
+}
+.sistema__icono--lleno { background: var(--azul); color: #fff; }
+
+/* Objetivo general: tarjeta azul */
+.sistema__objetivo {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 26px;
+  align-items: center; padding: 30px 34px; border-radius: 16px; background: var(--azul); color: #fff;
+}
+.sistema__objetivo::before, .sistema__objetivo::after {
+  content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(157, 183, 214, .22); pointer-events: none;
+}
+.sistema__objetivo::before { width: 260px; height: 260px; right: -70px; top: -110px; }
+.sistema__objetivo::after { width: 170px; height: 170px; right: -25px; top: -65px; border-color: rgba(157, 183, 214, .16); }
+.sistema__objetivo .sistema__icono { width: 72px; height: 72px; background: rgba(255, 255, 255, .1); color: #fff; }
+.sistema__objetivo .icono { width: 38px; height: 38px; stroke-width: 1.6; }
+.sistema__objetivo b {
+  display: block; margin-bottom: 8px; font: 700 .75rem/1 var(--texto-base); letter-spacing: .16em; text-transform: uppercase; color: #ffb3b8;
+}
+.sistema__objetivo p { position: relative; margin: 0; max-width: 64ch; font: 600 1.16rem/1.5 var(--texto-base); }
+
+/* Articulación con el PDI */
+.sistema__pdi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px; margin: 0; padding: 0; list-style: none; }
+.sistema__paso { position: relative; padding: 22px 22px 24px; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; }
+.sistema__paso .sistema__icono { margin-bottom: 16px; }
+.sistema__paso + .sistema__paso::before {
+  content: ""; position: absolute; left: -26px; top: 46px; width: 12px; height: 12px;
+  border-top: 2.5px solid var(--rojo); border-right: 2.5px solid var(--rojo); transform: translateY(-50%) rotate(45deg);
+}
+.sistema__paso b { display: block; font: 700 .75rem/1 var(--texto-base); letter-spacing: .14em; text-transform: uppercase; color: var(--rojo); }
+.sistema__paso-texto { display: block; margin-top: 9px; font: 600 1.02rem/1.4 var(--texto-base); color: var(--azul); }
+
+/* Ejes y sus líneas */
+.sistema__ejes { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linea); }
+.sistema__eje {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px 24px;
+  align-items: start; padding: 20px 0; border-bottom: 1px solid var(--linea);
+}
+.sistema__eje .sistema__icono { width: 56px; height: 56px; border-radius: 16px; }
+.sistema__eje .icono { width: 28px; height: 28px; }
+.sistema__eje-cab b { display: block; margin: 3px 0 6px; font: 700 .75rem/1 var(--texto-base); letter-spacing: .14em; text-transform: uppercase; color: var(--rojo); }
+.sistema__eje-cab span { display: block; font: 700 1.05rem/1.35 var(--texto-base); color: var(--azul); }
+.sistema__lineas { display: grid; gap: 10px; margin: 0; padding: 4px 0 0; list-style: none; }
+.sistema__lineas li { display: flex; align-items: baseline; gap: 12px; font-size: .95rem; line-height: 1.4; }
+.sistema__lineas b {
+  flex: none; min-width: 2.9em; padding: 2px 6px; border-radius: 6px; background: #fbe9ea; text-align: center;
+  font: 700 .8rem/1.4 var(--texto-base); color: var(--rojo);
+}
+
+/* Sublíneas */
+.sistema__sublineas {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  margin: 0; padding: 0; list-style: none; counter-reset: sublinea;
+}
+.sistema__sublineas li {
+  position: relative; overflow: hidden; counter-increment: sublinea; padding: 20px 18px 22px;
+  background: var(--papel); border: 1px solid var(--linea); border-radius: 14px;
+  font: 600 .95rem/1.35 var(--texto-base); color: var(--azul);
+}
+.sistema__sublineas li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--azul); }
+.sistema__sublineas li::after {
+  content: counter(sublinea, decimal-leading-zero); position: absolute; right: 16px; top: 18px;
+  font: 400 1.45rem/1 var(--manuscrita); color: var(--rojo);
+}
+.sistema__sublineas .sistema__icono { margin-bottom: 14px; }
+
+/* Metodología y evaluación */
+.sistema__metodo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 22px; align-items: stretch; }
+.sistema__tarjeta { padding: 22px; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; }
+.sistema__tarjeta-cab { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.sistema__enfoque p { margin: 0; font-size: .95rem; line-height: 1.55; }
+.sistema__cambio ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 6px 0 0; padding: 0; list-style: none; }
+.sistema__cambio li {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  font: 600 .84rem/1.2 var(--texto-base); color: var(--azul);
+}
+.sistema__cambio li + li::before {
+  content: ""; position: absolute; left: -6px; top: 24px; width: 9px; height: 9px;
+  border-top: 2px solid var(--azul-claro); border-right: 2px solid var(--azul-claro); transform: translate(-50%, -50%) rotate(45deg);
+}
+.sistema__cambio .sistema__icono { background: var(--papel); border: 2px solid var(--azul); }
+.sistema__cambio li:last-child .sistema__icono { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.sistema__evaluacion { margin: 16px 0 0; font-size: .85rem; color: var(--texto-suave); text-align: center; }
+
+/* Productos */
+.sistema__productos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.sistema__producto ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sistema__producto li {
+  padding: 7px 13px; border-radius: 999px; background: #e3ebf5;
+  font: 600 .85rem/1.25 var(--texto-base); color: var(--azul);
+}
+
+/* Celular: una columna, y las cadenas pasan a ser verticales. */
+@media screen and (max-width: 699px) {
+  .sistema { gap: 32px; }
+  .sistema__objetivo { grid-template-columns: 1fr; gap: 16px; padding: 24px 22px; }
+  .sistema__objetivo .sistema__icono { width: 58px; height: 58px; }
+  .sistema__objetivo .icono { width: 30px; height: 30px; }
+  .sistema__objetivo p { font-size: 1.06rem; }
+  .sistema__pdi { grid-template-columns: 1fr; gap: 32px; }
+  .sistema__paso { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-content: start; column-gap: 16px; padding: 18px; }
+  .sistema__paso .sistema__icono { grid-row: span 2; margin: 0; }
+  .sistema__paso-texto { margin-top: 6px; }
+  .sistema__paso + .sistema__paso::before { left: 42px; top: -21px; transform: translateX(-50%) rotate(135deg); }
+  .sistema__eje { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; }
+  .sistema__eje .sistema__icono { width: 48px; height: 48px; border-radius: 14px; }
+  .sistema__lineas { grid-column: 2; }
+  .sistema__sublineas { grid-template-columns: 1fr; gap: 12px; }
+  .sistema__sublineas li { display: flex; align-items: center; gap: 14px; padding: 16px 46px 16px 16px; }
+  .sistema__sublineas .sistema__icono { margin: 0; }
+  .sistema__sublineas li::after { top: 50%; transform: translateY(-50%); }
+  .sistema__metodo, .sistema__productos { grid-template-columns: 1fr; }
+  .sistema__cambio ol { grid-template-columns: 1fr; gap: 12px; }
+  .sistema__cambio li { flex-direction: row; gap: 14px; text-align: left; }
+  .sistema__cambio li + li::before { left: 23px; top: -12px; width: 2px; height: 12px; border: 0; background: var(--azul-claro); transform: none; }
+  .sistema__evaluacion { text-align: left; }
+}
+
+/* Impresión: todo en una hoja A4. */
+@media print {
+  .sistema { gap: 14px; }
+  .sistema__rotulo { margin-bottom: 7px; }
+  .sistema__icono { width: 34px; height: 34px; }
+  .icono { width: 19px; height: 19px; }
+  .sistema__objetivo { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 14px 20px; border-radius: 12px; }
+  .sistema__objetivo .sistema__icono { width: 48px; height: 48px; }
+  .sistema__objetivo .icono { width: 26px; height: 26px; }
+  .sistema__objetivo b { margin-bottom: 5px; }
+  .sistema__objetivo p { font-size: .92rem; line-height: 1.42; }
+  .sistema__pdi { gap: 26px; }
+  .sistema__paso { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-content: start; column-gap: 10px; padding: 10px 12px 11px; border-radius: 10px; }
+  .sistema__paso .sistema__icono { grid-row: span 2; margin: 0; }
+  .sistema__paso-texto { margin-top: 4px; font-size: .86rem; line-height: 1.3; }
+  .sistema__paso + .sistema__paso::before { left: -19px; top: 27px; }
+  .sistema__eje { grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1.25fr); padding: 6px 0; gap: 3px 16px; }
+  .sistema__eje .sistema__icono { width: 36px; height: 36px; border-radius: 10px; }
+  .sistema__eje .icono { width: 20px; height: 20px; }
+  .sistema__eje-cab b { margin: 1px 0 3px; }
+  .sistema__eje-cab span { font-size: .9rem; }
+  .sistema__lineas { gap: 3px; padding-top: 1px; }
+  .sistema__lineas li { font-size: .85rem; }
+  .sistema__sublineas { gap: 10px; }
+  .sistema__sublineas li { display: flex; align-items: center; gap: 9px; padding: 10px 10px 10px; font-size: .8rem; line-height: 1.28; border-radius: 10px; }
+  .sistema__sublineas .sistema__icono { margin: 0; }
+  .sistema__sublineas li::after { top: 6px; right: 8px; font-size: .95rem; }
+  .sistema__metodo { gap: 14px; }
+  .sistema__tarjeta { padding: 10px 13px; border-radius: 10px; }
+  .sistema__tarjeta-cab { gap: 10px; margin-bottom: 5px; }
+  .sistema__subtitulo { font-size: .92rem; }
+  .sistema__enfoque p { font-size: .84rem; line-height: 1.4; }
+  .sistema__cambio li { gap: 5px; font-size: .76rem; }
+  .sistema__cambio li + li::before { top: 17px; }
+  .sistema__evaluacion { margin-top: 6px; font-size: .76rem; }
+  .sistema__productos { gap: 14px; }
+  .sistema__producto ul { gap: 5px; }
+  .sistema__producto li { padding: 3px 9px; font-size: .74rem; }
+  .sistema { gap: 11px; }
+  .sistema__rotulo { margin-bottom: 6px; }
+  .sistema__objetivo { padding: 11px 18px; }
+  .sistema__objetivo p { font-size: .88rem; line-height: 1.38; }
+  .sistema__eje { padding: 4px 0; }
+  .sistema__eje-cab span { font-size: .86rem; line-height: 1.3; }
+  .sistema__lineas li { font-size: .82rem; line-height: 1.3; }
+  .sistema__sublineas li { padding: 8px 26px 8px 9px; }
+  .sistema__tarjeta { padding: 8px 12px; }
+  .sistema__cambio .sistema__icono { width: 30px; height: 30px; }
+  .sistema__cambio .icono { width: 17px; height: 17px; }
+  .sistema__cambio li + li::before { top: 15px; }
+  .sistema__producto li { padding: 2px 8px; }
+  .sistema__objetivo, .sistema__paso, .sistema__eje, .sistema__sublineas li, .sistema__tarjeta { break-inside: avoid; }
+}
+
+/* Un eje sin icono muestra su número en la baldosa. */
+.sistema__eje-num { font: 700 1.6rem/1 var(--display); color: #fff; }
+/* Con una sola tarjeta, la tarjeta ocupa todo el ancho. */
+.sistema__metodo:has(> :only-child), .sistema__productos:has(> :only-child) { grid-template-columns: 1fr; }

@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 import pytest
-from conftest import escribir_edicion, leer_datos
+from conftest import edicion_con_sistema, escribir_edicion, leer_datos
 from playwright.sync_api import Browser, Page
 
 from boletin_semestral import pdf
@@ -525,3 +525,28 @@ def test_edicion_sin_secciones_no_falla(navegador, carpeta_edicion, tmp_path):
 
     assert errores == []
     assert pagina.evaluate(_LETRAS) == len("Portada") + len("Editorial")
+
+
+# ---------- Apartado del sistema ----------
+
+
+def test_sistema_en_celular_no_se_desborda(navegador, carpeta_edicion, tmp_path):
+    edicion = edicion_con_sistema(carpeta_edicion)
+    web = escribir_edicion(edicion, carpeta_edicion, tmp_path / "web")
+
+    pagina, errores = _abrir(navegador, web, 390, 844, ancla="#seccion-07")
+
+    assert pagina.evaluate(_SIN_DESBORDE)
+    assert pagina.evaluate(_TEXTOS_CHICOS) == []
+    assert errores == []
+
+
+def test_sistema_cabe_en_una_hoja_al_imprimir(navegador, carpeta_edicion, tmp_path):
+    edicion = edicion_con_sistema(carpeta_edicion)
+    web = escribir_edicion(edicion, carpeta_edicion, tmp_path / "web")
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+
+    pagina.emulate_media(media="print")
+
+    alto = pagina.evaluate("document.getElementById('seccion-07').offsetHeight")
+    assert alto <= pdf._ALTO_UTIL_PX
