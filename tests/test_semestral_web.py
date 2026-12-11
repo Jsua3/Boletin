@@ -1035,3 +1035,44 @@ def test_vitrina_en_celular_no_se_desborda(navegador, carpeta_edicion, tmp_path)
     pestanas = _caja(pagina, ".carrusel__pestanas")
     assert pestanas["alto"] < 48  # una sola fila que se desplaza de lado
     assert _caja(pagina, ".carrusel .marco__url")["derecha"] <= 390
+
+
+# ---------- Apartado «monitores» ----------
+
+
+def _web_monitores(carpeta_edicion, tmp_path) -> Path:
+    from conftest import edicion_con_monitores
+
+    return escribir_edicion(edicion_con_monitores(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+
+def test_proyecto_del_monitor_lleva_y_resalta(navegador, carpeta_edicion, tmp_path):
+    pagina, errores = _abrir(
+        navegador, _web_monitores(carpeta_edicion, tmp_path), 1280, 900, ancla="#seccion-08"
+    )
+
+    pagina.click("a.monitor__proyecto")
+
+    pagina.wait_for_selector("#nexo-humboldt.resaltado", timeout=3000)
+    assert errores == []
+
+
+def test_monitores_en_celular_una_por_fila_y_fotos_pequenas(navegador, carpeta_edicion, tmp_path):
+    pagina, errores = _abrir(
+        navegador, _web_monitores(carpeta_edicion, tmp_path), 390, 844, ancla="#seccion-08"
+    )
+
+    assert pagina.evaluate(_SIN_DESBORDE)
+    assert errores == []
+    columnas = pagina.evaluate("getComputedStyle(document.querySelector('.monitores')).gridTemplateColumns")
+    assert len(columnas.split()) == 1
+    assert _caja(pagina, ".monitor__foto")["ancho"] <= 120
+
+
+def test_fotos_de_monitores_pequenas_en_computador(navegador, carpeta_edicion, tmp_path):
+    pagina, _ = _abrir(navegador, _web_monitores(carpeta_edicion, tmp_path), 1440, 900, ancla="#seccion-08")
+
+    foto = _caja(pagina, ".monitor__foto")
+    assert foto["ancho"] <= 120 and abs(foto["ancho"] - foto["alto"]) < 1
+    columnas = pagina.evaluate("getComputedStyle(document.querySelector('.monitores')).gridTemplateColumns")
+    assert len(columnas.split()) == 3

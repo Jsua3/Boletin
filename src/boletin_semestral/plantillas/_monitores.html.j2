@@ -1,0 +1,41 @@
+{# «Monitores»: una tarjeta por monitor con su foto pequeña y redonda (o sus iniciales), su
+   programa, su proyecto (un enlace que lleva a su bloque en la vitrina y lo resalta) y su
+   Instagram. Lo que no esté, no sale.
+   Diseño: docs/superpowers/specs/2026-12-11-emprendelab-y-monitores-design.md #}
+{% from "_partes.html.j2" import instagram %}
+{% set c = s.seccion %}
+{% if c.introduccion %}
+  <p class="monitores__intro">{{ c.introduccion }}</p>
+{% endif %}
+{% if c.monitores %}
+  <ul class="monitores">
+{% for m in c.monitores %}
+    <li class="monitor">
+      <div class="monitor__retrato">
+{% if m.foto %}
+        <img class="monitor__foto" src="fotos/{{ m.foto }}" alt="">
+{% else %}
+{% set palabras = m.nombre.split() or [""] %}
+        <span class="monitor__iniciales" aria-hidden="true">{{ (palabras[0][:1] ~ (palabras[-1][:1] if palabras | length > 1 else "")) | upper }}</span>
+{% endif %}
+        <svg class="monitor__estrella" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="d-r" d="M24 6l3.5 11h11.5l-9.3 6.8 3.6 11.2-9.3-6.9-9.3 6.9 3.6-11.2L9 17h11.5z"/></svg>
+      </div>
+{% if m.programa %}
+      <p class="monitor__programa">{{ m.programa }}</p>
+{% endif %}
+      <h3 class="monitor__nombre">{{ m.nombre }}</h3>
+{% if m.proyecto %}
+      <small class="monitor__etiqueta">Su proyecto</small>
+{% if m.ancla %}
+      <a class="monitor__proyecto resalta" href="#{{ m.ancla }}">{{ m.proyecto }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+{% else %}
+      <span class="monitor__proyecto">{{ m.proyecto }}</span>
+{% endif %}
+{% endif %}
+{% if m.instagram %}
+      <div class="monitor__redes">{{ instagram(m.instagram) }}</div>
+{% endif %}
+    </li>
+{% endfor %}
+  </ul>
+{% endif %}

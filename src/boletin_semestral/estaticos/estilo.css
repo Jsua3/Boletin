@@ -1003,19 +1003,19 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   body::before { background: var(--franja, #f3f6fa); }
   body::after { background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate%289 14%29 rotate%28-2 24 24%29 scale%28.85%29%22%3E%3Cg transform=%22rotate%28-30 24 24%29%22%3E%3Cellipse cx=%2224%22 cy=%2224%22 rx=%2210%22 ry=%2215%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M24 9c-5 5-5 10 0 15s5 10 0 15%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate%28104 59%29 rotate%28-17 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M8 30c0-8 6-13 14-13 6 0 9 3 10 7l7 1-7 3c-1 8-7 13-15 13-6 0-9-4-9-11zM8 30l-5 5M19 43v4M24 42v5%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Ccircle cx=%2227%22 cy=%2223%22 r=%221.3%22 fill=%22%239DB7D6%22/%3E%3Cpath d=%22M14 30c5 1 10-1 12-6%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28188 14%29 rotate%2820 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M7 41h34M24 41V22%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M24 30c-8 0-12-5-12-11 7 0 12 4 12 11z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M24 23c0-7 5-12 13-12 0 8-5 12-13 12z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28273 59%29 rotate%28-20 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M4 19l20-9 20 9-20 9z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M12 23v8c0 3 5 6 12 6s12-3 12-6v-8%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M40 21v10M38 35l2-4 2 4z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%286 134%29 rotate%28-10 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M24 5c7 6 9 14 8 22l-8 5-8-5c-1-8 1-16 8-22z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M16 25l-6 7 7 1M32 25l6 7-7 1%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Ccircle cx=%2224%22 cy=%2218%22 r=%223.5%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M21 35c0 5 3 8 3 8s3-3 3-8%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28108 179%29 rotate%28-12 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M11 22a14 14 0 0 1 23-9M35 6v8h-8%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M37 26a14 14 0 0 1-23 9M13 42v-8h8%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28194 134%29 rotate%2816 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M24 42c-7 0-11-3-11-7 0-6 5-10 11-10s11 4 11 10c0 4-4 7-11 7z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Ccircle cx=%2212%22 cy=%2222%22 r=%223.6%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Ccircle cx=%2219%22 cy=%2213%22 r=%223.6%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Ccircle cx=%2229%22 cy=%2213%22 r=%223.6%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Ccircle cx=%2236%22 cy=%2222%22 r=%223.6%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28272 179%29 rotate%284 24 24%29 scale%28.85%29%22%3E%3Ccircle cx=%2221%22 cy=%2225%22 r=%2214%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cellipse cx=%2221%22 cy=%2225%22 rx=%226%22 ry=%2214%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M7 25h28%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M33 15c0-6 5-10 11-10 0 6-4 11-11 10zM33 15l5-5%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%2817 254%29 rotate%284 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M5 40V26l9-8 9 8v14M23 40V22l10-9 10 9v18M3 40h42M29 25h7v6h-7z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M11 40v-7h6v7%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28104 299%29 rotate%286 24 24%29 scale%28.85%29%22%3E%3Cpath d=%22M40.0,24.0 L37.3,26.0 L39.3,28.7 L36.2,29.9 L37.2,33.0 L33.9,33.2 L34.0,36.5 L30.8,35.7 L29.8,38.9 L27.0,37.2 L25.2,40.0 L23.0,37.5 L20.4,39.6 L19.1,36.6 L16.0,37.9 L15.6,34.6 L12.3,34.9 L12.8,31.6 L9.6,30.9 L11.1,28.0 L8.2,26.4 L10.5,24.0 L8.2,21.6 L11.1,20.0 L9.6,17.1 L12.8,16.4 L12.3,13.1 L15.6,13.4 L16.0,10.1 L19.1,11.4 L20.4,8.4 L23.0,10.5 L25.2,8.0 L27.0,10.8 L29.8,9.1 L30.8,12.3 L34.0,11.5 L33.9,14.8 L37.2,15.0 L36.2,18.1 L39.3,19.3 L37.3,22.0Z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%228%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28188 254%29 rotate%280 24 24%29 scale%28.85%29%22%3E%3Ccircle cx=%2224%22 cy=%2220%22 r=%2213%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M17 31l-4 12 6-2 3 5M31 31l4 12-6-2-3 5%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M24.0,13.5 L25.8,18.1 L30.7,18.3 L26.9,21.4 L28.1,26.2 L24.0,23.5 L19.9,26.2 L21.1,21.4 L17.3,18.3 L22.2,18.1Z%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3Cg transform=%22translate%28274 299%29 rotate%286 24 24%29 scale%28.85%29%22%3E%3Crect x=%226%22 y=%227%22 width=%2236%22 height=%2225%22 rx=%222%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M14 32l-4 10M34 32l4 10M30 19l3 3 5-6%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3Cpath d=%22M12 15h12M12 22h10%22 fill=%22none%22 stroke=%22%239DB7D6%22/%3E%3C/g%3E%3C/svg%3E") repeat 0 0 / 360px 360px; opacity: .55; }
   /* Solo las franjas de datos lo dejan ver; las demás son blancas. */
-  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes) { position: relative; background: transparent; }
-  .pagina.seccion:not(.seccion--cifras):not(.seccion--balance):not(.seccion--proyectos):not(.seccion--docentes) { position: relative; background-color: var(--papel); }
+  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores) { position: relative; background: transparent; }
+  .pagina.seccion:not(.seccion--cifras):not(.seccion--balance):not(.seccion--proyectos):not(.seccion--docentes, .seccion--monitores) { position: relative; background-color: var(--papel); }
   .pagina.seccion > * { position: relative; z-index: 1; }
   /* Ola a mano donde una franja blanca da paso al tapiz, y al revés. */
-  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes)::before, .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes)::after {
+  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores)::before, .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores)::after {
     content: ""; position: absolute; left: 0; right: 0; height: 38px; pointer-events: none; z-index: 0;
     background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 38%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 0H240V14C200 30 160 30 120 16S40 2 0 16Z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M0 16C40 2 80 2 120 16S200 30 240 14%22 fill=%22none%22 stroke=%22%239DB7D6%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") repeat-x 0 0 / 240px 38px;
   }
-  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes)::before { top: 0; }
-  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes)::after { bottom: 0; transform: scaleY(-1); }
-  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes):has(+ :is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes))::after, :is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes) + .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes)::before { display: none; }
+  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores)::before { top: 0; }
+  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores)::after { bottom: 0; transform: scaleY(-1); }
+  .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores):has(+ :is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores))::after, :is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores) + .pagina.seccion:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores)::before { display: none; }
   /* Entre dos franjas blancas seguidas: un trazo a mano centrado. */
-  .pagina:not(.portada):not(:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes)) + .pagina.seccion:not(.seccion--cifras):not(.seccion--balance):not(.seccion--proyectos):not(.seccion--docentes)::before {
+  .pagina:not(.portada):not(:is(.seccion--cifras, .seccion--balance, .seccion--proyectos, .seccion--docentes, .seccion--monitores)) + .pagina.seccion:not(.seccion--cifras):not(.seccion--balance):not(.seccion--proyectos):not(.seccion--docentes, .seccion--monitores)::before {
     content: ""; position: absolute; top: 6px; left: 50%; width: 140px; height: 18px; margin-left: -70px;
     background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 18%22%3E%3Cpath d=%22M4 9c10-8 20 8 30 0s20 8 30 0 20 8 30 0 20 8 30 0%22 fill=%22none%22 stroke=%22%239DB7D6%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2270%22 cy=%229%22 r=%223%22 fill=%22%23BD1822%22/%3E%3C/svg%3E") no-repeat center / 140px 18px;
   }
@@ -1306,4 +1306,64 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   .sitio__capturas--flotante { padding-bottom: 36px; }
   .sitio__flotante { right: -6px; width: 62%; }
   .vitrina__cierre { margin-top: 18px; break-inside: avoid; font-size: .85rem; }
+}
+
+/* ==========================================================================
+   Apartado «Monitores» (tipo `monitores`): foto pequeña y redonda, programa, nombre,
+   su proyecto (lleva a su bloque de la vitrina) y su Instagram. Va en franja, como docentes.
+   Diseño: docs/superpowers/specs/2026-12-11-emprendelab-y-monitores-design.md
+   ========================================================================== */
+.monitores__intro { max-width: 62ch; margin: 0 0 30px; font-size: 1rem; line-height: 1.55; }
+.monitores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 24px; }
+.monitor { min-width: 0; text-align: center; break-inside: avoid; }
+.monitor__retrato { position: relative; width: 112px; height: 112px; margin: 0 auto 16px; }
+/* Anillo fino azul claro alrededor de la foto. */
+.monitor__retrato::before {
+  content: ""; position: absolute; inset: -7px; border: 2px solid var(--azul-claro); border-radius: 50%;
+}
+.monitor__foto, .monitor__iniciales {
+  position: relative; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--linea); box-shadow: 0 8px 20px rgba(20, 61, 104, .18);
+}
+.monitor__foto { object-fit: cover; object-position: 50% 30%; }
+.monitor__iniciales { display: grid; place-items: center; font: 700 2rem/1 var(--display); color: var(--azul); }
+.monitor__estrella {
+  position: absolute; top: -8px; right: -12px; width: 28px; height: 28px;
+  stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.monitor__programa { margin: 0; font: 400 1.05rem/1.2 var(--manuscrita); color: var(--rojo); }
+.monitor__nombre { margin: 4px 0 12px; font: 700 1.15rem/1.2 var(--display); color: var(--azul); }
+.monitor__etiqueta {
+  display: block; margin-bottom: 6px; font: 700 .62rem/1 var(--texto-base);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--texto-suave);
+}
+.monitor__proyecto {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+  background: var(--azul); color: #fff; font: 600 .8rem/1.2 var(--texto-base); text-decoration: none;
+  transition: background-color .2s ease;
+}
+span.monitor__proyecto { border: 1.5px solid var(--azul); background: transparent; color: var(--azul); }
+a.monitor__proyecto:hover { background: var(--rojo); }
+a.monitor__proyecto:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.monitor__proyecto svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.monitor__redes { margin-top: 10px; }
+.monitor .instagram { margin-left: 0; }
+
+@media screen and (max-width: 699px) {
+  .monitores { grid-template-columns: 1fr; gap: 28px; }
+  .monitores__intro { margin-bottom: 22px; font-size: .95rem; }
+}
+
+@media print {
+  .monitores__intro { margin-bottom: 14px; font-size: .9rem; }
+  .monitores { gap: 14px 18px; }
+  .monitor__retrato { width: 26mm; height: 26mm; margin-bottom: 8px; }
+  .monitor__retrato::before { inset: -4px; border-width: 1.5px; }
+  .monitor__foto, .monitor__iniciales { box-shadow: none; }
+  .monitor__estrella { width: 20px; height: 20px; }
+  .monitor__programa { font-size: .9rem; }
+  .monitor__nombre { margin: 2px 0 6px; font-size: .95rem; }
+  .monitor__proyecto { padding: 0; background: none; color: var(--azul); font-size: .74rem; }
+  .monitor__proyecto svg { display: none; }
+  .monitor .instagram { padding: 1px 6px 1px 4px; border-width: 1px; font-size: .66rem; }
 }

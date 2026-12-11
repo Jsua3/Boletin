@@ -583,3 +583,49 @@ def test_vitrina_escapa_y_pone_negrita_en_el_cierre(carpeta_edicion):
 
     assert "<strong>Lenus</strong>" in crudo
     assert "&lt;b&gt;x&lt;/b&gt;" in crudo
+
+
+# ---------- Apartado «monitores» ----------
+
+
+def test_monitores_tarjetas(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    html = HTMLParser(renderizar(edicion_con_monitores(carpeta_edicion), Modo.FINAL))
+
+    tarjetas = html.css("#seccion-08 li.monitor")
+    assert [t.css_first(".monitor__nombre").text() for t in tarjetas] == [
+        "Sebastián Ordóñez",
+        "Santiago Rojas Zabala",
+    ]
+    assert tarjetas[0].css_first(".monitor__programa").text() == "Ingeniería de Software"
+    assert tarjetas[0].css_first("img.monitor__foto").attributes["src"] == "fotos/monitor-a.jpg"
+    proyecto = tarjetas[0].css_first("a.monitor__proyecto")
+    assert proyecto.attributes["href"] == "#nexo-humboldt"
+    assert "resalta" in proyecto.attributes["class"]
+    assert "Nexo Humboldt" in proyecto.text()
+
+
+def test_monitor_sin_proyecto_ni_instagram_ni_foto(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    html = HTMLParser(renderizar(edicion_con_monitores(carpeta_edicion), Modo.FINAL))
+
+    santiago = html.css("#seccion-08 li.monitor")[1]
+    assert santiago.css_first(".monitor__proyecto") is None
+    assert santiago.css_first(".monitor__etiqueta") is None
+    assert santiago.css_first("a.instagram") is None
+    assert santiago.css_first(".monitor__iniciales").text(strip=True) == "SZ"
+
+
+def test_monitor_con_instagram_y_proyecto_sin_ancla(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    def cambiar(datos):
+        datos["secciones"][-1]["monitores"][1].update(proyecto="Otro proyecto", instagram="@santi.rz")
+
+    html = HTMLParser(renderizar(edicion_con_monitores(carpeta_edicion, cambiar), Modo.FINAL))
+
+    santiago = html.css("#seccion-08 li.monitor")[1]
+    assert santiago.css_first("span.monitor__proyecto").text(strip=True) == "Otro proyecto"
+    assert santiago.css_first("a.instagram").attributes["href"] == "https://www.instagram.com/santi.rz/"
