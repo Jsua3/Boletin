@@ -41,69 +41,118 @@ firma = "Coordinación de Proyección Social"
 [[secciones]]
 tipo = "cifras"
 etiqueta = "Cifras"
+dibujo = "barras"
 titulo = "Proyección social en *cifras*"
 foto = "ecohumboldt-experiencias-significativas.jpg"
 cifras = [
-  { valor = "20", texto = "experiencias significativas del país en empoderamiento para la acción climática; Ecohumboldt es una de ellas (Ministerio de Educación e IDEAM)" },
-  { valor = "2.º", texto = "lugar de Ecohumboldt en la categoría Aulas que cuidan del premio Bibo de El Espectador" },
-  { valor = "129", texto = "estudiantes de Ingeniería Industrial y de Software en práctica empresarial este semestre" },
-  { valor = "28", texto = "egresados de Ingeniería Industrial y de Software en el V Encuentro de Egresados Humboldt" },
-  { valor = "39 kg", texto = "de tapas recolectadas en la universidad este año" },
-  { valor = "4", texto = "emprendimientos de estudiantes acompañados en la ruta de emprendimiento" },
+  { valor = "20", texto = "experiencias significativas del país en empoderamiento para la acción climática; Ecohumboldt es una de ellas (Ministerio de Educación e IDEAM)", dibujo = "mundo" },
+  { valor = "2.º", texto = "lugar de Ecohumboldt en la categoría Aulas que cuidan del premio Bibo de El Espectador", dibujo = "medalla" },
+  { valor = "129", texto = "estudiantes de Ingeniería Industrial y de Software en práctica empresarial este semestre", dibujo = "maletin" },
+  { valor = "28", texto = "egresados de Ingeniería Industrial y de Software en el V Encuentro de Egresados Humboldt", dibujo = "birrete" },
+  { valor = "39 kg", texto = "de tapas recolectadas en la universidad este año", dibujo = "tapa" },
+  { valor = "4", texto = "emprendimientos de estudiantes acompañados en la ruta de emprendimiento", dibujo = "cohete" },
+]
+
+[[secciones]]
+tipo = "balance"
+etiqueta = "Balance 2026"
+dibujo = "grafica"
+titulo = "Balance *2026*"
+# Datos de la presentación «Indicadores de Proyección Social 2026» (Coordinación de Proyección
+# Social, corte de diciembre de 2026), que la profe Mónica pidió incluir el 11 de diciembre.
+# Por confirmar: el encuentro de cultura emprendedora del 23 de octubre figura dos veces.
+introduccion = "Lo que sumaron en el año las actividades de proyección social de la Facultad, por eje y por Objetivo de Desarrollo Sostenible."
+cifras = [
+  { valor = "28", texto = "actividades de proyección social", dibujo = "pizarra" },
+  { valor = "1.171", texto = "personas beneficiadas", dibujo = "personas" },
+  { valor = "6", texto = "Objetivos de Desarrollo Sostenible impactados", dibujo = "mundo" },
+  { valor = "39 %", texto = "de las actividades, fuera de la universidad", dibujo = "ubicacion" },
+  { valor = "10", texto = "colegios, municipios y sedes externas visitados", dibujo = "casas" },
+]
+fuente = "Indicadores de Proyección Social 2026, Coordinación de Proyección Social. Corte: diciembre de 2026."
+
+[[secciones.graficas]]
+titulo = "Personas beneficiadas por eje"
+barras = [
+  { etiqueta = "Eje 3", nombre = "Sostenibilidad ambiental y desarrollo territorial", valor = 540, detalle = "11 actividades", dibujo = "reciclaje" },
+  { etiqueta = "Eje 4", nombre = "Innovación, ciencia y transformación digital", valor = 503, detalle = "14 actividades", dibujo = "cohete" },
+  { etiqueta = "Eje 2", nombre = "Desarrollo productivo y economía solidaria", valor = 128, detalle = "3 actividades", dibujo = "tienda" },
+]
+
+[[secciones.graficas]]
+titulo = "Personas beneficiadas por ODS"
+nota = "El 32 % de las personas beneficiadas llegó por actividades de acción por el clima."
+barras = [
+  { insignia = "13", nombre = "Acción por el clima", valor = 376, destacada = true },
+  { insignia = "4", nombre = "Educación de calidad", valor = 227 },
+  { insignia = "9", nombre = "Industria, innovación e infraestructura", valor = 208 },
+  { insignia = "12", nombre = "Producción y consumo responsables", valor = 134 },
+  { insignia = "8", nombre = "Trabajo decente y crecimiento económico", valor = 131 },
+  { insignia = "11", nombre = "Ciudades y comunidades sostenibles", valor = 95 },
 ]
 
 [[secciones]]
 tipo = "proyectos"
 etiqueta = "Comunidades"
+dibujo = "casas"
 titulo = "Proyectos que *transforman*"
 
 [[secciones.proyectos]]
 nombre = "Huellas con Bienestar"
+dibujo = "huella"
 docentes = ["Diana María Melo Taborda"]
 programas = ["Ingeniería de Software", "Medicina Veterinaria"]
 descripcion = "Proyecto de proyección social aprobado para la vigencia 2026, en ejecución."
 
 [[secciones.proyectos]]
 nombre = "Revalorización de Residuos para las Asociaciones de Recuperadores del Quindío"
+dibujo = "reciclaje"
 docentes = ["Mónica Vásquez", "Jhon Gil Morales"]
 descripcion = "Proyecto de proyección social aprobado para la vigencia 2026, en ejecución."
 
 [[secciones.proyectos]]
 nombre = "Articulación Ecohumboldt PRAE"
+dibujo = "mundo"
 docentes = ["Juan Sebastián Bustamante", "Mónica Vásquez"]
 descripcion = "En los colegios NUSEFA, Nuestra Señora de Belén, INEM, Gimnasio Contemporáneo y Bosques de Pinares."
 
 [[secciones]]
 tipo = "proyectos"
-etiqueta = "Propuestas 2027"
+etiqueta = "Proyectos 2027"
+dibujo = "brote"
 titulo = "Proyectos para *2027*"
 
 [[secciones.proyectos]]
 nombre = "Más allá del grano, Café con Valor"
+dibujo = "cafe"
 docentes = ["Andrea Gómez Escudero"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+descripcion = "Aprobado en la convocatoria de proyectos de proyección social, vigencia 2027."
 
 [[secciones.proyectos]]
 nombre = "Emplemetrix: ecosistema de empleabilidad e impacto de egresados"
+dibujo = "grafica"
 docentes = ["Arle Morales Ortiz"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+descripcion = "Aprobado en la convocatoria de proyectos de proyección social, vigencia 2027."
 
 [[secciones.proyectos]]
 nombre = "Fortalecimiento organizativo y digitalización de la economía popular del Quindío"
+dibujo = "tienda"
 docentes = ["Jhon Gil Morales", "Mónica Vásquez", "José Alfredo Ramírez"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+descripcion = "Aprobado en la convocatoria de proyectos de proyección social, vigencia 2027."
 
 [[secciones.proyectos]]
 nombre = "Articulación de PRAE con biodiversidad y avifauna en 4 colegios del Quindío"
+dibujo = "ave"
 docentes = ["Juan Sebastián Bustamante", "Mónica Vásquez"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+descripcion = "Aprobado en la convocatoria de proyectos de proyección social, vigencia 2027."
 
 [[secciones]]
 tipo = "docentes"
 etiqueta = "Docentes"
+dibujo = "pizarra"
 titulo = "Vinculación de *docentes*"
 # Los retratos van recortados a 4:5, hasta los hombros. Orden: el de los Proyectos 2027.
-introduccion = "Los docentes que lideran los proyectos postulados a la convocatoria de proyección social para 2027."
+introduccion = "Los docentes que lideran los proyectos aprobados en la convocatoria de proyección social para 2027."
 
 [[secciones.docentes]]
 nombre = "Andrea Gómez Escudero"
@@ -141,6 +190,7 @@ proyectos = ["Articulación de PRAE con biodiversidad y avifauna en 4 colegios d
 [[secciones]]
 tipo = "texto"
 etiqueta = "Planeta"
+dibujo = "mundo"
 titulo = "Nuestro compromiso con el *planeta*"
 cuerpo = """
 Estudiantes de Ingeniería Industrial e Ingeniería de Software participaron en la **VII jornada institucional de siembra de árboles**.
@@ -160,6 +210,7 @@ fotos = [
 [[secciones]]
 tipo = "texto"
 etiqueta = "Sostenibilidad"
+dibujo = "reciclaje"
 titulo = "Sostenibilidad en *acción*"
 cuerpo = """
 En articulación con la empresa **Urbaser**, el 18 de noviembre se realizó la segunda sesión del **Encuentro de Proveedores Sostenibles**, con la conferencia «Más allá de los residuos. Economía circular y green logistics: oportunidades para transformar la competitividad empresarial», a cargo de la docente Mónica María Vásquez Arias. Asistieron **10 representantes de empresas**, que conocieron oportunidades dentro de su cadena de abastecimiento para mejorar sus prácticas ambientales y tener modelos productivos más sostenibles.
@@ -177,6 +228,7 @@ fotos = [
 [[secciones]]
 tipo = "texto"
 etiqueta = "Emprendimiento"
+dibujo = "cohete"
 titulo = "Ruta de *emprendimiento*"
 cuerpo = """
 A través de la ruta de emprendimiento se acompañaron **4 emprendimientos** de estudiantes de diferentes facultades, mientras continúan las charlas de sensibilización y de fomento al emprendimiento.
@@ -194,6 +246,7 @@ fotos = [
 [[secciones]]
 tipo = "texto"
 etiqueta = "Monitores"
+dibujo = "insignia"
 titulo = "Monitores de *proyección social*"
 cuerpo = """
 Hacemos un reconocimiento especial a nuestros monitores de proyección social, quienes han sido parte fundamental de los proyectos y actividades del área, aportando su creatividad e ingenio en el diseño de soluciones que han contribuido de manera significativa a la mejora del proceso.
@@ -204,76 +257,78 @@ fotos = [
   { archivo = "monitores.png", pie = "" },
 ]
 
-[[secciones]]
-tipo = "sistema"
-etiqueta = "Sistema"
-titulo = "Sistema de *proyección social*"
-# El contenido de la infografía del Vol. 7 (página 7): el sistema no cambió en 2026-2.
-# Iconos disponibles: diana, enlace, personas, grafica, hoja, chip, arbol, bombillo, libro,
-# egresado, lupa, lista, caja, barras, medalla.
-objetivo = "Fortalecer la relación universidad–sociedad mediante estrategias de proyección social que integren ingeniería y ciencias básicas para generar soluciones sostenibles, innovadoras y con impacto territorial, alineadas con los ODS y el Plan de Desarrollo Institucional."
-pdi = [
-  { nombre = "Línea PDI", texto = "Fortalecimiento académico: Proyección Social", icono = "diana" },
-  { nombre = "Programa PDI", texto = "Relacionamiento con el sector externo", icono = "enlace" },
-  { nombre = "Proyecto PDI", texto = "Generación de programas de impacto social con la comunidad, articulados a los ODS y a la misión institucional", icono = "personas" },
-]
-sublineas = [
-  { nombre = "Ingeniería para el Desarrollo Sostenible y el Territorio", icono = "arbol" },
-  { nombre = "Innovación, Transformación Digital y Productividad Organizacional", icono = "bombillo" },
-  { nombre = "Articulación Académica y Proyección Formativa", icono = "libro" },
-  { nombre = "Red de Egresados y Vinculación Profesional", icono = "egresado" },
-]
-metodologia = { nombre = "Investigación–participación", texto = "Enfoque colaborativo que integra conocimiento académico y saberes del entorno para generar soluciones con impacto social.", icono = "lupa" }
-teoria_del_cambio = [
-  { nombre = "Insumos", icono = "lista" },
-  { nombre = "Actividades", icono = "personas" },
-  { nombre = "Productos", icono = "caja" },
-  { nombre = "Resultados", icono = "barras" },
-  { nombre = "Impactos", icono = "diana" },
-]
-evaluacion = "Evaluación continua para mejorar la calidad y el impacto."
-
-[[secciones.ejes]]
-numero = "2"
-nombre = "Desarrollo productivo, empresarial y economía solidaria"
-icono = "grafica"
-lineas = [{ codigo = "2.1", nombre = "Fortalecimiento empresarial y emprendimiento" }]
-
-[[secciones.ejes]]
-numero = "3"
-nombre = "Sostenibilidad ambiental y desarrollo territorial"
-icono = "hoja"
-lineas = [
-  { codigo = "3.1", nombre = "Gestión ambiental y educación ecológica" },
-  { codigo = "3.3", nombre = "Desarrollo territorial sostenible" },
-]
-
-[[secciones.ejes]]
-numero = "4"
-nombre = "Innovación, ciencia, tecnología y transformación digital"
-icono = "chip"
-lineas = [
-  { codigo = "4.1", nombre = "Innovación social y productiva" },
-  { codigo = "4.3", nombre = "Transformación digital y uso de TIC para el desarrollo" },
-]
-
-[[secciones.productos]]
-nombre = "Gestión y reconocimiento"
-icono = "medalla"
-items = [
-  "Proyectos en convocatorias internas y externas",
-  "Productos de apropiación social del conocimiento",
-  "Reconocimiento del sector externo",
-]
-
-[[secciones.productos]]
-nombre = "Impacto y calidad"
-icono = "barras"
-items = ["Indicadores de calidad", "Cobertura", "Eficacia", "Eficiencia", "Impacto"]
+# Oculto en el Vol. 8 a pedido del usuario (11 de diciembre). Para volver a mostrarlo, quita los «# ».
+# [[secciones]]
+# tipo = "sistema"
+# etiqueta = "Sistema"
+# titulo = "Sistema de *proyección social*"
+# # El contenido de la infografía del Vol. 7 (página 7): el sistema no cambió en 2026-2.
+# # Iconos disponibles: diana, enlace, personas, grafica, hoja, chip, arbol, bombillo, libro,
+# # egresado, lupa, lista, caja, barras, medalla.
+# objetivo = "Fortalecer la relación universidad–sociedad mediante estrategias de proyección social que integren ingeniería y ciencias básicas para generar soluciones sostenibles, innovadoras y con impacto territorial, alineadas con los ODS y el Plan de Desarrollo Institucional."
+# pdi = [
+#   { nombre = "Línea PDI", texto = "Fortalecimiento académico: Proyección Social", icono = "diana" },
+#   { nombre = "Programa PDI", texto = "Relacionamiento con el sector externo", icono = "enlace" },
+#   { nombre = "Proyecto PDI", texto = "Generación de programas de impacto social con la comunidad, articulados a los ODS y a la misión institucional", icono = "personas" },
+# ]
+# sublineas = [
+#   { nombre = "Ingeniería para el Desarrollo Sostenible y el Territorio", icono = "arbol" },
+#   { nombre = "Innovación, Transformación Digital y Productividad Organizacional", icono = "bombillo" },
+#   { nombre = "Articulación Académica y Proyección Formativa", icono = "libro" },
+#   { nombre = "Red de Egresados y Vinculación Profesional", icono = "egresado" },
+# ]
+# metodologia = { nombre = "Investigación–participación", texto = "Enfoque colaborativo que integra conocimiento académico y saberes del entorno para generar soluciones con impacto social.", icono = "lupa" }
+# teoria_del_cambio = [
+#   { nombre = "Insumos", icono = "lista" },
+#   { nombre = "Actividades", icono = "personas" },
+#   { nombre = "Productos", icono = "caja" },
+#   { nombre = "Resultados", icono = "barras" },
+#   { nombre = "Impactos", icono = "diana" },
+# ]
+# evaluacion = "Evaluación continua para mejorar la calidad y el impacto."
+#
+# [[secciones.ejes]]
+# numero = "2"
+# nombre = "Desarrollo productivo, empresarial y economía solidaria"
+# icono = "grafica"
+# lineas = [{ codigo = "2.1", nombre = "Fortalecimiento empresarial y emprendimiento" }]
+#
+# [[secciones.ejes]]
+# numero = "3"
+# nombre = "Sostenibilidad ambiental y desarrollo territorial"
+# icono = "hoja"
+# lineas = [
+#   { codigo = "3.1", nombre = "Gestión ambiental y educación ecológica" },
+#   { codigo = "3.3", nombre = "Desarrollo territorial sostenible" },
+# ]
+#
+# [[secciones.ejes]]
+# numero = "4"
+# nombre = "Innovación, ciencia, tecnología y transformación digital"
+# icono = "chip"
+# lineas = [
+#   { codigo = "4.1", nombre = "Innovación social y productiva" },
+#   { codigo = "4.3", nombre = "Transformación digital y uso de TIC para el desarrollo" },
+# ]
+#
+# [[secciones.productos]]
+# nombre = "Gestión y reconocimiento"
+# icono = "medalla"
+# items = [
+#   "Proyectos en convocatorias internas y externas",
+#   "Productos de apropiación social del conocimiento",
+#   "Reconocimiento del sector externo",
+# ]
+#
+# [[secciones.productos]]
+# nombre = "Impacto y calidad"
+# icono = "barras"
+# items = ["Indicadores de calidad", "Cobertura", "Eficacia", "Eficiencia", "Impacto"]
 
 [[secciones]]
 tipo = "comparativo"
 etiqueta = "Prácticas empresariales"
+dibujo = "casco"
 titulo = "Indicadores de *prácticas*"
 periodo_anterior = "2025-2"
 periodo_actual = "2026-2"
@@ -309,6 +364,7 @@ indicadores = [
 [[secciones]]
 tipo = "texto"
 etiqueta = "Egresados"
+dibujo = "birrete"
 titulo = "Vinculación de *egresados*"
 cuerpo = """
 El 12 de noviembre se realizó el **V Encuentro de Egresados Humboldt**, con la participación de **28 egresados** de nuestros programas de Ingeniería Industrial e Ingeniería de Software.
