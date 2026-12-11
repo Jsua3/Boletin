@@ -23,7 +23,7 @@
 volumen = 8
 semestre = "2026-2"
 fecha = "Diciembre 2026"
-estado = "borrador"
+estado = "aprobada"
 
 [portada]
 titular = "Ecohumboldt, entre las 20 experiencias significativas del país en acción climática"
@@ -375,26 +375,25 @@ dibujo = "insignia"
 titulo = "Monitores de *proyección social*"
 # Orden de la Coordinación. Santiago no tuvo proyecto. Los Instagram que falten se agregan con
 # `instagram = "usuario"` cuando lleguen; sin ellos la tarjeta no muestra nada.
-# Cuando estén las fotos: quitar `pendiente` y los «# » de cada `foto`.
-pendiente = "Faltan las fotos de los monitores: monitor-sebastian-ordonez.jpg, monitor-santiago-rojas-zabala.jpg y monitor-juan-jose-sua-gomez.jpg en fotos/."
+# Fotos: las que mandó Juan José Sua Gómez el 11 de diciembre, recortadas en cuadrado (salen redondas).
 introduccion = "Un reconocimiento especial a nuestros monitores de proyección social: con su creatividad e ingenio diseñaron soluciones que mejoraron los proyectos y las actividades del área."
 
 [[secciones.monitores]]
 nombre = "Sebastián Ordóñez"
 programa = "Ingeniería de Software"
-# foto = "monitor-sebastian-ordonez.jpg"
+foto = "monitor-sebastian-ordonez.jpg"
 proyecto = "Nexo Humboldt"
 ancla = "nexo-humboldt"
 
 [[secciones.monitores]]
 nombre = "Santiago Rojas Zabala"
 programa = "Ingeniería Industrial"
-# foto = "monitor-santiago-rojas-zabala.jpg"
+foto = "monitor-santiago-rojas-zabala.jpg"
 
 [[secciones.monitores]]
 nombre = "Juan José Sua Gómez"
 programa = "Ingeniería de Software"
-# foto = "monitor-juan-jose-sua-gomez.jpg"
+foto = "monitor-juan-jose-sua-gomez.jpg"
 proyecto = "Rediseño de emprendelab.co"
 ancla = "emprendelab-co"
 instagram = "suaa_35"
