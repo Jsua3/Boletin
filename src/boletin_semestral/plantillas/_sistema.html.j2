@@ -1,0 +1,99 @@
+{# La infografía del sistema de proyección social, dibujada con el diseño del boletín.
+   Cada bloque sale solo si el TOML lo trae. #}
+{% from "_iconos.html.j2" import icono %}
+{% set c = s.seccion %}
+  <div class="sistema">
+{% if c.objetivo %}
+    <div class="sistema__objetivo">
+      <span class="sistema__icono">{{ icono("diana") }}</span>
+      <div><b>Objetivo general</b><p>{{ c.objetivo }}</p></div>
+    </div>
+{% endif %}
+{% if c.pdi %}
+    <div>
+      <h3 class="sistema__rotulo">Articulación con el Plan de Desarrollo Institucional</h3>
+      <ol class="sistema__pdi">
+{% for paso in c.pdi %}
+        <li class="sistema__paso">{% if paso.icono %}<span class="sistema__icono">{{ icono(paso.icono) }}</span>{% endif %}<b>{{ paso.nombre }}</b><span class="sistema__paso-texto">{{ paso.texto }}</span></li>
+{% endfor %}
+      </ol>
+    </div>
+{% endif %}
+{% if c.ejes %}
+    <div>
+      <h3 class="sistema__rotulo">Ejes y líneas</h3>
+      <ol class="sistema__ejes">
+{% for eje in c.ejes %}
+        <li class="sistema__eje">
+          <span class="sistema__icono sistema__icono--lleno">{% if eje.icono %}{{ icono(eje.icono) }}{% else %}<span class="sistema__eje-num">{{ eje.numero }}</span>{% endif %}</span>
+          <div class="sistema__eje-cab"><b>Eje {{ eje.numero }}</b><span>{{ eje.nombre }}</span></div>
+{% if eje.lineas %}
+          <ul class="sistema__lineas">
+{% for linea in eje.lineas %}
+            <li><b>{{ linea.codigo }}</b>{{ linea.nombre }}</li>
+{% endfor %}
+          </ul>
+{% endif %}
+        </li>
+{% endfor %}
+      </ol>
+    </div>
+{% endif %}
+{% if c.sublineas %}
+    <div>
+      <h3 class="sistema__rotulo">Sublíneas</h3>
+      <ol class="sistema__sublineas">
+{% for sub in c.sublineas %}
+        <li>{% if sub.icono %}<span class="sistema__icono">{{ icono(sub.icono) }}</span>{% endif %}{{ sub.nombre }}</li>
+{% endfor %}
+      </ol>
+    </div>
+{% endif %}
+{% if c.metodologia or c.teoria_del_cambio %}
+    <div>
+      <h3 class="sistema__rotulo">Metodología y evaluación</h3>
+      <div class="sistema__metodo">
+{% if c.metodologia %}
+        <div class="sistema__tarjeta sistema__enfoque">
+          <div class="sistema__tarjeta-cab">{% if c.metodologia.icono %}<span class="sistema__icono">{{ icono(c.metodologia.icono) }}</span>{% endif %}<h4 class="sistema__subtitulo">{{ c.metodologia.nombre }}</h4></div>
+{% if c.metodologia.texto %}
+          <p>{{ c.metodologia.texto }}</p>
+{% endif %}
+        </div>
+{% endif %}
+{% if c.teoria_del_cambio %}
+        <div class="sistema__tarjeta sistema__cambio">
+          <h4 class="sistema__subtitulo">Teoría del cambio</h4>
+          <ol>
+{% for paso in c.teoria_del_cambio %}
+            <li>{% if paso.icono %}<span class="sistema__icono">{{ icono(paso.icono) }}</span>{% endif %}{{ paso.nombre }}</li>
+{% endfor %}
+          </ol>
+{% if c.evaluacion %}
+          <p class="sistema__evaluacion">{{ c.evaluacion }}</p>
+{% endif %}
+        </div>
+{% endif %}
+      </div>
+    </div>
+{% endif %}
+{% if c.productos %}
+    <div>
+      <h3 class="sistema__rotulo">Productos</h3>
+      <div class="sistema__productos">
+{% for producto in c.productos %}
+        <div class="sistema__tarjeta sistema__producto">
+          <div class="sistema__tarjeta-cab">{% if producto.icono %}<span class="sistema__icono sistema__icono--lleno">{{ icono(producto.icono) }}</span>{% endif %}<h4 class="sistema__subtitulo">{{ producto.nombre }}</h4></div>
+{% if producto.items %}
+          <ul>
+{% for item in producto.items %}
+            <li>{{ item }}</li>
+{% endfor %}
+          </ul>
+{% endif %}
+        </div>
+{% endfor %}
+      </div>
+    </div>
+{% endif %}
+  </div>

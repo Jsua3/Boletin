@@ -10,7 +10,27 @@ from typing import Annotated, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-TIPOS_DE_SECCION = ("texto", "cifras", "proyectos", "comparativo", "videos", "imagen")
+TIPOS_DE_SECCION = ("texto", "cifras", "proyectos", "comparativo", "videos", "imagen", "sistema")
+
+# Los iconos de línea que el programa sabe dibujar (plantillas/_iconos.html.j2).
+ICONOS = (
+    "diana",
+    "enlace",
+    "personas",
+    "grafica",
+    "hoja",
+    "chip",
+    "arbol",
+    "bombillo",
+    "libro",
+    "egresado",
+    "lupa",
+    "lista",
+    "caja",
+    "barras",
+    "medalla",
+)
+Icono = Literal[ICONOS]
 
 
 class _Modelo(BaseModel):
@@ -148,13 +168,68 @@ class SeccionImagen(_Seccion):
         return [self.archivo] if self.archivo else []
 
 
+class Elemento(_Modelo):
+    nombre: str
+    icono: Icono | None = None
+
+
+class Paso(_Modelo):
+    nombre: str
+    texto: str = ""
+    icono: Icono | None = None
+
+
+class Linea(_Modelo):
+    codigo: str
+    nombre: str
+
+
+class Eje(_Modelo):
+    numero: str
+    nombre: str
+    icono: Icono | None = None
+    lineas: list[Linea] = []
+
+
+class Producto(_Modelo):
+    nombre: str
+    icono: Icono | None = None
+    items: list[str] = []
+
+
+class SeccionSistema(_Seccion):
+    """La infografía del sistema de proyección social, dibujada con el diseño del boletín."""
+
+    tipo: Literal["sistema"]
+    objetivo: str = ""
+    pdi: list[Paso] = []
+    ejes: list[Eje] = []
+    sublineas: list[Elemento] = []
+    metodologia: Paso | None = None
+    teoria_del_cambio: list[Elemento] = []
+    evaluacion: str = ""
+    productos: list[Producto] = []
+
+    @field_validator("sublineas", "teoria_del_cambio", mode="before")
+    @classmethod
+    def _textos_a_fichas(cls, valor):
+        # En el TOML cada elemento puede ser un texto o una ficha { nombre, icono }.
+        if isinstance(valor, list):
+            return [{"nombre": v} if isinstance(v, str) else v for v in valor]
+        return valor
+
+    def tiene_contenido(self) -> bool:
+        return bool(self.objetivo.strip()) and bool(self.ejes)
+
+
 Seccion = Annotated[
     SeccionTexto
     | SeccionCifras
     | SeccionProyectos
     | SeccionComparativo
     | SeccionVideos
-    | SeccionImagen,
+    | SeccionImagen
+    | SeccionSistema,
     Field(discriminator="tipo"),
 ]
 

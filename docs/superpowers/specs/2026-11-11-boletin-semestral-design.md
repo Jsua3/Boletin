@@ -15,6 +15,10 @@ de implementación
 > dos flujos del §9: aquí hay un solo flujo, `sitio.yml`, que publica `sitio/` con el índice en la
 > raíz. El PR original (Jsua3/proy_social_proyectos#10) se cerró sin integrar.
 
+> **Cambio posterior (web responsiva):** el apartado «Web» del §8, que fijaba una sola columna de
+> unos 760 px, queda reemplazado por `docs/superpowers/specs/2026-11-11-web-responsiva-design.md`.
+> El PDF y el resto de este diseño no cambian.
+
 ---
 
 ## 1. Propósito
@@ -167,7 +171,8 @@ Cada `[[secciones]]` tiene estos campos comunes:
 | `proyectos` | `proyectos = [{ nombre, docentes, programas, descripcion, foto }]` | Proyectos que transforman, Proyectos nucleares, Propuestas 2027 |
 | `comparativo` | `periodo_anterior`, `periodo_actual`, `meta`; `grupos = [{ nombre, indicadores = [{ nombre, anterior, actual }] }]` | Indicadores de prácticas empresariales |
 | `videos` | `videos = [{ titulo, enlace, miniatura }]` | Videos de la proyección social |
-| `imagen` | `archivo`, `descripcion` (texto alternativo obligatorio) | Sistema de Proyección Social (infografía) |
+| `imagen` | `archivo`, `descripcion` (texto alternativo obligatorio) | Infografías u otras imágenes a página completa |
+| `sistema` | `objetivo`, `pdi`, `ejes` (con `lineas`), `sublineas`, `metodologia`, `teoria_del_cambio`, `evaluacion`, `productos`; `icono` opcional en cada ficha | Sistema de Proyección Social, dibujado con el diseño del boletín (ver `2026-12-09-infografia-sistema-design.md`) |
 
 El tipo `imagen` se agregó al escribir este documento: la página 7 del Vol. 7 es una infografía, y
 ninguno de los otros cinco tipos la cubría.

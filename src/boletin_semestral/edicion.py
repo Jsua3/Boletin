@@ -148,6 +148,9 @@ def _explicar(error: dict) -> str:
             return "debe ser un texto entre comillas"
         case "int_type" | "int_parsing" | "float_type" | "float_parsing":
             return f"«{valor}» debe ser un número"
+        case "literal_error":
+            opciones = str(contexto.get("expected", "")).replace("'", "").replace(" or ", " o ")
+            return f"«{valor}» no es válido; usa uno de estos: {opciones}"
         case "value_error":
             return str(contexto.get("error", error["msg"]))
         case _:
