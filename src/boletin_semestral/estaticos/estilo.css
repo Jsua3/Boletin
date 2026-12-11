@@ -1050,6 +1050,12 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
    ========================================================================== */
 @property --corte { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 
+/* Texto que solo lee el lector de pantalla. */
+.solo-lector {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); border: 0; white-space: nowrap;
+}
+
 .vitrina__intro { max-width: 68ch; margin: 0 0 30px; font-size: 1rem; line-height: 1.55; }
 .sitio { scroll-margin-top: 96px; }
 .sitio + .sitio { margin-top: 52px; }
@@ -1096,7 +1102,7 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   background: #fff; box-shadow: 0 0 0 1px rgba(20, 61, 104, .25); pointer-events: none;
 }
 .comparador__perilla {
-  position: absolute; top: 50%; left: var(--corte); display: grid; place-items: center;
+  position: absolute; top: 50%; left: var(--corte); display: none; place-items: center;
   width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
   background: #fff; color: var(--azul); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); pointer-events: none;
 }
@@ -1104,9 +1110,12 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
 /* El control deslizante cubre la imagen sin verse: arrastrar en cualquier punto mueve la línea,
    y con el teclado se mueve con las flechas. */
 .comparador__control {
-  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0;
+  position: absolute; inset: 0; display: none; width: 100%; height: 100%; margin: 0; opacity: 0;
   cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none;
 }
+/* Sin script la línea no se mueve: la perilla y el control solo existen con él. */
+.con-vitrina .comparador__perilla { display: grid; }
+.con-vitrina .comparador__control { display: block; }
 .comparador:has(.comparador__control:focus-visible) { outline: 3px solid var(--rojo); outline-offset: -3px; }
 .comparador.pista { animation: vitrina-pista 1.1s ease-in-out .25s 1; }
 @keyframes vitrina-pista { 0%, 100% { --corte: 50%; } 35% { --corte: 34%; } 70% { --corte: 64%; } }

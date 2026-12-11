@@ -23,12 +23,12 @@
 {% if sitio.pantallas %}
 {% set total = sitio.pantallas | length %}
 {% set primera = sitio.pantallas[0] %}
-      <div class="carrusel" data-carrusel tabindex="0" aria-roledescription="carrusel" aria-label="{{ sitio.nombre }}: antes y después">
+      <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="{{ sitio.nombre }}: antes y después">
         <div class="marco">
 {{ barra(primera.direccion, ("1 / " ~ total) if total > 1 else "") }}
           <div class="carrusel__escena">
 {% for p in sitio.pantallas %}
-            <figure class="pantalla{% if p.celular %} pantalla--celular{% endif %}{% if loop.first %} activa{% endif %}" data-direccion="{{ p.direccion }}" data-nombre="{{ p.nombre }}" data-cambio="{{ p.cambio }}">
+            <figure class="pantalla{% if p.celular %} pantalla--celular{% endif %}{% if loop.first %} activa{% endif %}" role="group" aria-roledescription="pantalla" aria-label="{{ loop.index }} de {{ total }}: {{ p.nombre }}" data-direccion="{{ p.direccion }}" data-nombre="{{ p.nombre }}" data-cambio="{{ p.cambio }}">
 {% if p.celular %}
               <div class="celulares">
                 <figure class="celular"><div class="celular__marco"><img src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes"></div><figcaption>Antes</figcaption></figure>
@@ -36,13 +36,13 @@
               </div>
 {% else %}
               <div class="comparador" data-comparador>
-                <img class="comparador__despues" src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después"{% if not loop.first %}{% endif %}>
-                <img class="comparador__antes" src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes"{% if not loop.first %}{% endif %}>
+                <img class="comparador__despues" src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después">
+                <img class="comparador__antes" src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes">
                 <span class="chip chip--antes" aria-hidden="true">Antes</span>
                 <span class="chip chip--despues" aria-hidden="true">Después</span>
                 <span class="comparador__linea" aria-hidden="true"></span>
                 <span class="comparador__perilla" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
-                <input class="comparador__control" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: {{ p.nombre }}">
+                <input class="comparador__control" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: {{ p.nombre }}" aria-valuetext="Antes 50 %, después 50 %">
               </div>
 {% endif %}
               <figcaption class="pantalla__pie">{{ p.nombre }}</figcaption>
@@ -61,7 +61,7 @@
 {% endfor %}
         </div>
 {% endif %}
-        <p class="carrusel__cambio" aria-live="polite"><strong>{{ primera.nombre }}.</strong> {{ primera.cambio }}</p>
+        <p class="carrusel__cambio" aria-live="polite"><strong>{{ primera.nombre }}.</strong> {{ primera.cambio }}{% if total > 1 %}<span class="solo-lector"> Pantalla 1 de {{ total }}.</span>{% endif %}</p>
       </div>
 {% elif sitio.captura %}
       <div class="sitio__capturas{% if sitio.captura_flotante %} sitio__capturas--flotante{% endif %}">
@@ -86,7 +86,7 @@
 {% if sitio.cifras %}
       <ul class="cifras-cambio">
 {% for cifra in sitio.cifras %}
-        <li class="cifra-cambio"><b>{% if cifra.antes %}<s>{{ cifra.antes }}</s><em aria-hidden="true">→</em>{% endif %}{{ cifra.despues }}</b><span>{{ cifra.texto }}</span></li>
+        <li class="cifra-cambio"><b>{% if cifra.antes %}<span class="solo-lector">antes </span><s>{{ cifra.antes }}</s><em aria-hidden="true">→</em><span class="solo-lector"> ahora </span>{% endif %}{{ cifra.despues }}</b><span>{{ cifra.texto }}</span></li>
 {% endfor %}
       </ul>
 {% endif %}

@@ -984,6 +984,11 @@ def test_sin_script_primera_pantalla_y_sin_flechas(navegador, carpeta_edicion, t
     assert not pagina.is_visible(".pantalla--celular")
     assert not pagina.is_visible(".carrusel__flecha")
     assert not pagina.is_visible(".carrusel__pestanas")
+    # Sin script la línea no se mueve: ni perilla ni control deslizante que enfocar, ni
+    # carrusel que reciba el foco para nada.
+    assert not pagina.is_visible(".pantalla.activa .comparador__perilla")
+    assert not pagina.is_visible(".pantalla.activa .comparador__control")
+    assert pagina.get_attribute(".carrusel", "tabindex") is None
 
 
 def test_al_imprimir_se_ven_todas_las_pantallas(pagina_vitrina):
@@ -1115,3 +1120,30 @@ def test_en_celular_la_pestana_activa_queda_a_la_vista(navegador, carpeta_edicio
     fila = _caja(pagina, ".carrusel__pestanas")
     activa = _caja(pagina, ".carrusel__pestanas button.activa")
     assert fila["x"] - 1 <= activa["x"] and activa["derecha"] <= fila["derecha"] + 1
+
+
+def test_el_cambio_anuncia_la_posicion(pagina_vitrina):
+    pagina_vitrina.click(".carrusel__flecha[data-ir='1']")
+
+    assert "2 de 2" in pagina_vitrina.text_content(".carrusel__cambio")
+    control = ".pantalla.activa .comparador__control"
+    pagina_vitrina.click(".carrusel__flecha[data-ir='1']")
+    pagina_vitrina.fill(control, "30")
+    assert pagina_vitrina.get_attribute(control, "aria-valuetext") == "Antes 30 %, después 70 %"
+
+
+def test_su_proyecto_deja_el_bloque_arriba_en_celular(navegador, carpeta_edicion, tmp_path):
+    pagina, _ = _abrir(
+        navegador,
+        _web_monitores(carpeta_edicion, tmp_path),
+        390,
+        844,
+        ancla="#seccion-08",
+        reduced_motion="reduce",
+    )
+
+    pagina.click("a.monitor__proyecto")
+    pagina.wait_for_timeout(300)
+
+    arriba = _caja(pagina, "#nexo-humboldt")["y"]
+    assert 0 <= arriba <= 160  # el título del bloque queda a la vista, bajo la cabecera

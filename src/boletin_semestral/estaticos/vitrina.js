@@ -13,6 +13,8 @@
 
   var cortar = function (comparador, valor) {
     comparador.style.setProperty("--corte", valor + "%");
+    var control = comparador.querySelector(".comparador__control");
+    if (control) control.setAttribute("aria-valuetext", "Antes " + valor + " %, después " + (100 - valor) + " %");
   };
 
   var pista = function (comparador) {
@@ -39,6 +41,8 @@
     var cuenta = carrusel.querySelector("[data-cuenta]");
     var cambio = carrusel.querySelector(".carrusel__cambio");
     var actual = 0;
+    // El carrusel recibe el foco (para las teclas ← →) solo cuando hay script que lo haga útil.
+    if (pantallas.length > 1) carrusel.setAttribute("tabindex", "0");
 
     var ir = function (indice) {
       if (pantallas.length < 2) return;
@@ -63,9 +67,13 @@
       if (cambio) {
         var nombre = document.createElement("strong");
         nombre.textContent = pantalla.dataset.nombre + ".";
+        var posicion = document.createElement("span");
+        posicion.className = "solo-lector";
+        posicion.textContent = " Pantalla " + (actual + 1) + " de " + pantallas.length + ".";
         cambio.textContent = "";
         cambio.appendChild(nombre);
         cambio.appendChild(document.createTextNode(" " + pantalla.dataset.cambio));
+        cambio.appendChild(posicion);
       }
       var comparador = pantalla.querySelector("[data-comparador]");
       if (comparador) {
@@ -106,7 +114,9 @@
       var destino = document.getElementById(enlace.getAttribute("href").slice(1));
       if (!destino) return;
       e.preventDefault();
-      destino.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" });
+      // Al comienzo del bloque (su scroll-margin-top deja libre la cabecera): un bloque más alto
+      // que la ventana, centrado, quedaría con el título cortado.
+      destino.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
       destino.classList.remove("resaltado");
       void destino.offsetWidth;
       destino.classList.add("resaltado");

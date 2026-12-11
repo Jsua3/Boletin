@@ -317,6 +317,9 @@ class SeccionBalance(_Seccion):
         return bool(self.cifras) or any(g.barras for g in self.graficas)
 
 
+# Los ids que ya usa la página: un bloque de vitrina no puede llamarse igual.
+_ANCLAS_RESERVADAS = {"portada", "editorial", "contraportada"}
+_ANCLA_DE_SECCION = re.compile(r"seccion-\d+")
 _USUARIO_INSTAGRAM = re.compile(r"^[A-Za-z0-9._]{1,30}$")
 _DIRECCION_INSTAGRAM = re.compile(r"^(https?://)?(www\.)?instagram\.com/", re.IGNORECASE)
 
@@ -501,7 +504,12 @@ class Edicion(_Modelo):
 
     @model_validator(mode="after")
     def _anclas_de_los_monitores(self) -> "Edicion":
-        anclas = {sitio.ancla for s in self.secciones if s.tipo == "vitrina" for sitio in s.sitios}
+        anclas = [sitio.ancla for s in self.secciones if s.tipo == "vitrina" for sitio in s.sitios]
+        for ancla in anclas:
+            if ancla in _ANCLAS_RESERVADAS or _ANCLA_DE_SECCION.fullmatch(ancla):
+                raise ValueError(f"El ancla «{ancla}» está reservada para otra parte del boletín; usa otra")
+            if anclas.count(ancla) > 1:
+                raise ValueError(f"El ancla «{ancla}» se repite: cada bloque de una vitrina necesita la suya")
         for seccion in self.secciones:
             if seccion.tipo != "monitores":
                 continue

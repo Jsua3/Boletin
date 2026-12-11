@@ -629,3 +629,21 @@ def test_monitor_con_instagram_y_proyecto_sin_ancla(carpeta_edicion):
     santiago = html.css("#seccion-08 li.monitor")[1]
     assert santiago.css_first("span.monitor__proyecto").text(strip=True) == "Otro proyecto"
     assert santiago.css_first("a.instagram").attributes["href"] == "https://www.instagram.com/santi.rz/"
+
+
+def test_carrusel_accesible(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    html = HTMLParser(renderizar(edicion_con_vitrina(carpeta_edicion), Modo.FINAL))
+
+    carrusel = html.css_first(".carrusel")
+    assert carrusel.attributes["role"] == "region"
+    assert "tabindex" not in carrusel.attributes  # lo pone el script, que es el que lo hace útil
+    pantalla = html.css_first(".pantalla")
+    assert pantalla.attributes["role"] == "group"
+    assert pantalla.attributes["aria-label"] == "1 de 2: Portada"
+    assert html.css_first(".comparador__control").attributes["aria-valuetext"] == "Antes 50 %, después 50 %"
+    assert "1 de 2" in html.css_first(".carrusel__cambio").text()
+    cifra = html.css(".cifra-cambio")[0].css_first("b").text()
+    assert "antes 8" in cifra and "ahora 0" in cifra
+    assert "{% if" not in html.html

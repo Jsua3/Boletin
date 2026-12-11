@@ -297,3 +297,18 @@ def test_retratos_incluyen_monitores_y_celulares(carpeta_edicion):
 
     assert {"a2.jpg", "d2.jpg", "monitor-a.jpg"} <= retratos
     assert "a1.jpg" not in retratos
+
+
+
+@pytest.mark.parametrize(
+    "ancla, motivo",
+    [("nexo-humboldt", "se repite"), ("portada", "reservada"), ("seccion-03", "reservada")],
+)
+def test_anclas_repetidas_o_reservadas_no_cargan(carpeta_edicion, ancla, motivo):
+    from conftest import edicion_con_vitrina
+
+    def cambiar(datos):
+        datos["secciones"][-1]["sitios"][0]["ancla"] = ancla
+
+    with pytest.raises(ValidationError, match=motivo):
+        edicion_con_vitrina(carpeta_edicion, cambiar)
