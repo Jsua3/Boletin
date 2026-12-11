@@ -358,3 +358,137 @@ def test_qr_de_la_contraportada_se_puede_escalar(carpeta_edicion):
     svg = html.css_first("#contraportada .contraportada__enlace svg")
     assert "viewbox" in {k.lower() for k in svg.attributes}
     assert "width" not in svg.attributes
+
+
+# ---------- Dibujos de trazo ----------
+
+
+def _con_dibujos(carpeta_edicion, **cambios) -> Edicion:
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"][0]["dibujo"] = "barras"
+    datos["secciones"][0]["cifras"][0]["dibujo"] = "mundo"
+    datos["secciones"][2]["proyectos"].append(
+        {"nombre": "Café con Valor", "descripcion": "Sin foto.", "dibujo": "cafe"}
+    )
+    datos["secciones"][2]["proyectos"][0]["dibujo"] = "huella"  # tiene foto: manda la foto
+    datos.update(cambios)
+    return Edicion.model_validate(datos)
+
+
+def test_sin_dibujos_no_hay_dibujos(carpeta_edicion):
+    html = HTMLParser(renderizar(cargar(carpeta_edicion), Modo.FINAL))
+
+    assert html.css("svg.dibujo") == []
+
+
+def test_encabezado_lleva_su_dibujo(carpeta_edicion):
+    html = HTMLParser(renderizar(_con_dibujos(carpeta_edicion), Modo.FINAL))
+
+    dibujo = html.css_first("#seccion-01 .encabezado svg.dibujo.encabezado__dibujo")
+    assert dibujo.attributes["aria-hidden"] == "true"
+    assert html.css_first("#seccion-02 .encabezado svg.dibujo") is None
+
+
+def test_cifra_lleva_su_dibujo(carpeta_edicion):
+    html = HTMLParser(renderizar(_con_dibujos(carpeta_edicion), Modo.FINAL))
+
+    cifras = html.css("#seccion-01 .cifra")
+    assert cifras[0].css_first("svg.dibujo.cifra__dibujo") is not None
+    assert cifras[1].css_first("svg.dibujo") is None
+
+
+def test_proyecto_sin_foto_lleva_su_dibujo_y_con_foto_manda_la_foto(carpeta_edicion):
+    html = HTMLParser(renderizar(_con_dibujos(carpeta_edicion), Modo.FINAL))
+
+    con_foto, sin_foto = html.css("#seccion-03 .proyecto")
+    assert con_foto.css_first("img") is not None
+    assert con_foto.css_first("svg.dibujo") is None
+    assert sin_foto.css_first("svg.dibujo.proyecto__dibujo") is not None
+
+
+def test_contraportada_sin_foto_lleva_paisaje_y_con_foto_no(carpeta_edicion):
+    sin_foto = HTMLParser(renderizar(cargar(carpeta_edicion), Modo.FINAL))
+    con_foto = HTMLParser(
+        renderizar(_con_dibujos(carpeta_edicion, contraportada={"foto": "siembra.jpg"}), Modo.FINAL)
+    )
+
+    assert sin_foto.css_first("#contraportada svg.contraportada__paisaje") is not None
+    assert con_foto.css_first("#contraportada svg.contraportada__paisaje") is None
+
+
+# ---------- Balance anual ----------
+
+
+def test_balance_dibuja_cifras_y_graficas(carpeta_edicion):
+    from conftest import edicion_con_balance
+
+    html = HTMLParser(renderizar(edicion_con_balance(carpeta_edicion), Modo.FINAL))
+
+    seccion = html.css_first("#seccion-07.seccion--balance")
+    assert "proyección social" in seccion.css_first(".balance__intro").text()
+    assert [b.text() for b in seccion.css(".balance__cifra b")] == ["28", "1.171"]
+    assert len(seccion.css(".balance__cifra svg.dibujo")) == 2
+    graficas = seccion.css(".balance__grafica")
+    assert [g.css_first("h3").text() for g in graficas] == [
+        "Personas beneficiadas por eje",
+        "Personas beneficiadas por ODS",
+    ]
+    ejes = graficas[0].css(".balance__fila")
+    assert ejes[0].css_first(".balance__fila-nombre b").text() == "Eje 3"
+    assert ejes[0].css_first("svg.dibujo") is not None
+    assert "11 actividades" in ejes[0].css_first(".balance__fila-valor").text()
+    assert "--v:1.000" in ejes[0].css_first(".balance__pista i").attributes["style"]
+    assert "--v:0.250" in ejes[1].css_first(".balance__pista i").attributes["style"]
+    ods = graficas[1].css(".balance__fila")
+    assert ods[0].css_first(".balance__insignia").text() == "13"
+    assert "balance__fila--destacada" in ods[0].attributes["class"]
+    assert "balance__fila--destacada" not in ods[1].attributes["class"]
+    assert "acción por el clima" in graficas[1].css_first(".balance__nota").text()
+    assert "Indicadores" in seccion.css_first(".balance__fuente").text()
+
+
+def test_balance_vacio_no_dibuja_bloques(carpeta_edicion):
+    from conftest import edicion_con_balance
+
+    vacio = {"tipo": "balance", "etiqueta": "Balance 2026", "titulo": "Balance *2026*"}
+
+    html = HTMLParser(renderizar(edicion_con_balance(carpeta_edicion, vacio), Modo.BORRADOR))
+
+    seccion = html.css_first("#seccion-07")
+    assert seccion.css(".pendiente")
+    for bloque in (".balance__cifras", ".balance__graficas", ".balance__fuente"):
+        assert seccion.css_first(bloque) is None, bloque
+
+
+def test_balance_con_barras_en_cero_no_se_rompe(carpeta_edicion):
+    from conftest import BALANCE, edicion_con_balance
+
+    ceros = {
+        "titulo": "Ceros",
+        "barras": [{"nombre": "A", "valor": 0}, {"nombre": "B", "valor": 0}],
+    }
+
+    html = HTMLParser(
+        renderizar(
+            edicion_con_balance(carpeta_edicion, dict(BALANCE, graficas=[ceros])), Modo.FINAL
+        )
+    )
+
+    anchos = [i.attributes["style"] for i in html.css("#seccion-07 .balance__pista i")]
+    assert anchos == ["--v:0.000", "--v:0.000"]
+
+
+def test_balance_escapa_el_texto(carpeta_edicion):
+    from conftest import BALANCE, edicion_con_balance
+
+    sucio = dict(
+        BALANCE,
+        introduccion="A & B <script>x</script>",
+        graficas=[{"titulo": "<b>t</b>", "barras": [{"nombre": "C & D", "valor": 1}]}],
+    )
+
+    crudo = renderizar(edicion_con_balance(carpeta_edicion, sucio), Modo.FINAL)
+
+    assert "<script>x" not in crudo
+    assert "A &amp; B &lt;script&gt;" in crudo
+    assert "&lt;b&gt;t&lt;/b&gt;" in crudo

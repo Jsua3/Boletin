@@ -1,6 +1,10 @@
+{% from "_dibujos.html.j2" import dibujo %}
   <div class="cifras">
 {% for cifra in s.seccion.cifras %}
     <div class="cifra">
+{% if cifra.dibujo %}
+      {{ dibujo(cifra.dibujo, "cifra__dibujo") }}
+{% endif %}
       <b class="cifra__valor">{{ cifra.valor }}</b>
       <span class="cifra__texto">{{ cifra.texto }}</span>
     </div>

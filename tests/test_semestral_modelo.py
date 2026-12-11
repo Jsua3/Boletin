@@ -181,3 +181,62 @@ def test_docentes_nombran_sus_fotos(carpeta_edicion):
 
     assert {"docente-uno.jpg", "docente-dos.jpg"} <= set(nombradas)
     assert fotos_de_retrato(edicion) == ["docente-uno.jpg", "docente-dos.jpg"]
+
+
+# ---------- Dibujos de trazo ----------
+
+
+def test_dibujo_desconocido_dice_los_validos(carpeta_edicion):
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"][0]["cifras"][0]["dibujo"] = "unicornio"
+    (carpeta_edicion / "edicion.toml").write_text(tomli_w.dumps(datos), encoding="utf-8")
+
+    with pytest.raises(ErrorEdicion) as error:
+        cargar(carpeta_edicion)
+
+    mensaje = str(error.value)
+    assert "«unicornio» no es válido" in mensaje
+    assert "mundo" in mensaje and "casco" in mensaje
+
+
+def test_dibujo_es_opcional_en_apartado_cifra_y_proyecto(carpeta_edicion):
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"][0]["dibujo"] = "barras"
+    datos["secciones"][0]["cifras"][0]["dibujo"] = "mundo"
+
+    edicion = Edicion.model_validate(datos)
+
+    assert edicion.secciones[0].dibujo == "barras"
+    assert edicion.secciones[0].cifras[0].dibujo == "mundo"
+    assert edicion.secciones[0].cifras[1].dibujo is None
+
+
+# ---------- Balance anual ----------
+
+
+def test_balance_valido_no_tiene_pendientes(carpeta_edicion):
+    from conftest import edicion_con_balance
+
+    edicion = edicion_con_balance(carpeta_edicion)
+
+    assert edicion.secciones[-1].tipo == "balance"
+    assert pendientes(edicion) == []
+
+
+def test_balance_vacio_queda_pendiente(carpeta_edicion):
+    from conftest import edicion_con_balance
+
+    vacio = {"tipo": "balance", "etiqueta": "Balance 2026", "titulo": "Balance *2026*"}
+
+    lugares = [p.lugar for p in pendientes(edicion_con_balance(carpeta_edicion, vacio))]
+
+    assert lugares == ["07 · Balance 2026 — Balance *2026*"]
+
+
+def test_barra_con_valor_negativo_es_error(carpeta_edicion):
+    from conftest import BALANCE, edicion_con_balance
+
+    grafica = {"titulo": "X", "barras": [{"nombre": "Mal", "valor": -3}]}
+
+    with pytest.raises(ValidationError):
+        edicion_con_balance(carpeta_edicion, dict(BALANCE, graficas=[grafica]))

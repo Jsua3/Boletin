@@ -11,7 +11,7 @@ from pathlib import Path
 import tomli_w
 from pydantic import BaseModel, ConfigDict
 
-from boletin_semestral.modelo import Cifra, Edicion
+from boletin_semestral.modelo import Edicion
 
 _log = logging.getLogger(__name__)
 
@@ -21,6 +21,12 @@ MODELO = "claude-opus-5-5"
 class _Esquema(BaseModel):
     # Todo obligatorio y sin claves extra: el esquema JSON se manda tal cual a Claude.
     model_config = ConfigDict(extra="forbid")
+
+
+class CifraSugerida(_Esquema):
+    # No reutiliza modelo.Cifra: esa tiene campos opcionales (dibujo) que no van en el esquema.
+    valor: str
+    texto: str
 
 
 class ProyectoSugerido(_Esquema):
@@ -33,7 +39,7 @@ class ProyectoSugerido(_Esquema):
 class Sugerencia(_Esquema):
     seccion: str
     cuerpo: str
-    cifras: list[Cifra]
+    cifras: list[CifraSugerida]
     proyectos: list[ProyectoSugerido]
 
 
