@@ -2,11 +2,17 @@
 
 import pytest
 import tomli_w
-from conftest import SISTEMA, edicion_con_sistema, leer_datos
+from conftest import DOCENTES, SISTEMA, edicion_con_docentes, edicion_con_sistema, leer_datos
 from pydantic import ValidationError
 
 from boletin_semestral.edicion import ErrorEdicion, cargar
-from boletin_semestral.modelo import Edicion, antetitulo, fotos_nombradas, pendientes
+from boletin_semestral.modelo import (
+    Edicion,
+    antetitulo,
+    fotos_de_retrato,
+    fotos_nombradas,
+    pendientes,
+)
 
 
 def _edicion(carpeta, **cambios) -> Edicion:
@@ -149,3 +155,29 @@ def test_icono_desconocido_dice_los_validos(carpeta_edicion):
     assert "icono" in mensaje
     assert "lupita" in mensaje
     assert "diana" in mensaje
+
+
+def test_docentes_validos_no_tienen_pendientes(carpeta_edicion):
+    edicion = edicion_con_docentes(carpeta_edicion)
+
+    assert edicion.secciones[-1].tipo == "docentes"
+    assert pendientes(edicion) == []
+
+
+def test_docentes_vacio_queda_pendiente(carpeta_edicion):
+    vacio = {k: v for k, v in DOCENTES.items() if k != "docentes"}
+
+    faltan = pendientes(edicion_con_docentes(carpeta_edicion, vacio))
+
+    assert [(p.lugar, p.motivo) for p in faltan] == [
+        ("07 · Docentes — Vinculación de *docentes*", "Sin contenido")
+    ]
+
+
+def test_docentes_nombran_sus_fotos(carpeta_edicion):
+    edicion = edicion_con_docentes(carpeta_edicion)
+
+    nombradas = fotos_nombradas(edicion)
+
+    assert {"docente-uno.jpg", "docente-dos.jpg"} <= set(nombradas)
+    assert fotos_de_retrato(edicion) == ["docente-uno.jpg", "docente-dos.jpg"]

@@ -82,8 +82,13 @@ Primer párrafo del editorial.
 
 Segundo párrafo. Los párrafos se separan con una línea en blanco.
 """
+cita = "Una frase corta del editorial, para destacarla."
 firma = "Coordinación de Proyección Social"
 ```
+
+La `cita` es opcional: sale en letra manuscrita roja después del primer párrafo. En el PDF la
+contraportada lleva además la dirección web de la edición y su código QR, para que quien lo lea
+impreso llegue a la versión en línea.
 
 Debajo va una sección `[[secciones]]` por cada página del boletín, en el orden en que aparecen. Todas
 tienen estos campos:
@@ -102,7 +107,7 @@ tienen estos campos:
 
 No se puede escribir HTML: el programa lo muestra tal cual, como texto.
 
-**Los siete tipos de sección**, cada uno con un ejemplo:
+**Los ocho tipos de sección**, cada uno con un ejemplo:
 
 `texto`: un texto con fotos. La primera foto va grande arriba; las otras dos, abajo, con su pie.
 
@@ -234,6 +239,24 @@ Los iconos se eligen por su nombre: `diana`, `enlace`, `personas`, `grafica`, `h
 `arbol`, `bombillo`, `libro`, `egresado`, `lupa`, `lista`, `caja`, `barras` y `medalla`. Son
 opcionales; un eje sin icono muestra su número.
 
+`docentes`: los docentes de los proyectos, cada uno con su retrato, su nombre y sus proyectos.
+La introducción, la foto y los proyectos son opcionales; un docente sin foto muestra sus
+iniciales. Los retratos se ven mejor recortados en vertical (4:5), hasta los hombros, y con al
+menos 400 px de ancho.
+
+```toml
+[[secciones]]
+tipo = "docentes"
+etiqueta = "Docentes"
+titulo = "Vinculación de *docentes*"
+introduccion = "Los docentes que lideran los proyectos postulados para 2027."
+
+[[secciones.docentes]]
+nombre = "Andrea Gómez Escudero"
+foto = "docente-andrea-gomez-escudero.jpg"
+proyectos = ["Más allá del grano, Café con Valor"]
+```
+
 **Las fotos**
 
 - Cópialas en `datos/semestral/2026-2/fotos/`.
@@ -337,7 +360,7 @@ ediciones anteriores.
 |---|---|
 | `edicion.toml, línea N: no es un TOML válido (...)` | Hay un error de escritura en esa línea: casi siempre una comilla sin cerrar o una coma de más. |
 | `Hay errores en edicion.toml:` seguido de `Sección N («...»), campo ...` | Ve a esa sección y corrige el campo que nombra; el mensaje dice qué esperaba. |
-| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen, sistema` | El `tipo` está mal escrito. Usa uno de los siete. |
+| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen, sistema, docentes` | El `tipo` está mal escrito. Usa uno de los ocho. |
 | `este campo no existe (¿está bien escrito?)` | Ese nombre de campo tiene un error de dedo, o el campo no es de ese tipo de sección. |
 | `vale 101.0 y debe ser como máximo 100.0` | Los valores del comparativo van de 0 a 100. |
 | `el enlace del video debe empezar con https://` | Copia el enlace completo desde el navegador. |

@@ -5,6 +5,7 @@ que crezca sin necesidad (spec §13).
 """
 
 import io
+from collections.abc import Collection
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -14,6 +15,8 @@ from boletin_semestral.edicion import ErrorEdicion
 LADO_MAXIMO = 1800
 PESO_MAXIMO = 1_500_000
 ANCHO_MINIMO = 1000
+# Un retrato se dibuja a unos 55 mm de ancho: con 400 px sale nítido.
+ANCHO_MINIMO_RETRATO = 400
 
 _EXTENSIONES = {".jpg", ".jpeg", ".png"}
 _CALIDAD_INICIAL = 85
@@ -37,13 +40,17 @@ def reducir(carpeta_fotos: Path) -> list[str]:
     return cambiadas
 
 
-def pequenas(carpeta_fotos: Path, nombres: list[str]) -> list[str]:
-    """Las fotos de menos de ANCHO_MINIMO px de ancho: en el PDF se verán borrosas."""
+def pequenas(carpeta_fotos: Path, nombres: list[str], retratos: Collection[str] = ()) -> list[str]:
+    """Las fotos demasiado angostas para su uso: en el PDF se verán borrosas.
+
+    Una foto pide ANCHO_MINIMO px; un retrato (los nombrados en `retratos`), ANCHO_MINIMO_RETRATO.
+    """
     resultado = []
     for nombre in nombres:
+        minimo = ANCHO_MINIMO_RETRATO if nombre in retratos else ANCHO_MINIMO
         try:
             with Image.open(Path(carpeta_fotos) / nombre) as imagen:
-                if imagen.size[0] < ANCHO_MINIMO:
+                if imagen.size[0] < minimo:
                     resultado.append(nombre)
         except OSError:
             raise _ilegible(nombre) from None

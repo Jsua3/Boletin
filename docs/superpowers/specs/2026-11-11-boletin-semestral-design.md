@@ -173,6 +173,7 @@ Cada `[[secciones]]` tiene estos campos comunes:
 | `videos` | `videos = [{ titulo, enlace, miniatura }]` | Videos de la proyección social |
 | `imagen` | `archivo`, `descripcion` (texto alternativo obligatorio) | Infografías u otras imágenes a página completa |
 | `sistema` | `objetivo`, `pdi`, `ejes` (con `lineas`), `sublineas`, `metodologia`, `teoria_del_cambio`, `evaluacion`, `productos`; `icono` opcional en cada ficha | Sistema de Proyección Social, dibujado con el diseño del boletín (ver `2026-12-09-infografia-sistema-design.md`) |
+| `docentes` | `introduccion`; `docentes = [{ nombre, foto, proyectos }]` | Docentes de los proyectos, con retrato (ver `2026-12-10-apartado-docentes-design.md`) |
 
 El tipo `imagen` se agregó al escribir este documento: la página 7 del Vol. 7 es una infografía, y
 ninguno de los otros cinco tipos la cubría.

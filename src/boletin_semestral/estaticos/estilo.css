@@ -553,6 +553,27 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   .video__impreso.solo-impresion { display: grid; }
   .con-movimiento .cifra { opacity: 1; transform: none; transition: none; }
   .cifra, .proyecto, .indicador, figure, .video { break-inside: avoid; }
+
+  /* Un apartado sigue en la hoja del anterior si cabe entero; si no, empieza en una hoja nueva.
+     Nunca se parte (salvo que no quepa ni en una hoja sola). El margen se pierde en el salto. */
+  .pagina.seccion { break-inside: avoid; }
+  .pagina.seccion + .pagina.seccion { break-before: auto; margin-top: 34px; }
+
+  /* Mosaico: la foto principal a la izquierda y las demás apiladas a su derecha, arriba del
+     texto. Con una sola foto de más, las dos van lado a lado y del mismo tamaño. */
+  .seccion--texto:has(> .fotos-par) {
+    display: grid; grid-template-columns: 2fr 1fr; column-gap: 14px; align-content: start;
+  }
+  .seccion--texto:has(> .fotos-par figure:only-child) { grid-template-columns: 1fr 1fr; }
+  .seccion--texto:has(> .fotos-par) > * { grid-column: 1 / -1; }
+  .seccion--texto:has(> .fotos-par) > .pendiente { grid-row: 2; }
+  .seccion--texto:has(> .fotos-par) > .foto-principal { grid-column: 1; grid-row: 3; }
+  .seccion--texto:has(> .fotos-par) > .fotos-par {
+    grid-column: 2; grid-row: 3; display: flex; flex-direction: column; gap: 10px; margin: 0;
+  }
+  .seccion--texto:has(> .fotos-par) > .cuerpo { grid-row: 4; margin-top: 14px; }
+  .seccion--texto:has(> .fotos-par) .foto-principal img,
+  .seccion--texto:has(> .fotos-par) .fotos-par img { aspect-ratio: 4 / 3; }
 }
 
 /* ==========================================================================
@@ -749,3 +770,96 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
 .sistema__eje-num { font: 700 1.6rem/1 var(--display); color: #fff; }
 /* Con una sola tarjeta, la tarjeta ocupa todo el ancho. */
 .sistema__metodo:has(> :only-child), .sistema__productos:has(> :only-child) { grid-template-columns: 1fr; }
+
+/* ==========================================================================
+   Apartado «Docentes» (tipo `docentes`): retrato 4:5, nombre y proyectos.
+   Tres columnas en pantalla ancha y al imprimir; dos en el celular.
+   Diseño: docs/superpowers/specs/2026-12-10-apartado-docentes-design.md
+   ========================================================================== */
+.docentes__intro { max-width: 60ch; margin: 0 0 24px; font-size: 1rem; line-height: 1.5; color: var(--texto-suave); }
+.docentes {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px;
+}
+.docente { min-width: 0; break-inside: avoid; }
+.docente__foto, .docente__iniciales {
+  display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 61, 104, .08), 0 8px 22px rgba(20, 61, 104, .12);
+}
+.docente__foto { object-fit: cover; object-position: 50% 30%; background: var(--linea); }
+.docente__iniciales {
+  display: grid; place-items: center; background: var(--azul); color: #fff;
+  font: 400 3.2rem/1 var(--manuscrita);
+}
+.docente__nombre {
+  margin: 16px 0 0; font: 700 1.06rem/1.25 var(--texto-base); color: var(--azul);
+  overflow-wrap: anywhere;
+}
+.docente__proyectos {
+  list-style: none; margin: 8px 0 0; padding: 0 0 0 10px; border-left: 2px solid #f1c3c6;
+}
+.docente__proyectos li { font: 600 .8rem/1.4 var(--texto-base); color: var(--rojo); overflow-wrap: anywhere; }
+.docente__proyectos li + li { margin-top: 6px; }
+
+@media screen and (max-width: 699px) {
+  .docentes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .docentes__intro { margin-bottom: 18px; font-size: .95rem; }
+  .docente__nombre { margin-top: 10px; font-size: .95rem; }
+  .docente__iniciales { font-size: 2.4rem; }
+  .docente__proyectos { padding-left: 8px; }
+}
+
+@media print {
+  .docentes__intro { margin-bottom: 14px; font-size: .9rem; }
+  .docentes { gap: 18px 22px; }
+  .docente__foto, .docente__iniciales { width: 80%; box-shadow: none; }
+  .docente__nombre { margin-top: 8px; font-size: .92rem; }
+  .docente__proyectos { margin-top: 5px; }
+  .docente__proyectos li { font-size: .7rem; line-height: 1.35; }
+  .docente__proyectos li + li { margin-top: 3px; }
+}
+
+/* ==========================================================================
+   Editorial con cita y contraportada con enlace a la web.
+   Diseño: docs/superpowers/specs/2026-12-10-pdf-sin-huecos-design.md
+   ========================================================================== */
+.editorial .cuerpo > p:first-child { font-size: 1.12em; line-height: 1.55; color: var(--texto); }
+.editorial__cita { margin: 1.5rem 0; padding: .1rem 0 .1rem 1.1rem; border-left: 3px solid var(--rojo); }
+.editorial__cita p { font: 400 1.75rem/1.25 var(--manuscrita); color: var(--rojo); }
+.contraportada__enlace { display: none; }
+
+@media print {
+  /* La editorial ocupa su hoja: la firma baja al pie. */
+  .editorial { display: flex; flex-direction: column; min-height: 262mm; }
+  .editorial .cuerpo p { font-size: 1.16rem; line-height: 1.7; }
+  .editorial .cuerpo > p:first-child { font-size: 1.3rem; line-height: 1.6; }
+  .editorial__cita { margin: 2rem 0; }
+  .editorial .cuerpo .editorial__cita p { font-size: 2.3rem; line-height: 1.25; }
+  .editorial > .firma {
+    margin-top: auto; align-self: flex-start; padding-top: 12px; border-top: 2px solid var(--rojo);
+  }
+
+  /* Sin foto, la contraportada pone el enlace en el centro y la marca al pie de la hoja. */
+  .contraportada:not(:has(.contraportada__foto)) {
+    display: flex; flex-direction: column; min-height: 262mm;
+  }
+  .contraportada:not(:has(.contraportada__foto)) .contraportada__enlace {
+    margin-block: auto; grid-template-columns: 1fr; justify-items: center; text-align: center;
+  }
+  .contraportada:not(:has(.contraportada__foto)) .contraportada__enlace svg { width: 150px; height: 150px; }
+  .contraportada__enlace.solo-impresion {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;
+    margin: 18px 0; color: var(--azul);
+  }
+  .contraportada__enlace svg { width: 104px; height: 104px; }
+  .contraportada__enlace span { display: block; font: 700 1.05rem/1.3 var(--texto-base); }
+  .contraportada__enlace a { font: 600 .95rem/1.4 var(--texto-base); color: var(--rojo); text-decoration: none; }
+  /* Con foto, el QR va en la esquina de abajo, junto a la marca: no le suma alto a la hoja. */
+  .contraportada:has(.contraportada__foto) { position: relative; }
+  .contraportada:has(.contraportada__foto) .contraportada__enlace {
+    position: absolute; right: 0; bottom: 0; margin: 0; max-width: 46%;
+  }
+  .contraportada:not(:has(.contraportada__foto)) .contraportada__cuerpo {
+    border-top: 2px solid var(--linea); padding-top: 22px;
+  }
+}

@@ -10,13 +10,15 @@
 # - noticias y fotos que la Coordinación envió en diciembre: V Encuentro de Egresados,
 #   Encuentro de Proveedores Sostenibles y Diplomado en Sostenibilidad con Urbaser, y
 #   recolección de tapas.
+# - retratos de los docentes de los proyectos («FOTOS DOCENTES PROYECTOS», 2 de diciembre),
+#   con nombres y proyectos confirmados el 10 de diciembre.
 # El titular y el editorial son una propuesta para que la Coordinación los revise.
 # Lo que no llegó quedó como pendiente.
 
 volumen = 8
 semestre = "2026-2"
 fecha = "Diciembre 2026"
-estado = "borrador"
+estado = "aprobada"
 
 [portada]
 titular = "Ecohumboldt, entre las 20 experiencias significativas del país en acción climática"
@@ -33,6 +35,7 @@ En las empresas, 129 estudiantes de Ingeniería Industrial y de Ingeniería de S
 
 Gracias a nuestros docentes, monitores, egresados y empresas aliadas. Seguimos trabajando para que lo que se aprende en la Facultad llegue a donde más se necesita.
 """
+cita = "La ingeniería se demuestra en el territorio."
 firma = "Coordinación de Proyección Social"
 
 [[secciones]]
@@ -69,6 +72,71 @@ descripcion = "Proyecto de proyección social aprobado para la vigencia 2026, en
 nombre = "Articulación Ecohumboldt PRAE"
 docentes = ["Juan Sebastián Bustamante", "Mónica Vásquez"]
 descripcion = "En los colegios NUSEFA, Nuestra Señora de Belén, INEM, Gimnasio Contemporáneo y Bosques de Pinares."
+
+[[secciones]]
+tipo = "proyectos"
+etiqueta = "Propuestas 2027"
+titulo = "Proyectos para *2027*"
+
+[[secciones.proyectos]]
+nombre = "Más allá del grano, Café con Valor"
+docentes = ["Andrea Gómez Escudero"]
+descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+
+[[secciones.proyectos]]
+nombre = "Emplemetrix: ecosistema de empleabilidad e impacto de egresados"
+docentes = ["Arle Morales Ortiz"]
+descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+
+[[secciones.proyectos]]
+nombre = "Fortalecimiento organizativo y digitalización de la economía popular del Quindío"
+docentes = ["Jhon Gil Morales", "Mónica Vásquez", "José Alfredo Ramírez"]
+descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+
+[[secciones.proyectos]]
+nombre = "Articulación de PRAE con biodiversidad y avifauna en 4 colegios del Quindío"
+docentes = ["Juan Sebastián Bustamante", "Mónica Vásquez"]
+descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+
+[[secciones]]
+tipo = "docentes"
+etiqueta = "Docentes"
+titulo = "Vinculación de *docentes*"
+# Los retratos van recortados a 4:5, hasta los hombros. Orden: el de los Proyectos 2027.
+introduccion = "Los docentes que lideran los proyectos postulados a la convocatoria de proyección social para 2027."
+
+[[secciones.docentes]]
+nombre = "Andrea Gómez Escudero"
+foto = "docente-andrea-gomez-escudero.jpg"
+proyectos = ["Más allá del grano, Café con Valor"]
+
+[[secciones.docentes]]
+nombre = "Arle Morales Ortiz"
+foto = "docente-arle-morales-ortiz.jpg"
+proyectos = ["Emplemetrix: ecosistema de empleabilidad e impacto de egresados"]
+
+[[secciones.docentes]]
+nombre = "Jhon Gil Morales Díaz"
+foto = "docente-jhon-gil-morales-diaz.jpg"
+proyectos = ["Fortalecimiento organizativo y digitalización de la economía popular del Quindío"]
+
+[[secciones.docentes]]
+nombre = "José Alfredo Ramírez"
+foto = "docente-jose-alfredo-ramirez.jpg"
+proyectos = ["Fortalecimiento organizativo y digitalización de la economía popular del Quindío"]
+
+[[secciones.docentes]]
+nombre = "Mónica María Vásquez Arias"
+foto = "docente-monica-maria-vasquez-arias.jpg"
+proyectos = [
+  "Fortalecimiento organizativo y digitalización de la economía popular del Quindío",
+  "Articulación de PRAE con biodiversidad y avifauna en 4 colegios del Quindío",
+]
+
+[[secciones.docentes]]
+nombre = "Juan Sebastián Bustamante"
+foto = "docente-juan-sebastian-bustamante.jpg"
+proyectos = ["Articulación de PRAE con biodiversidad y avifauna en 4 colegios del Quindío"]
 
 [[secciones]]
 tipo = "texto"
@@ -231,36 +299,12 @@ indicadores = [
   { nombre = "Proyectos de práctica implementados", anterior = 92.0, actual = 94.0 },
 ]
 
-[[secciones]]
-tipo = "proyectos"
-etiqueta = "Aprendizaje con impacto"
-titulo = "Proyectos *nucleares*"
-pendiente = "Faltan los proyectos nucleares del semestre y sus empresas aliadas. Pedir a: Coordinación de Proyección Social."
-
-[[secciones]]
-tipo = "proyectos"
-etiqueta = "Propuestas 2027"
-titulo = "Proyectos para *2027*"
-
-[[secciones.proyectos]]
-nombre = "Más allá del grano, Café con Valor"
-docentes = ["Andrea Gómez Escudero"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
-
-[[secciones.proyectos]]
-nombre = "Emplemetrix: ecosistema de empleabilidad e impacto de egresados"
-docentes = ["Arle Morales Ortiz"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
-
-[[secciones.proyectos]]
-nombre = "Fortalecimiento organizativo y digitalización de la economía popular del Quindío"
-docentes = ["Jhon Gil Morales"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
-
-[[secciones.proyectos]]
-nombre = "Articulación de PRAE con biodiversidad y avifauna en 4 colegios del Quindío"
-docentes = ["Juan Sebastián Bustamante"]
-descripcion = "Postulado a la convocatoria de proyectos de proyección social, vigencia 2027."
+# Oculto en el Vol. 8: la Coordinación no envió estos datos a tiempo. Para el Vol. 9, quita los «# ».
+# [[secciones]]
+# tipo = "proyectos"
+# etiqueta = "Aprendizaje con impacto"
+# titulo = "Proyectos *nucleares*"
+# pendiente = "Faltan los proyectos nucleares del semestre y sus empresas aliadas. Pedir a: Coordinación de Proyección Social."
 
 [[secciones]]
 tipo = "texto"
@@ -275,14 +319,9 @@ fotos = [
   { archivo = "encuentro-egresados.jpg", pie = "V Encuentro de Egresados Humboldt, 12 de noviembre de 2026" },
 ]
 
-[[secciones]]
-tipo = "cifras"
-etiqueta = "Docentes"
-titulo = "Vinculación de *docentes*"
-pendiente = "Faltan los docentes vinculados por programa. Pedir a: Coordinación de Proyección Social."
-
-[[secciones]]
-tipo = "videos"
-etiqueta = "Videos"
-titulo = "Videos de la *proyección social*"
-pendiente = "Faltan los enlaces de los videos del semestre. Pedir a: Coordinación de Proyección Social."
+# Oculto en el Vol. 8: la Coordinación no envió estos datos a tiempo. Para el Vol. 9, quita los «# ».
+# [[secciones]]
+# tipo = "videos"
+# etiqueta = "Videos"
+# titulo = "Videos de la *proyección social*"
+# pendiente = "Faltan los enlaces de los videos del semestre. Pedir a: Coordinación de Proyección Social."

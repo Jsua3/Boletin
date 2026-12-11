@@ -5,10 +5,18 @@ Se saltan si no hay Chromium; `BOLETIN_CHROMIUM` permite usar otro ejecutable (v
 
 import json
 import os
+import re
 from pathlib import Path
 
 import pytest
-from conftest import edicion_con_sistema, escribir_edicion, leer_datos
+from conftest import (
+    DOCENTES,
+    edicion_con_docentes,
+    edicion_con_sistema,
+    escribir_edicion,
+    foto_jpg,
+    leer_datos,
+)
 from playwright.sync_api import Browser, Page
 
 from boletin_semestral import pdf
@@ -550,3 +558,149 @@ def test_sistema_cabe_en_una_hoja_al_imprimir(navegador, carpeta_edicion, tmp_pa
 
     alto = pagina.evaluate("document.getElementById('seccion-07').offsetHeight")
     assert alto <= pdf._ALTO_UTIL_PX
+
+
+def test_docentes_en_celular_no_se_desborda(navegador, carpeta_edicion, tmp_path):
+    edicion = edicion_con_docentes(carpeta_edicion)
+    web = escribir_edicion(edicion, carpeta_edicion, tmp_path / "web")
+
+    pagina, errores = _abrir(navegador, web, 390, 844, ancla="#seccion-07")
+
+    assert pagina.evaluate(_SIN_DESBORDE)
+    assert pagina.evaluate(_TEXTOS_CHICOS) == []
+    assert errores == []
+    columnas = pagina.evaluate(
+        "getComputedStyle(document.querySelector('.docentes')).gridTemplateColumns"
+    )
+    assert len(columnas.split()) == 2
+
+
+def test_docentes_caben_en_una_hoja_al_imprimir(navegador, carpeta_edicion, tmp_path):
+    # El peor caso razonable: seis docentes, cada uno con dos proyectos de nombre largo.
+    largos = [
+        "Fortalecimiento organizativo y digitalización de la economía popular del Quindío",
+        "Articulación de PRAE con biodiversidad y avifauna en 4 colegios del Quindío",
+    ]
+    seis = [
+        {
+            "nombre": f"Docente de nombre largo {n}",
+            "foto": f"docente-{'uno' if n % 2 else 'dos'}.jpg",
+            "proyectos": largos,
+        }
+        for n in range(1, 7)
+    ]
+    edicion = edicion_con_docentes(carpeta_edicion, dict(DOCENTES, docentes=seis))
+    web = escribir_edicion(edicion, carpeta_edicion, tmp_path / "web")
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+
+    pagina.emulate_media(media="print")
+
+    alto = pagina.evaluate("document.getElementById('seccion-07').offsetHeight")
+    assert alto <= pdf._ALTO_UTIL_PX
+
+
+# ---------- Hojas del PDF: sin páginas a medio llenar ----------
+
+
+def _con(carpeta_edicion, *secciones) -> Edicion:
+    """La edición de prueba con estos apartados al final (el primero queda como el 07)."""
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"].extend(secciones)
+    return Edicion.model_validate(datos)
+
+
+def _corto(n: int) -> dict:
+    return {
+        "tipo": "proyectos",
+        "etiqueta": f"Corto {n}",
+        "titulo": f"Apartado *corto {n}*",
+        "proyectos": [{"nombre": "Proyecto breve", "descripcion": "Una línea."}],
+    }
+
+
+_MEDIANO = {
+    "tipo": "texto",
+    "etiqueta": "Mediano",
+    "titulo": "Apartado *mediano*",
+    "cuerpo": "\n\n".join(
+        ["Texto de relleno que ocupa varias líneas del ancho de la hoja impresa. " * 4] * 9
+    ),
+}
+
+
+def _hojas(navegador, edicion, carpeta_edicion, destino) -> int:
+    """Cuántas hojas tiene el PDF de la edición, impreso como lo hace `pdf.generar_pdf`."""
+    web = escribir_edicion(edicion, carpeta_edicion, destino)
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+    pagina.emulate_media(media="print")
+    datos = pagina.pdf(format="A4", print_background=True, margin=pdf._MARGENES)
+    return len(re.findall(rb"/Type\s*/Page[^s]", datos))
+
+
+def test_mosaico_pone_las_fotos_arriba_y_juntas(navegador, carpeta_edicion, tmp_path):
+    for nombre in ("a.jpg", "b.jpg", "c.jpg"):
+        foto_jpg(carpeta_edicion / "fotos" / nombre)
+    tres_fotos = {
+        "tipo": "texto",
+        "etiqueta": "Mosaico",
+        "titulo": "Con *tres fotos*",
+        "cuerpo": "Un párrafo.",
+        "fotos": [{"archivo": n, "pie": n} for n in ("a.jpg", "b.jpg", "c.jpg")],
+    }
+    web = escribir_edicion(_con(carpeta_edicion, tres_fotos), carpeta_edicion, tmp_path / "web")
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+
+    pagina.emulate_media(media="print")
+
+    caja = {
+        sel: pagina.locator(f"#seccion-07 {sel}").bounding_box()
+        for sel in (".foto-principal", ".fotos-par", ".cuerpo")
+    }
+    principal, par, cuerpo = caja[".foto-principal"], caja[".fotos-par"], caja[".cuerpo"]
+    assert par["x"] >= principal["x"] + principal["width"] - 1
+    assert abs(par["y"] - principal["y"]) <= 2
+    assert cuerpo["y"] >= max(principal["y"] + principal["height"], par["y"] + par["height"]) - 1
+
+
+def test_apartado_corto_comparte_hoja(navegador, carpeta_edicion, tmp_path):
+    uno = _hojas(navegador, _con(carpeta_edicion, _corto(1)), carpeta_edicion, tmp_path / "a")
+
+    dos = _hojas(
+        navegador, _con(carpeta_edicion, _corto(1), _corto(2)), carpeta_edicion, tmp_path / "b"
+    )
+
+    assert dos == uno
+
+
+def test_apartado_que_no_cabe_empieza_hoja_nueva(navegador, carpeta_edicion, tmp_path):
+    # Guarda contra hojas en blanco: el apartado que no cabe suma exactamente una hoja.
+    uno = _hojas(navegador, _con(carpeta_edicion, _corto(1)), carpeta_edicion, tmp_path / "a")
+
+    con_mediano = _hojas(
+        navegador, _con(carpeta_edicion, _corto(1), _MEDIANO), carpeta_edicion, tmp_path / "b"
+    )
+
+    assert con_mediano == uno + 1
+
+
+def test_contraportada_sin_foto_baja_al_pie(navegador, carpeta_edicion, tmp_path):
+    web = escribir_edicion(cargar(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+
+    pagina.emulate_media(media="print")
+
+    hoja = pagina.locator("#contraportada").bounding_box()
+    cuerpo = pagina.locator(".contraportada__cuerpo").bounding_box()
+    pie = cuerpo["y"] + cuerpo["height"] - hoja["y"]
+    assert pdf._ALTO_UTIL_PX - 40 <= pie <= pdf._ALTO_UTIL_PX
+
+
+def test_contraportada_con_foto_cabe_en_una_hoja(navegador, carpeta_edicion, tmp_path):
+    # El bloque del QR no debe alargarla: con o sin foto, la contraportada es una sola hoja.
+    sin_foto = _hojas(navegador, _con(carpeta_edicion), carpeta_edicion, tmp_path / "a")
+    datos = leer_datos(carpeta_edicion)
+    datos["contraportada"] = {"foto": "siembra.jpg"}
+
+    con_foto = _hojas(navegador, Edicion.model_validate(datos), carpeta_edicion, tmp_path / "b")
+
+    assert con_foto == sin_foto

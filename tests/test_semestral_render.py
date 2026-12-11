@@ -1,7 +1,13 @@
 """El HTML del boletín: el mismo documento sirve para la web y para el PDF."""
 
 import pytest
-from conftest import SISTEMA, edicion_con_sistema, leer_datos
+from conftest import (
+    DOCENTES,
+    SISTEMA,
+    edicion_con_docentes,
+    edicion_con_sistema,
+    leer_datos,
+)
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from boletin_semestral.edicion import cargar
@@ -247,3 +253,108 @@ def test_sistema_escapa_el_texto(carpeta_edicion):
     assert "<script>x" not in crudo
     assert "A &amp; B &lt;script&gt;" in crudo
     assert "&lt;b&gt;uno&lt;/b&gt;" in crudo
+
+
+def test_docentes_dibuja_cada_ficha(carpeta_edicion):
+    html = HTMLParser(renderizar(edicion_con_docentes(carpeta_edicion), Modo.FINAL))
+
+    seccion = html.css_first("#seccion-07.seccion--docentes")
+    assert "proyectos postulados para 2027" in seccion.css_first(".docentes__intro").text()
+    fichas = seccion.css(".docente")
+    assert [f.css_first(".docente__nombre").text(strip=True) for f in fichas] == [
+        "Andrea Gómez Escudero",
+        "Mónica María Vásquez Arias",
+        "José Alfredo Ramírez",
+    ]
+    proyectos = [[li.text(strip=True) for li in f.css(".docente__proyectos li")] for f in fichas]
+    assert proyectos == [
+        ["Más allá del grano, Café con Valor"],
+        ["Economía popular del Quindío", "PRAE con biodiversidad y avifauna"],
+        ["Economía popular del Quindío"],
+    ]
+    assert fichas[0].css_first("img.docente__foto").attributes["src"] == "fotos/docente-uno.jpg"
+
+
+def test_docente_sin_foto_muestra_iniciales(carpeta_edicion):
+    html = HTMLParser(renderizar(edicion_con_docentes(carpeta_edicion), Modo.FINAL))
+
+    sin_foto = html.css("#seccion-07 .docente")[2]
+    assert sin_foto.css_first(".docente__iniciales").text(strip=True) == "JR"
+    assert sin_foto.css("img") == []
+
+
+def test_docentes_vacio_no_dibuja_la_grilla(carpeta_edicion):
+    vacio = {k: v for k, v in DOCENTES.items() if k != "docentes"}
+
+    html = HTMLParser(renderizar(edicion_con_docentes(carpeta_edicion, vacio), Modo.BORRADOR))
+
+    seccion = html.css_first("#seccion-07")
+    assert seccion.css(".pendiente")
+    assert seccion.css_first(".docentes") is None
+
+
+def test_docentes_escapa_el_texto(carpeta_edicion):
+    sucio = dict(
+        DOCENTES,
+        introduccion="A & B <script>x</script>",
+        docentes=[{"nombre": "<b>uno</b>", "proyectos": ["C & D"]}],
+    )
+
+    crudo = renderizar(edicion_con_docentes(carpeta_edicion, sucio), Modo.FINAL)
+
+    assert "<script>x" not in crudo
+    assert "A &amp; B &lt;script&gt;" in crudo
+    assert "&lt;b&gt;uno&lt;/b&gt;" in crudo
+    assert "C &amp; D" in crudo
+
+
+# ---------- Editorial con cita y contraportada con enlace ----------
+
+
+def _con_cita(carpeta_edicion, cita: str) -> Edicion:
+    datos = leer_datos(carpeta_edicion)
+    datos["editorial"]["cita"] = cita
+    return Edicion.model_validate(datos)
+
+
+def test_editorial_lleva_la_cita_despues_del_primer_parrafo(carpeta_edicion):
+    edicion = _con_cita(carpeta_edicion, "La ingeniería se demuestra en el territorio.")
+
+    html = HTMLParser(renderizar(edicion, Modo.FINAL))
+
+    cuerpo = html.css_first("#editorial .cuerpo")
+    assert [n.tag for n in cuerpo.iter()] == ["p", "blockquote", "p"]
+    cita = cuerpo.css_first("blockquote.editorial__cita")
+    assert cita.text(strip=True) == "La ingeniería se demuestra en el territorio."
+
+
+def test_editorial_sin_cita_no_dibuja_la_cita(carpeta_edicion):
+    html = HTMLParser(renderizar(cargar(carpeta_edicion), Modo.FINAL))
+
+    cuerpo = html.css_first("#editorial .cuerpo")
+    assert [n.tag for n in cuerpo.iter()] == ["p", "p"]
+
+
+def test_cita_escapa_el_texto(carpeta_edicion):
+    crudo = renderizar(_con_cita(carpeta_edicion, "A & B <script>x</script>"), Modo.FINAL)
+
+    assert "<script>x" not in crudo
+    assert "A &amp; B &lt;script&gt;" in crudo
+
+
+def test_contraportada_lleva_enlace_y_qr(carpeta_edicion):
+    html = HTMLParser(renderizar(cargar(carpeta_edicion), Modo.FINAL))
+
+    enlace = html.css_first("#contraportada .contraportada__enlace.solo-impresion")
+    assert enlace.css_first("a").attributes["href"] == "https://jsua3.github.io/Boletin/vol-8/"
+    assert "jsua3.github.io/Boletin/vol-8" in enlace.text()
+    assert enlace.css_first("svg") is not None
+
+
+def test_qr_de_la_contraportada_se_puede_escalar(carpeta_edicion):
+    # Sin viewBox, el CSS agranda la caja del SVG pero no el dibujo del código.
+    html = HTMLParser(renderizar(cargar(carpeta_edicion), Modo.FINAL))
+
+    svg = html.css_first("#contraportada .contraportada__enlace svg")
+    assert "viewbox" in {k.lower() for k in svg.attributes}
+    assert "width" not in svg.attributes

@@ -19,6 +19,8 @@ from boletin_semestral.modelo import Edicion, antetitulo, lugar_de, pendientes
 
 INSTITUCION = "Corporación Universitaria Empresarial Alexander von Humboldt"
 UNIDAD = "Proyección Social · Facultad de Ingenierías y Ciencias Básicas"
+# Donde GitHub Pages publica las ediciones: cada una vive en SITIO + "vol-N/".
+SITIO = "https://jsua3.github.io/Boletin/"
 ESTATICOS_SEMESTRAL = Path(__file__).parent / "estaticos"
 _LOGO = "logo-humboldt.png"
 _TIPOS_CON_FOTO = {"texto", "cifras", "proyectos", "imagen"}
@@ -69,6 +71,12 @@ def parrafos(cuerpo: str) -> Markup:
     return Markup("\n".join(html))
 
 
+def primero_y_resto(cuerpo: str) -> tuple[str, str]:
+    """El primer párrafo y el resto del texto, para poner algo entre los dos."""
+    partes = re.split(r"\n\s*\n", cuerpo.strip(), maxsplit=1)
+    return partes[0], partes[1] if len(partes) > 1 else ""
+
+
 def porcentaje(valor: float) -> str:
     """87.2 → «87,2 %», con coma decimal como se escribe en Colombia."""
     return f"{valor:.1f}".replace(".", ",") + " %"
@@ -89,9 +97,13 @@ def id_youtube(enlace: str) -> str | None:
     return None
 
 
-def qr(enlace: str) -> Markup:
-    """El código QR del enlace como SVG en línea, para la versión impresa."""
-    return Markup(segno.make(enlace, error="m").svg_inline(scale=3, dark="#143D68"))
+def qr(enlace: str, ajustable: bool = False) -> Markup:
+    """El código QR del enlace como SVG en línea, para la versión impresa.
+
+    `ajustable` lo deja sin ancho ni alto fijos (con viewBox), para que el CSS le dé el tamaño.
+    """
+    codigo = segno.make(enlace, error="m")
+    return Markup(codigo.svg_inline(scale=3, dark="#143D68", omitsize=ajustable))
 
 
 _ENTORNO = Environment(
@@ -101,7 +113,12 @@ _ENTORNO = Environment(
     lstrip_blocks=True,
 )
 _ENTORNO.filters.update(
-    manuscrita=manuscrita, parrafos=parrafos, porcentaje=porcentaje, id_youtube=id_youtube, qr=qr
+    manuscrita=manuscrita,
+    parrafos=parrafos,
+    primero_y_resto=primero_y_resto,
+    porcentaje=porcentaje,
+    id_youtube=id_youtube,
+    qr=qr,
 )
 
 
@@ -134,6 +151,7 @@ def renderizar(edicion: Edicion, modo: Modo) -> str:
         pendiente_editorial=motivos.get("Editorial"),
         institucion=INSTITUCION,
         unidad=UNIDAD,
+        sitio=SITIO,
     )
 
 
