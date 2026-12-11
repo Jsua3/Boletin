@@ -943,14 +943,22 @@ def test_flechas_y_pestanas_cambian_de_pantalla(pagina_vitrina):
     pagina_vitrina.click(".carrusel__flecha[data-ir='1']")
 
     assert pagina_vitrina.text_content("[data-cuenta]") == "2 / 2"
-    assert pagina_vitrina.text_content(".carrusel [data-url]") == "emprendelab.co/ruta-de-emprendimiento"
-    assert pagina_vitrina.text_content(".carrusel__cambio").startswith("Ruta de Emprendimiento en el celular.")
+    assert (
+        pagina_vitrina.text_content(".carrusel [data-url]")
+        == "emprendelab.co/ruta-de-emprendimiento"
+    )
+    assert pagina_vitrina.text_content(".carrusel__cambio").startswith(
+        "Ruta de Emprendimiento en el celular."
+    )
     assert pagina_vitrina.is_visible(".pantalla--celular")
 
     pagina_vitrina.click(".carrusel__pestanas button >> nth=0")
 
     assert pagina_vitrina.text_content("[data-cuenta]") == "1 / 2"
-    assert pagina_vitrina.get_attribute(".carrusel__pestanas button >> nth=0", "aria-pressed") == "true"
+    assert (
+        pagina_vitrina.get_attribute(".carrusel__pestanas button >> nth=0", "aria-pressed")
+        == "true"
+    )
 
 
 def test_teclado_y_control_del_comparador(pagina_vitrina):
@@ -963,7 +971,9 @@ def test_teclado_y_control_del_comparador(pagina_vitrina):
     pagina_vitrina.fill(".pantalla.activa .comparador__control", "20")
 
     corte = ".pantalla.activa .comparador"
-    assert pagina_vitrina.eval_on_selector(corte, "c => c.style.getPropertyValue('--corte')") == "20%"
+    assert (
+        pagina_vitrina.eval_on_selector(corte, "c => c.style.getPropertyValue('--corte')") == "20%"
+    )
     # Las flechas del control deslizante mueven la línea, no cambian de pantalla.
     pagina_vitrina.focus(".pantalla.activa .comparador__control")
     pagina_vitrina.keyboard.press("ArrowRight")
@@ -998,7 +1008,12 @@ def test_al_imprimir_se_ven_todas_las_pantallas(pagina_vitrina):
 
     assert all(p.is_visible() for p in pagina_vitrina.query_selector_all(".carrusel .pantalla"))
     assert pagina_vitrina.is_visible(".sitio__direccion svg")
-    for oculto in (".carrusel__flecha", ".carrusel__pestanas", ".carrusel__cambio", ".sitio__boton"):
+    for oculto in (
+        ".carrusel__flecha",
+        ".carrusel__pestanas",
+        ".carrusel__cambio",
+        ".sitio__boton",
+    ):
         assert not pagina_vitrina.is_visible(oculto), oculto
 
 
@@ -1027,7 +1042,11 @@ def test_vitrina_en_celular_no_se_desborda(navegador, carpeta_edicion, tmp_path)
         sitio = datos["secciones"][-1]["sitios"][0]
         base = sitio["pantallas"][0]
         sitio["pantallas"] = [
-            dict(base, nombre=f"Pantalla con un nombre largo {n}", direccion="emprendelab.co/" + "x" * 60)
+            dict(
+                base,
+                nombre=f"Pantalla con un nombre largo {n}",
+                direccion="emprendelab.co/" + "x" * 60,
+            )
             for n in range(1, 9)
         ]
 
@@ -1048,7 +1067,9 @@ def test_vitrina_en_celular_no_se_desborda(navegador, carpeta_edicion, tmp_path)
 def _web_monitores(carpeta_edicion, tmp_path) -> Path:
     from conftest import edicion_con_monitores
 
-    return escribir_edicion(edicion_con_monitores(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+    return escribir_edicion(
+        edicion_con_monitores(carpeta_edicion), carpeta_edicion, tmp_path / "web"
+    )
 
 
 def test_proyecto_del_monitor_lleva_y_resalta(navegador, carpeta_edicion, tmp_path):
@@ -1069,18 +1090,61 @@ def test_monitores_en_celular_una_por_fila_y_fotos_pequenas(navegador, carpeta_e
 
     assert pagina.evaluate(_SIN_DESBORDE)
     assert errores == []
-    columnas = pagina.evaluate("getComputedStyle(document.querySelector('.monitores')).gridTemplateColumns")
+    columnas = pagina.evaluate(
+        "getComputedStyle(document.querySelector('.monitores')).gridTemplateColumns"
+    )
     assert len(columnas.split()) == 1
     assert _caja(pagina, ".monitor__foto")["ancho"] <= 120
 
 
 def test_fotos_de_monitores_pequenas_en_computador(navegador, carpeta_edicion, tmp_path):
-    pagina, _ = _abrir(navegador, _web_monitores(carpeta_edicion, tmp_path), 1440, 900, ancla="#seccion-08")
+    pagina, _ = _abrir(
+        navegador, _web_monitores(carpeta_edicion, tmp_path), 1440, 900, ancla="#seccion-08"
+    )
 
     foto = _caja(pagina, ".monitor__foto")
     assert foto["ancho"] <= 120 and abs(foto["ancho"] - foto["alto"]) < 1
-    columnas = pagina.evaluate("getComputedStyle(document.querySelector('.monitores')).gridTemplateColumns")
+    columnas = pagina.evaluate(
+        "getComputedStyle(document.querySelector('.monitores')).gridTemplateColumns"
+    )
     assert len(columnas.split()) == 3
+
+
+def _web_proyecto_sin_enlace(carpeta_edicion, tmp_path) -> Path:
+    """Como en el Vol. 8: Santiago con un proyecto que no es un bloque del boletín."""
+    from conftest import edicion_con_monitores
+
+    def sin_enlace(datos):
+        datos["secciones"][-1]["monitores"][1]["proyecto"] = "Renovación de puntos ecológicos"
+
+    return escribir_edicion(
+        edicion_con_monitores(carpeta_edicion, sin_enlace), carpeta_edicion, tmp_path / "web"
+    )
+
+
+def test_en_el_pdf_el_proyecto_sin_enlace_no_lleva_borde(navegador, carpeta_edicion, tmp_path):
+    """Al imprimir, los proyectos son texto azul; el que no lleva enlace perdía el relleno pero no
+    el borde, que quedaba pegado a las letras."""
+    web = _web_proyecto_sin_enlace(carpeta_edicion, tmp_path)
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+    pagina.emulate_media(media="print")
+
+    borde = "getComputedStyle(document.querySelector('span.monitor__proyecto')).borderTopWidth"
+    assert pagina.evaluate(borde) == "0px"
+
+
+def test_un_proyecto_largo_se_parte_en_lineas_parejas(navegador, carpeta_edicion, tmp_path):
+    """A 720 px, con tres tarjetas por fila, «Renovación de puntos ecológicos» no cabe en una
+    línea: las dos quedan parejas en vez de dejar «ecológicos» sola."""
+    web = _web_proyecto_sin_enlace(carpeta_edicion, tmp_path)
+    pagina, _ = _abrir(navegador, web, 720, 900, ancla="#seccion-08")
+
+    anchos = pagina.evaluate(
+        "(() => { const r = document.createRange();"
+        " r.selectNodeContents(document.querySelector('span.monitor__proyecto'));"
+        " return [...r.getClientRects()].map(c => c.width); })()"
+    )
+    assert len(anchos) >= 2 and min(anchos) / max(anchos) >= 0.6
 
 
 def test_al_imprimir_cargan_todas_las_imagenes_de_la_vitrina(navegador, carpeta_edicion, tmp_path):
@@ -1099,7 +1163,26 @@ def test_la_vitrina_empieza_hoja_nueva_al_imprimir(navegador, carpeta_edicion, t
     pagina, _ = _abrir(navegador, _web_vitrina(carpeta_edicion, tmp_path), pdf._ANCHO_UTIL_PX, 1000)
     pagina.emulate_media(media="print")
 
-    assert pagina.evaluate("getComputedStyle(document.querySelector('.seccion--vitrina')).breakBefore") == "page"
+    assert (
+        pagina.evaluate("getComputedStyle(document.querySelector('.seccion--vitrina')).breakBefore")
+        == "page"
+    )
+
+
+def test_al_imprimir_las_tildes_del_antetitulo_no_pasan_a_la_hoja_anterior(
+    navegador, carpeta_edicion, tmp_path
+):
+    """Con `line-height: 1`, la tilde de «DIAGNÓSTICO» sobresalía de su línea y, como el bloque
+    abría hoja, Chromium la pintaba al pie de la anterior. Al imprimir, el texto cabe en su caja."""
+    pagina, _ = _abrir(navegador, _web_vitrina(carpeta_edicion, tmp_path), pdf._ANCHO_UTIL_PX, 1000)
+    pagina.emulate_media(media="print")
+
+    sobresale = pagina.evaluate(
+        "[...document.querySelectorAll('.sitio__antetitulo')].map(e => {"
+        " const r = document.createRange(); r.selectNodeContents(e);"
+        " return e.getBoundingClientRect().top - r.getBoundingClientRect().top; })"
+    )
+    assert sobresale and max(sobresale) <= 0
 
 
 def test_en_celular_la_pestana_activa_queda_a_la_vista(navegador, carpeta_edicion, tmp_path):
@@ -1108,9 +1191,13 @@ def test_en_celular_la_pestana_activa_queda_a_la_vista(navegador, carpeta_edicio
     def ocho(datos):
         sitio = datos["secciones"][-1]["sitios"][0]
         base = sitio["pantallas"][0]
-        sitio["pantallas"] = [dict(base, nombre=f"Pantalla {n}", pestana=f"Pestaña {n}") for n in range(1, 9)]
+        sitio["pantallas"] = [
+            dict(base, nombre=f"Pantalla {n}", pestana=f"Pestaña {n}") for n in range(1, 9)
+        ]
 
-    web = escribir_edicion(edicion_con_vitrina(carpeta_edicion, ocho), carpeta_edicion, tmp_path / "web")
+    web = escribir_edicion(
+        edicion_con_vitrina(carpeta_edicion, ocho), carpeta_edicion, tmp_path / "web"
+    )
     pagina, _ = _abrir(navegador, web, 390, 844, ancla="#seccion-07", reduced_motion="reduce")
 
     pagina.click(".carrusel__pestanas button >> nth=0")

@@ -265,16 +265,11 @@ cierre = "Además, se desarrollaron retos empresariales con **Lenus Capital Part
 ancla = "emprendelab-co"
 antetitulo = "Sitio web"
 nombre = "emprendelab.co, renovado"
-texto = "Más de la mitad de las páginas estaban vacías, los botones de la portada llevaban a un sitio de pruebas y muchos títulos casi no se leían. En cuatro semanas el sitio se rehízo con la identidad de la universidad."
+# Sin texto ni cifras: el 11 de diciembre Juan José pidió no dar tanto detalle. Quedan el carrusel,
+# los créditos (quién lo hizo y quién lo acompañó) y el botón al sitio.
 enlace = "https://emprendelab.co/"
 boton = "Visitar emprendelab.co"
 nota = "Capturas: antes, 9 de noviembre de 2026; después, noviembre y diciembre de 2026."
-cifras = [
-  { antes = "8", despues = "0", texto = "botones de la portada rotos" },
-  { antes = "185", despues = "36", texto = "palabras en el bloque de texto más largo" },
-  { despues = "11 de 12", texto = "páginas con contenido reorganizadas" },
-  { despues = "28", texto = "páginas revisadas en computador y celular" },
-]
 
 [[secciones.sitios.creditos]]
 rol = "Rediseño"
@@ -302,7 +297,7 @@ pestana = "Ruta"
 direccion = "emprendelab.co/ruta-de-emprendimiento"
 antes = "elab-ruta-antes.jpg"
 despues = "elab-ruta-despues.jpg"
-cambio = "Los bloques de hasta 185 palabras se volvieron módulos cortos: hoy ninguno pasa de 36."
+cambio = "Los bloques largos de texto se volvieron módulos cortos."
 
 [[secciones.sitios.pantallas]]
 nombre = "Nosotros"
@@ -331,7 +326,7 @@ nombre = "Pie de página"
 direccion = "emprendelab.co"
 antes = "elab-pie-antes.jpg"
 despues = "elab-pie-despues.jpg"
-cambio = "Antes no decía de quién era el sitio; ahora lleva el logo de la universidad, la Cámara de Comercio y la línea del Ministerio, en las 28 páginas."
+cambio = "Antes no decía de quién era el sitio; ahora lleva el logo de la universidad, la Cámara de Comercio y la línea del Ministerio, en todas las páginas."
 
 [[secciones.sitios.pantallas]]
 nombre = "Ruta de Emprendimiento en el celular"
@@ -365,7 +360,7 @@ captura_flotante = "nexo-conversacion.jpg"
 [[secciones.sitios.creditos]]
 rol = "Creada por"
 personas = [
-  { nombre = "Sebastián Ordóñez", detalle = "monitor de proyección social, Ingeniería de Software" },
+  { nombre = "Sebastián Ordóñez", detalle = "monitor de proyección social, Ingeniería de Software", instagram = "sebastian_789o" },
 ]
 
 [[secciones]]
@@ -373,8 +368,9 @@ tipo = "monitores"
 etiqueta = "Monitores"
 dibujo = "insignia"
 titulo = "Monitores de *proyección social*"
-# Orden de la Coordinación. Santiago no tuvo proyecto. Los Instagram que falten se agregan con
-# `instagram = "usuario"` cuando lleguen; sin ellos la tarjeta no muestra nada.
+# Orden de la Coordinación. El proyecto de Santiago (puntos ecológicos) no tiene bloque en el
+# boletín, así que va sin enlace. Su Instagram no se encontró; si aparece, va con
+# `instagram = "usuario"` (sin él, la tarjeta no muestra nada).
 # Fotos: las que mandó Juan José Sua Gómez el 11 de diciembre, recortadas en cuadrado (salen redondas).
 introduccion = "Un reconocimiento especial a nuestros monitores de proyección social: con su creatividad e ingenio diseñaron soluciones que mejoraron los proyectos y las actividades del área."
 
@@ -384,11 +380,13 @@ programa = "Ingeniería de Software"
 foto = "monitor-sebastian-ordonez.jpg"
 proyecto = "Nexo Humboldt"
 ancla = "nexo-humboldt"
+instagram = "sebastian_789o"
 
 [[secciones.monitores]]
 nombre = "Santiago Rojas Zabala"
 programa = "Ingeniería Industrial"
 foto = "monitor-santiago-rojas-zabala.jpg"
+proyecto = "Renovación de puntos ecológicos"
 
 [[secciones.monitores]]
 nombre = "Juan José Sua Gómez"

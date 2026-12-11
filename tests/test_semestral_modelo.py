@@ -252,12 +252,20 @@ def test_vitrina_se_carga_y_nombra_sus_fotos(carpeta_edicion):
     vitrina = next(s for s in edicion.secciones if s.tipo == "vitrina")
 
     assert [p.etiqueta_corta for p in vitrina.sitios[0].pantallas] == ["Portada", "Celular"]
-    assert vitrina.nombres_de_fotos() == ["a1.jpg", "d1.jpg", "a2.jpg", "d2.jpg", "cap.jpg", "flo.jpg"]
+    assert vitrina.nombres_de_fotos() == [
+        "a1.jpg",
+        "d1.jpg",
+        "a2.jpg",
+        "d2.jpg",
+        "cap.jpg",
+        "flo.jpg",
+    ]
     assert pendientes(edicion) == []
 
 
 @pytest.mark.parametrize(
-    "escrito", ["suaa_35", "@suaa_35", "https://www.instagram.com/suaa_35/", "instagram.com/suaa_35"]
+    "escrito",
+    ["suaa_35", "@suaa_35", "https://www.instagram.com/suaa_35/", "instagram.com/suaa_35"],
 )
 def test_instagram_se_guarda_como_usuario(escrito):
     from boletin_semestral.modelo import Monitor, PersonaCredito
@@ -297,7 +305,6 @@ def test_retratos_incluyen_monitores_y_celulares(carpeta_edicion):
 
     assert {"a2.jpg", "d2.jpg", "monitor-a.jpg"} <= retratos
     assert "a1.jpg" not in retratos
-
 
 
 @pytest.mark.parametrize(
