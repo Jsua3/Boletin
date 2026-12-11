@@ -164,6 +164,6 @@ def copiar_estaticos(destino: Path) -> None:
     """Deja junto al HTML la hoja de estilos, los scripts, las fuentes y el escudo."""
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
-    for nombre in ("estilo.css", "movimiento.js", "riel.js", _LOGO):
+    for nombre in ("estilo.css", "movimiento.js", "riel.js", _LOGO, "icono-32.png", "icono-180.png"):
         shutil.copyfile(ESTATICOS_SEMESTRAL / nombre, destino / nombre)
     shutil.copytree(ESTATICOS_SEMESTRAL / "fuentes", destino / "fuentes", dirs_exist_ok=True)

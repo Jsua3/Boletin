@@ -117,9 +117,16 @@ def test_parrafos_y_negrita():
 def test_copiar_estaticos(tmp_path):
     copiar_estaticos(tmp_path)
 
-    for nombre in ("estilo.css", "movimiento.js", "riel.js", "logo-humboldt.png"):
+    for nombre in ("estilo.css", "movimiento.js", "riel.js", "logo-humboldt.png", "icono-32.png", "icono-180.png"):
         assert (tmp_path / nombre).is_file()
     assert len(list((tmp_path / "fuentes").glob("*.woff2"))) == 5
+
+
+def test_icono_de_la_pestana(carpeta_edicion):
+    html = HTMLParser(renderizar(cargar(carpeta_edicion), Modo.FINAL))
+
+    assert html.css_first('link[rel="icon"]').attributes["href"] == "icono-32.png"
+    assert html.css_first('link[rel="apple-touch-icon"]').attributes["href"] == "icono-180.png"
 
 
 ANCLAS = ["#portada", "#editorial"] + [f"#seccion-{n:02d}" for n in range(1, 7)]
