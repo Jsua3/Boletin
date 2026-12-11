@@ -368,8 +368,9 @@ tipo = "monitores"
 etiqueta = "Monitores"
 dibujo = "insignia"
 titulo = "Monitores de *proyección social*"
-# Orden de la Coordinación. Santiago no tuvo proyecto y su Instagram no se encontró; si aparece, se
-# agrega con `instagram = "usuario"` (sin él, la tarjeta no muestra nada).
+# Orden de la Coordinación. El proyecto de Santiago (puntos ecológicos) no tiene bloque en el
+# boletín, así que va sin enlace. Su Instagram no se encontró; si aparece, va con
+# `instagram = "usuario"` (sin él, la tarjeta no muestra nada).
 # Fotos: las que mandó Juan José Sua Gómez el 11 de diciembre, recortadas en cuadrado (salen redondas).
 introduccion = "Un reconocimiento especial a nuestros monitores de proyección social: con su creatividad e ingenio diseñaron soluciones que mejoraron los proyectos y las actividades del área."
 
@@ -385,6 +386,7 @@ instagram = "sebastian_789o"
 nombre = "Santiago Rojas Zabala"
 programa = "Ingeniería Industrial"
 foto = "monitor-santiago-rojas-zabala.jpg"
+proyecto = "Renovación de puntos ecológicos"
 
 [[secciones.monitores]]
 nombre = "Juan José Sua Gómez"
