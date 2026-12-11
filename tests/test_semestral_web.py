@@ -919,3 +919,119 @@ def test_sin_barra_de_scroll_clasica_en_el_computador(navegador, carpeta_edicion
     pagina, _ = _abrir(navegador, web, 1440, 900)
 
     assert pagina.evaluate("getComputedStyle(document.documentElement).scrollbarWidth") == "none"
+
+
+# ---------- Apartado «vitrina»: el carrusel de antes y después ----------
+
+
+def _web_vitrina(carpeta_edicion, tmp_path) -> Path:
+    from conftest import edicion_con_vitrina
+
+    return escribir_edicion(edicion_con_vitrina(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+
+@pytest.fixture
+def pagina_vitrina(navegador, carpeta_edicion, tmp_path) -> Page:
+    pagina, errores = _abrir(
+        navegador, _web_vitrina(carpeta_edicion, tmp_path), 1280, 900, ancla="#seccion-07"
+    )
+    assert errores == []
+    return pagina
+
+
+def test_flechas_y_pestanas_cambian_de_pantalla(pagina_vitrina):
+    pagina_vitrina.click(".carrusel__flecha[data-ir='1']")
+
+    assert pagina_vitrina.text_content("[data-cuenta]") == "2 / 2"
+    assert pagina_vitrina.text_content(".carrusel [data-url]") == "emprendelab.co/ruta-de-emprendimiento"
+    assert pagina_vitrina.text_content(".carrusel__cambio").startswith("Ruta de Emprendimiento en el celular.")
+    assert pagina_vitrina.is_visible(".pantalla--celular")
+
+    pagina_vitrina.click(".carrusel__pestanas button >> nth=0")
+
+    assert pagina_vitrina.text_content("[data-cuenta]") == "1 / 2"
+    assert pagina_vitrina.get_attribute(".carrusel__pestanas button >> nth=0", "aria-pressed") == "true"
+
+
+def test_teclado_y_control_del_comparador(pagina_vitrina):
+    pagina_vitrina.focus(".carrusel")
+    pagina_vitrina.keyboard.press("ArrowRight")
+    assert pagina_vitrina.text_content("[data-cuenta]") == "2 / 2"
+    pagina_vitrina.keyboard.press("ArrowLeft")
+    assert pagina_vitrina.text_content("[data-cuenta]") == "1 / 2"
+
+    pagina_vitrina.fill(".pantalla.activa .comparador__control", "20")
+
+    corte = ".pantalla.activa .comparador"
+    assert pagina_vitrina.eval_on_selector(corte, "c => c.style.getPropertyValue('--corte')") == "20%"
+    # Las flechas del control deslizante mueven la línea, no cambian de pantalla.
+    pagina_vitrina.focus(".pantalla.activa .comparador__control")
+    pagina_vitrina.keyboard.press("ArrowRight")
+    assert pagina_vitrina.text_content("[data-cuenta]") == "1 / 2"
+
+
+def test_sin_script_primera_pantalla_y_sin_flechas(navegador, carpeta_edicion, tmp_path):
+    pagina, _ = _abrir(
+        navegador,
+        _web_vitrina(carpeta_edicion, tmp_path),
+        1280,
+        900,
+        ancla="#seccion-07",
+        java_script_enabled=False,
+    )
+
+    assert pagina.is_visible(".pantalla.activa .comparador")
+    assert not pagina.is_visible(".pantalla--celular")
+    assert not pagina.is_visible(".carrusel__flecha")
+    assert not pagina.is_visible(".carrusel__pestanas")
+
+
+def test_al_imprimir_se_ven_todas_las_pantallas(pagina_vitrina):
+    pagina_vitrina.click(".carrusel__flecha[data-ir='1']")
+
+    pagina_vitrina.emulate_media(media="print")
+
+    assert all(p.is_visible() for p in pagina_vitrina.query_selector_all(".carrusel .pantalla"))
+    assert pagina_vitrina.is_visible(".sitio__direccion svg")
+    for oculto in (".carrusel__flecha", ".carrusel__pestanas", ".carrusel__cambio", ".sitio__boton"):
+        assert not pagina_vitrina.is_visible(oculto), oculto
+
+
+def test_reducir_movimiento_sin_pista(navegador, carpeta_edicion, tmp_path):
+    pagina, _ = _abrir(
+        navegador,
+        _web_vitrina(carpeta_edicion, tmp_path),
+        1280,
+        900,
+        ancla="#seccion-07",
+        reduced_motion="reduce",
+    )
+    pagina.wait_for_timeout(500)
+
+    assert pagina.query_selector(".comparador.pista") is None
+
+
+def test_la_linea_ensena_que_se_arrastra(pagina_vitrina):
+    pagina_vitrina.wait_for_selector(".pantalla.activa .comparador.pista", timeout=3000)
+
+
+def test_vitrina_en_celular_no_se_desborda(navegador, carpeta_edicion, tmp_path):
+    from conftest import edicion_con_vitrina
+
+    def ocho(datos):
+        sitio = datos["secciones"][-1]["sitios"][0]
+        base = sitio["pantallas"][0]
+        sitio["pantallas"] = [
+            dict(base, nombre=f"Pantalla con un nombre largo {n}", direccion="emprendelab.co/" + "x" * 60)
+            for n in range(1, 9)
+        ]
+
+    edicion = edicion_con_vitrina(carpeta_edicion, ocho)
+    web = escribir_edicion(edicion, carpeta_edicion, tmp_path / "web")
+    pagina, errores = _abrir(navegador, web, 390, 844, ancla="#seccion-07")
+
+    assert pagina.evaluate(_SIN_DESBORDE)
+    assert errores == []
+    pestanas = _caja(pagina, ".carrusel__pestanas")
+    assert pestanas["alto"] < 48  # una sola fila que se desplaza de lado
+    assert _caja(pagina, ".carrusel .marco__url")["derecha"] <= 390

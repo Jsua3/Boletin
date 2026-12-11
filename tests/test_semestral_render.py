@@ -117,7 +117,7 @@ def test_parrafos_y_negrita():
 def test_copiar_estaticos(tmp_path):
     copiar_estaticos(tmp_path)
 
-    for nombre in ("estilo.css", "movimiento.js", "riel.js", "logo-humboldt.png", "icono-32.png", "icono-180.png"):
+    for nombre in ("estilo.css", "movimiento.js", "riel.js", "vitrina.js", "logo-humboldt.png", "icono-32.png", "icono-180.png"):
         assert (tmp_path / nombre).is_file()
     assert len(list((tmp_path / "fuentes").glob("*.woff2"))) == 5
 
@@ -547,7 +547,7 @@ def test_creditos_boton_y_qr(carpeta_edicion):
     assert boton.attributes["href"] == "https://emprendelab.co/"
     assert boton.attributes["rel"] == "noopener"
     assert boton.attributes["target"] == "_blank"
-    papel = html.css_first(".sitio__direccion.solo-papel")
+    papel = html.css_first(".sitio__direccion.solo-impresion")
     assert papel.css_first("svg") is not None
     assert "emprendelab.co" in papel.text()
 

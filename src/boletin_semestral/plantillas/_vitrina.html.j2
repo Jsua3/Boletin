@@ -103,7 +103,7 @@
 {% endif %}
 {% if sitio.enlace %}
       <a class="boton sitio__boton solo-pantalla" href="{{ sitio.enlace }}" target="_blank" rel="noopener">{{ sitio.boton or ("Visitar " ~ (sitio.enlace | direccion)) }} <span aria-hidden="true">↗</span></a>
-      <p class="sitio__direccion solo-papel">{{ sitio.enlace | qr(ajustable=True) }}<span>{{ sitio.enlace | direccion }}</span></p>
+      <p class="sitio__direccion solo-impresion">{{ sitio.enlace | qr(ajustable=True) }}<span>{{ sitio.enlace | direccion }}</span></p>
 {% endif %}
 {% if sitio.nota %}
       <p class="sitio__nota">{{ sitio.nota }}</p>
