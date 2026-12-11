@@ -365,7 +365,7 @@ captura_flotante = "nexo-conversacion.jpg"
 [[secciones.sitios.creditos]]
 rol = "Creada por"
 personas = [
-  { nombre = "Sebastián Ordóñez", detalle = "monitor de proyección social, Ingeniería de Software" },
+  { nombre = "Sebastián Ordóñez", detalle = "monitor de proyección social, Ingeniería de Software", instagram = "sebastian_789o" },
 ]
 
 [[secciones]]
@@ -373,8 +373,8 @@ tipo = "monitores"
 etiqueta = "Monitores"
 dibujo = "insignia"
 titulo = "Monitores de *proyección social*"
-# Orden de la Coordinación. Santiago no tuvo proyecto. Los Instagram que falten se agregan con
-# `instagram = "usuario"` cuando lleguen; sin ellos la tarjeta no muestra nada.
+# Orden de la Coordinación. Santiago no tuvo proyecto y su Instagram no se encontró; si aparece, se
+# agrega con `instagram = "usuario"` (sin él, la tarjeta no muestra nada).
 # Fotos: las que mandó Juan José Sua Gómez el 11 de diciembre, recortadas en cuadrado (salen redondas).
 introduccion = "Un reconocimiento especial a nuestros monitores de proyección social: con su creatividad e ingenio diseñaron soluciones que mejoraron los proyectos y las actividades del área."
 
@@ -384,6 +384,7 @@ programa = "Ingeniería de Software"
 foto = "monitor-sebastian-ordonez.jpg"
 proyecto = "Nexo Humboldt"
 ancla = "nexo-humboldt"
+instagram = "sebastian_789o"
 
 [[secciones.monitores]]
 nombre = "Santiago Rojas Zabala"
