@@ -12,13 +12,18 @@
 #   recolección de tapas.
 # - retratos de los docentes de los proyectos («FOTOS DOCENTES PROYECTOS», 2 de diciembre),
 #   con nombres y proyectos confirmados el 10 de diciembre.
+# - el trabajo con EmprendeLab que pidió la directora el 11 de diciembre: presentación «emprendelab.co,
+#   antes y después» de Juan José Sua Gómez (cifras y capturas), Nexo Humboldt (nexohumboldt.ai.studio)
+#   y los nombres de las dos empresas de los retos empresariales;
+# - los nombres, programas y proyectos de los monitores, confirmados por Juan José Sua Gómez el 11 de
+#   diciembre (Santiago Rojas Zabala no tuvo proyecto).
 # El titular y el editorial son una propuesta para que la Coordinación los revise.
 # Lo que no llegó quedó como pendiente.
 
 volumen = 8
 semestre = "2026-2"
 fecha = "Diciembre 2026"
-estado = "aprobada"
+estado = "borrador"
 
 [portada]
 titular = "Ecohumboldt, entre las 20 experiencias significativas del país en acción climática"
@@ -244,18 +249,155 @@ fotos = [
 ]
 
 [[secciones]]
-tipo = "texto"
+tipo = "vitrina"
+etiqueta = "EmprendeLab"
+dibujo = "navegador"
+titulo = "Fortalecimiento *empresarial*"
+# El trabajo de la Facultad con EmprendeLab, que pidió la directora el 11 de diciembre: el sitio
+# renovado por Juan José Sua Gómez, Nexo Humboldt de Sebastián Ordóñez y los retos empresariales
+# (de las empresas, la profesora pidió poco detalle: solo sus nombres).
+# Las capturas del sitio: antes, las del 9 de noviembre; después, el sitio publicado. La de Cursos
+# lleva tapado el usuario de administración. Nada sobre la seguridad del sitio va en el boletín.
+introduccion = "EmprendeLab es el ecosistema empresarial de la universidad: el lugar donde la academia y el sector productivo se encuentran. Este semestre la Facultad aportó a su trabajo con la región desde tres frentes."
+cierre = "Además, se desarrollaron retos empresariales con **Lenus Capital Partners** y **Eje Mágico Travel**, para aportar al fortalecimiento empresarial de la región."
+
+[[secciones.sitios]]
+ancla = "emprendelab-co"
+antetitulo = "Sitio web"
+nombre = "emprendelab.co, renovado"
+texto = "Más de la mitad de las páginas estaban vacías, los botones de la portada llevaban a un sitio de pruebas y muchos títulos casi no se leían. En cuatro semanas el sitio se rehízo con la identidad de la universidad."
+enlace = "https://emprendelab.co/"
+boton = "Visitar emprendelab.co"
+nota = "Capturas: antes, 9 de noviembre de 2026; después, noviembre y diciembre de 2026."
+cifras = [
+  { antes = "8", despues = "0", texto = "botones de la portada rotos" },
+  { antes = "185", despues = "36", texto = "palabras en el bloque de texto más largo" },
+  { despues = "11 de 12", texto = "páginas con contenido reorganizadas" },
+  { despues = "28", texto = "páginas revisadas en computador y celular" },
+]
+
+[[secciones.sitios.creditos]]
+rol = "Rediseño"
+personas = [
+  { nombre = "Juan José Sua Gómez", detalle = "monitor de proyección social, Ingeniería de Software", instagram = "suaa_35" },
+]
+
+[[secciones.sitios.creditos]]
+rol = "Con el acompañamiento de"
+personas = [
+  { nombre = "Arle Morales Ortiz", detalle = "docente" },
+  { nombre = "Jaime Andrés Echeverri Guerrero", detalle = "coordinador de EmprendeLab" },
+]
+
+[[secciones.sitios.pantallas]]
+nombre = "Portada"
+direccion = "emprendelab.co"
+antes = "elab-portada-antes.jpg"
+despues = "elab-portada-despues.jpg"
+cambio = "Del lima y el violeta al azul y el rojo de la universidad: los títulos se leen y los botones llevan a su página."
+
+[[secciones.sitios.pantallas]]
+nombre = "Ruta de Emprendimiento"
+pestana = "Ruta"
+direccion = "emprendelab.co/ruta-de-emprendimiento"
+antes = "elab-ruta-antes.jpg"
+despues = "elab-ruta-despues.jpg"
+cambio = "Los bloques de hasta 185 palabras se volvieron módulos cortos: hoy ninguno pasa de 36."
+
+[[secciones.sitios.pantallas]]
+nombre = "Nosotros"
+direccion = "emprendelab.co/nosotros"
+antes = "elab-nosotros-antes.jpg"
+despues = "elab-nosotros-despues.jpg"
+cambio = "Ahora presenta qué es EmprendeLab y pone primero a la Dirección."
+
+[[secciones.sitios.pantallas]]
+nombre = "Cursos"
+direccion = "emprendelab.co/cursos"
+antes = "elab-cursos-antes.jpg"
+despues = "elab-cursos-despues.jpg"
+cambio = "El listado tiene título y el cierre azul se lee; antes, el botón de WhatsApp era lima sobre blanco."
+
+[[secciones.sitios.pantallas]]
+nombre = "Tienda Humboldt"
+pestana = "Tienda"
+direccion = "emprendelab.co/tienda-humboldt"
+antes = "elab-tienda-antes.jpg"
+despues = "elab-tienda-despues.jpg"
+cambio = "Los cuatro productos en una sola fila, sobre blanco, y los testimonios sin repetidos."
+
+[[secciones.sitios.pantallas]]
+nombre = "Pie de página"
+direccion = "emprendelab.co"
+antes = "elab-pie-antes.jpg"
+despues = "elab-pie-despues.jpg"
+cambio = "Antes no decía de quién era el sitio; ahora lleva el logo de la universidad, la Cámara de Comercio y la línea del Ministerio, en las 28 páginas."
+
+[[secciones.sitios.pantallas]]
+nombre = "Ruta de Emprendimiento en el celular"
+pestana = "Celular"
+direccion = "emprendelab.co/ruta-de-emprendimiento"
+antes = "elab-celular-antes.jpg"
+despues = "elab-celular-despues.jpg"
+celular = true
+cambio = "Un solo bloque de texto de la Ruta ocupaba casi tres pantallas del celular; ahora cada parte es una tarjeta corta."
+
+[[secciones.sitios.pantallas]]
+nombre = "Pago de cursos en el celular"
+pestana = "Pago"
+direccion = "emprendelab.co/finalizar-compra"
+antes = "elab-pago-antes.jpg"
+despues = "elab-pago-despues.jpg"
+celular = true
+cambio = "En el celular el formulario de pago se salía de la pantalla; ahora cabe completo."
+
+[[secciones.sitios]]
+ancla = "nexo-humboldt"
+antetitulo = "Herramienta de diagnóstico"
+nombre = "Nexo Humboldt"
+texto = "Una empresa cuenta su desafío —optimizar procesos, vender más, cuidar a su gente— y Nexo Humboldt conversa con ella para entenderlo y mostrarle cómo puede apoyarla la universidad: practicantes del modelo dual, consultoría de EmprendeLab, formación a la medida o investigación conjunta."
+enlace = "https://nexohumboldt.ai.studio/"
+boton = "Probar Nexo Humboldt"
+# La portada pública y la respuesta al desafío «Optimizar procesos y reducir tiempos».
+captura = "nexo-portada.jpg"
+captura_flotante = "nexo-conversacion.jpg"
+
+[[secciones.sitios.creditos]]
+rol = "Creada por"
+personas = [
+  { nombre = "Sebastián Ordóñez", detalle = "monitor de proyección social, Ingeniería de Software" },
+]
+
+[[secciones]]
+tipo = "monitores"
 etiqueta = "Monitores"
 dibujo = "insignia"
 titulo = "Monitores de *proyección social*"
-cuerpo = """
-Hacemos un reconocimiento especial a nuestros monitores de proyección social, quienes han sido parte fundamental de los proyectos y actividades del área, aportando su creatividad e ingenio en el diseño de soluciones que han contribuido de manera significativa a la mejora del proceso.
+# Orden de la Coordinación. Santiago no tuvo proyecto. Los Instagram que falten se agregan con
+# `instagram = "usuario"` cuando lleguen; sin ellos la tarjeta no muestra nada.
+# Cuando estén las fotos: quitar `pendiente` y los «# » de cada `foto`.
+pendiente = "Faltan las fotos de los monitores: monitor-sebastian-ordonez.jpg, monitor-santiago-rojas-zabala.jpg y monitor-juan-jose-sua-gomez.jpg en fotos/."
+introduccion = "Un reconocimiento especial a nuestros monitores de proyección social: con su creatividad e ingenio diseñaron soluciones que mejoraron los proyectos y las actividades del área."
 
-Monitores del semestre: **Sebastián Ordoñez** (Ingeniería de Software), **Santiago Rojas Zabala** (Ingeniería Industrial) y **Juan José Sua Gómez** (Ingeniería de Software).
-"""
-fotos = [
-  { archivo = "monitores.png", pie = "" },
-]
+[[secciones.monitores]]
+nombre = "Sebastián Ordóñez"
+programa = "Ingeniería de Software"
+# foto = "monitor-sebastian-ordonez.jpg"
+proyecto = "Nexo Humboldt"
+ancla = "nexo-humboldt"
+
+[[secciones.monitores]]
+nombre = "Santiago Rojas Zabala"
+programa = "Ingeniería Industrial"
+# foto = "monitor-santiago-rojas-zabala.jpg"
+
+[[secciones.monitores]]
+nombre = "Juan José Sua Gómez"
+programa = "Ingeniería de Software"
+# foto = "monitor-juan-jose-sua-gomez.jpg"
+proyecto = "Rediseño de emprendelab.co"
+ancla = "emprendelab-co"
+instagram = "suaa_35"
 
 # Oculto en el Vol. 8 a pedido del usuario (11 de diciembre). Para volver a mostrarlo, quita los «# ».
 # [[secciones]]

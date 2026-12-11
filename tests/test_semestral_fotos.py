@@ -66,3 +66,16 @@ def test_pequenas_usa_otro_minimo_para_retratos(tmp_path):
     )
 
     assert chicas == ["r300.jpg", "f500.jpg"]
+
+
+def test_captura_de_cursos_tapada():
+    # El «antes» de Cursos mostraba el usuario de administración del sitio: va tapado con una caja
+    # gris (la misma de la presentación de EmprendeLab). El repositorio es público.
+    from pathlib import Path
+
+    ruta = Path(__file__).parents[1] / "datos" / "semestral" / "2026-2" / "fotos" / "elab-cursos-antes.jpg"
+    imagen = Image.open(ruta).convert("RGB")
+
+    for punto in ((198, 445), (470, 445)):  # dentro de cada caja, a la izquierda de sus tres puntos
+        r, g, b = imagen.getpixel(punto)
+        assert abs(r - 208) < 14 and abs(g - 213) < 14 and abs(b - 221) < 14, punto
