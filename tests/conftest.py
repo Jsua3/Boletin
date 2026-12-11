@@ -1,5 +1,6 @@
 """Datos de prueba compartidos por las pruebas del boletín semestral."""
 
+import copy
 import os
 import shutil
 import tomllib
@@ -354,3 +355,126 @@ def edicion_con_balance(carpeta_edicion: Path, balance: dict | None = None) -> E
     datos = leer_datos(carpeta_edicion)
     datos["secciones"].append(BALANCE if balance is None else balance)
     return Edicion.model_validate(datos)
+
+
+# El apartado «EmprendeLab» (tipo `vitrina`): un sitio con carrusel y otro con capturas.
+VITRINA = {
+    "tipo": "vitrina",
+    "etiqueta": "EmprendeLab",
+    "titulo": "Fortalecimiento *empresarial*",
+    "dibujo": "navegador",
+    "introduccion": "EmprendeLab es el ecosistema empresarial de la universidad.",
+    "cierre": "Además, se desarrollaron retos empresariales con **Lenus Capital Partners**.",
+    "sitios": [
+        {
+            "ancla": "sitio-web",
+            "antetitulo": "Sitio web",
+            "nombre": "emprendelab.co, renovado",
+            "texto": "Más de la mitad de las páginas estaban vacías.",
+            "enlace": "https://emprendelab.co/",
+            "boton": "Visitar emprendelab.co",
+            "cifras": [
+                {"antes": "8", "despues": "0", "texto": "botones de la portada rotos"},
+                {"despues": "28", "texto": "páginas revisadas en computador y celular"},
+            ],
+            "creditos": [
+                {
+                    "rol": "Rediseño",
+                    "personas": [
+                        {
+                            "nombre": "Juan José Sua Gómez",
+                            "detalle": "monitor de proyección social",
+                            "instagram": "suaa_35",
+                        }
+                    ],
+                },
+                {
+                    "rol": "Con el acompañamiento de",
+                    "personas": [
+                        {"nombre": "Arle Morales Ortiz", "detalle": "docente"},
+                        {"nombre": "Jaime Andrés Echeverri Guerrero", "detalle": "coordinador de EmprendeLab"},
+                    ],
+                },
+            ],
+            "pantallas": [
+                {
+                    "nombre": "Portada",
+                    "direccion": "emprendelab.co",
+                    "antes": "a1.jpg",
+                    "despues": "d1.jpg",
+                    "cambio": "Del lima al azul de la universidad.",
+                },
+                {
+                    "nombre": "Ruta de Emprendimiento en el celular",
+                    "pestana": "Celular",
+                    "direccion": "emprendelab.co/ruta-de-emprendimiento",
+                    "antes": "a2.jpg",
+                    "despues": "d2.jpg",
+                    "cambio": "Cada parte es una tarjeta corta.",
+                    "celular": True,
+                },
+            ],
+            "nota": "Capturas: antes, 9 de noviembre de 2026.",
+        },
+        {
+            "ancla": "nexo-humboldt",
+            "antetitulo": "Herramienta de diagnóstico",
+            "nombre": "Nexo Humboldt",
+            "texto": "Una empresa cuenta su desafío.",
+            "enlace": "https://nexohumboldt.ai.studio/",
+            "boton": "Probar Nexo Humboldt",
+            "creditos": [{"rol": "Creada por", "personas": [{"nombre": "Sebastián Ordóñez"}]}],
+            "captura": "cap.jpg",
+            "captura_flotante": "flo.jpg",
+        },
+    ],
+}
+
+MONITORES = {
+    "tipo": "monitores",
+    "etiqueta": "Monitores",
+    "titulo": "Monitores de *proyección social*",
+    "dibujo": "insignia",
+    "introduccion": "Un reconocimiento especial a nuestros monitores.",
+    "monitores": [
+        {
+            "nombre": "Sebastián Ordóñez",
+            "programa": "Ingeniería de Software",
+            "foto": "monitor-a.jpg",
+            "proyecto": "Nexo Humboldt",
+            "ancla": "nexo-humboldt",
+        },
+        {"nombre": "Santiago Rojas Zabala", "programa": "Ingeniería Industrial"},
+    ],
+}
+
+# Tamaños como los de las capturas reales: computador 1080 × 863, celular 750 × 1624.
+_FOTOS_VITRINA = {
+    "a1.jpg": (1080, 863),
+    "d1.jpg": (1080, 863),
+    "a2.jpg": (750, 1624),
+    "d2.jpg": (750, 1624),
+    "cap.jpg": (1440, 900),
+    "flo.jpg": (1120, 560),
+    "monitor-a.jpg": (600, 600),
+}
+
+
+def _con_secciones(carpeta_edicion: Path, secciones: list[dict], cambio=None) -> Edicion:
+    for nombre, (ancho, alto) in _FOTOS_VITRINA.items():
+        foto_jpg(carpeta_edicion / "fotos" / nombre, ancho, alto)
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"].extend(copy.deepcopy(secciones))
+    if cambio:
+        cambio(datos)
+    return Edicion.model_validate(datos)
+
+
+def edicion_con_vitrina(carpeta_edicion: Path, cambio=None) -> Edicion:
+    """La edición de prueba con la vitrina al final (queda como el 07); `cambio(datos)` la retoca."""
+    return _con_secciones(carpeta_edicion, [VITRINA], cambio)
+
+
+def edicion_con_monitores(carpeta_edicion: Path, cambio=None) -> Edicion:
+    """La edición de prueba con la vitrina (07) y los monitores (08) al final."""
+    return _con_secciones(carpeta_edicion, [VITRINA, MONITORES], cambio)

@@ -240,3 +240,60 @@ def test_barra_con_valor_negativo_es_error(carpeta_edicion):
 
     with pytest.raises(ValidationError):
         edicion_con_balance(carpeta_edicion, dict(BALANCE, graficas=[grafica]))
+
+
+# ---------- Apartado «vitrina» (EmprendeLab) y «monitores» ----------
+
+
+def test_vitrina_se_carga_y_nombra_sus_fotos(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    edicion = edicion_con_vitrina(carpeta_edicion)
+    vitrina = next(s for s in edicion.secciones if s.tipo == "vitrina")
+
+    assert [p.etiqueta_corta for p in vitrina.sitios[0].pantallas] == ["Portada", "Celular"]
+    assert vitrina.nombres_de_fotos() == ["a1.jpg", "d1.jpg", "a2.jpg", "d2.jpg", "cap.jpg", "flo.jpg"]
+    assert pendientes(edicion) == []
+
+
+@pytest.mark.parametrize(
+    "escrito", ["suaa_35", "@suaa_35", "https://www.instagram.com/suaa_35/", "instagram.com/suaa_35"]
+)
+def test_instagram_se_guarda_como_usuario(escrito):
+    from boletin_semestral.modelo import Monitor, PersonaCredito
+
+    assert Monitor(nombre="X", instagram=escrito).instagram == "suaa_35"
+    assert PersonaCredito(nombre="X", instagram=escrito).instagram == "suaa_35"
+
+
+def test_instagram_invalido_dice_como_es():
+    from boletin_semestral.modelo import Monitor
+
+    with pytest.raises(ValidationError, match="usuario, como suaa_35"):
+        Monitor(nombre="X", instagram="no vale con espacios")
+
+
+def test_enlace_de_sitio_solo_https():
+    from boletin_semestral.modelo import Sitio
+
+    with pytest.raises(ValidationError, match="https://"):
+        Sitio(ancla="a", nombre="A", enlace="http://emprendelab.co")
+
+
+def test_monitor_con_ancla_inexistente_no_carga(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    def mal(datos):
+        datos["secciones"][-1]["monitores"][0]["ancla"] = "nexo-humbolt"
+
+    with pytest.raises(ValidationError, match="Sebastián Ordóñez.*nexo-humbolt"):
+        edicion_con_monitores(carpeta_edicion, mal)
+
+
+def test_retratos_incluyen_monitores_y_celulares(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    retratos = set(fotos_de_retrato(edicion_con_monitores(carpeta_edicion)))
+
+    assert {"a2.jpg", "d2.jpg", "monitor-a.jpg"} <= retratos
+    assert "a1.jpg" not in retratos
