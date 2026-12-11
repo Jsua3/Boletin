@@ -1,4 +1,5 @@
 {% from "_partes.html.j2" import lista %}
+{% from "_dibujos.html.j2" import dibujo %}
 <!doctype html>
 <html lang="es">
 <head>
@@ -27,6 +28,9 @@
     <p class="antetitulo">{{ s.antetitulo }}</p>
     <h2 class="titulo">{{ s.seccion.titulo | manuscrita }}</h2>
     <span class="regla"></span>
+{% if s.seccion.dibujo %}
+    {{ dibujo(s.seccion.dibujo, "encabezado__dibujo") }}
+{% endif %}
   </header>
 {% if borrador and s.pendiente %}
 {% with motivo=s.pendiente, falta_foto=s.falta_foto %}{% include "_pendiente.html.j2" %}{% endwith %}

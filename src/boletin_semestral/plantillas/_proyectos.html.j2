@@ -1,9 +1,12 @@
+{% from "_dibujos.html.j2" import dibujo %}
 {% set con_fotos = s.seccion.proyectos | selectattr('foto') | list %}
   <ul class="proyectos{% if not con_fotos %} proyectos--sin-fotos{% endif %}">
 {% for proyecto in s.seccion.proyectos %}
     <li class="proyecto">
 {% if proyecto.foto %}
       <img src="fotos/{{ proyecto.foto }}" alt="">
+{% elif proyecto.dibujo %}
+      {{ dibujo(proyecto.dibujo, "proyecto__dibujo") }}
 {% elif con_fotos %}
       <span class="proyecto__sin-foto"></span>
 {% endif %}

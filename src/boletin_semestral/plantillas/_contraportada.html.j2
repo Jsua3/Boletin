@@ -2,12 +2,16 @@
 {% if e.contraportada.foto %}
   <img class="contraportada__foto" src="fotos/{{ e.contraportada.foto }}" alt="">
 {% endif %}
+{% from "_dibujos.html.j2" import paisaje %}
 {% set enlace = sitio ~ "vol-" ~ e.volumen ~ "/" %}
   <div class="contraportada__enlace solo-impresion">
     {{ enlace | qr(ajustable=true) }}
     <p><span>Lee esta edición en línea</span>
     <a href="{{ enlace }}">{{ enlace | replace("https://", "") | trim("/") }}</a></p>
   </div>
+{% if not e.contraportada.foto %}
+  {{ paisaje() }}
+{% endif %}
   <div class="contraportada__cuerpo">
     <p class="marca"><span class="marca__pro">Proyección</span> <span class="marca__soc">Social</span></p>
     <p class="contraportada__vol">Vol. {{ e.volumen }} · {{ e.fecha }}</p>

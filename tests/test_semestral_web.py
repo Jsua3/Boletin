@@ -704,3 +704,218 @@ def test_contraportada_con_foto_cabe_en_una_hoja(navegador, carpeta_edicion, tmp
     con_foto = _hojas(navegador, Edicion.model_validate(datos), carpeta_edicion, tmp_path / "b")
 
     assert con_foto == sin_foto
+
+
+_CHOQUES = """() => [...document.querySelectorAll('.cifra')].filter(c => {
+    const d = c.querySelector('.cifra__dibujo');
+    if (!d) return false;
+    const a = d.getBoundingClientRect();
+    return [...c.querySelectorAll('.cifra__valor, .cifra__texto')].some(t => {
+        const r = document.createRange(); r.selectNodeContents(t);
+        return [...r.getClientRects()].some(b =>
+            a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+    });
+}).length"""
+
+
+@pytest.mark.parametrize("ancho", [390, 1440, pdf._ANCHO_UTIL_PX])
+def test_dibujos_de_las_cifras_no_tapan_el_texto(navegador, carpeta_edicion, tmp_path, ancho):
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"][0]["dibujo"] = "barras"
+    for cifra, nombre in zip(datos["secciones"][0]["cifras"], ["mundo", "medalla"], strict=False):
+        cifra["dibujo"] = nombre
+    web = escribir_edicion(Edicion.model_validate(datos), carpeta_edicion, tmp_path / "web")
+
+    pagina, errores = _abrir(navegador, web, ancho, 900, ancla="#seccion-01")
+    if ancho == pdf._ANCHO_UTIL_PX:
+        pagina.emulate_media(media="print")
+
+    assert pagina.evaluate(_CHOQUES) == 0
+    assert pagina.evaluate(_SIN_DESBORDE)
+    assert errores == []
+
+
+def test_balance_en_celular_no_se_desborda(navegador, carpeta_edicion, tmp_path):
+    from conftest import edicion_con_balance
+
+    web = escribir_edicion(edicion_con_balance(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, errores = _abrir(navegador, web, 390, 844, ancla="#seccion-07")
+
+    assert pagina.evaluate(_SIN_DESBORDE)
+    assert pagina.evaluate(_TEXTOS_CHICOS) == []
+    assert errores == []
+
+
+def test_balance_cabe_en_una_hoja_al_imprimir(navegador, carpeta_edicion, tmp_path):
+    from conftest import BALANCE, edicion_con_balance
+
+    # El peor caso razonable: seis cifras, tres ejes y seis ODS, como el Vol. 8.
+    cifras = [
+        {"valor": "1.171", "texto": "personas beneficiadas en el año", "dibujo": "personas"}
+    ] * 6
+    ejes = {
+        "titulo": "Por eje",
+        "barras": [
+            {
+                "etiqueta": "Eje 3",
+                "nombre": "Sostenibilidad ambiental y desarrollo territorial",
+                "valor": 540,
+                "detalle": "11 actividades",
+                "dibujo": "reciclaje",
+            }
+        ]
+        * 3,
+    }  # noqa: E501
+    ods = {
+        "titulo": "Por ODS",
+        "nota": "32 % llegó por acción por el clima.",
+        "barras": [{"insignia": "13", "nombre": "Acción por el clima", "valor": 376}] * 6,
+    }  # noqa: E501
+    edicion = edicion_con_balance(
+        carpeta_edicion, dict(BALANCE, cifras=cifras, graficas=[ejes, ods])
+    )
+    web = escribir_edicion(edicion, carpeta_edicion, tmp_path / "web")
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+
+    pagina.emulate_media(media="print")
+
+    assert (
+        pagina.evaluate("document.getElementById('seccion-07').offsetHeight") <= pdf._ALTO_UTIL_PX
+    )
+
+
+def test_barras_del_balance_terminan_parejas(navegador, carpeta_edicion, tmp_path):
+    from conftest import edicion_con_balance
+
+    web = escribir_edicion(edicion_con_balance(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, _ = _abrir(navegador, web, 1440, 900, ancla="#seccion-07")
+
+    bordes = pagina.evaluate(
+        """[...document.querySelectorAll('.balance__grafica')].map(g =>
+            [...g.querySelectorAll('.balance__pista')]
+                .map(p => Math.round(p.getBoundingClientRect().right)))"""
+    )
+    assert bordes and all(len(set(b)) == 1 for b in bordes), bordes
+
+
+# ---------- Movimiento, doodles y riel ----------
+
+
+def _con_dibujos_y_balance(carpeta_edicion) -> Edicion:
+    from conftest import BALANCE
+
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"][0]["dibujo"] = "barras"
+    datos["secciones"].append(BALANCE)
+    return Edicion.model_validate(datos)
+
+
+def test_numeros_terminan_en_su_valor(navegador, carpeta_edicion, tmp_path):
+    datos = leer_datos(carpeta_edicion)
+    esperados = [c["valor"] for c in datos["secciones"][0]["cifras"]]
+    web = escribir_edicion(cargar(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, errores = _abrir(navegador, web, 1440, 900, ancla="#seccion-01")
+    pagina.wait_for_timeout(1800)
+
+    assert pagina.evaluate("document.documentElement.classList.contains('con-movimiento')")
+    textos = pagina.evaluate(
+        "[...document.querySelectorAll('#seccion-01 .cifra__valor')].map(n => n.textContent.trim())"
+    )
+    assert textos == esperados
+    assert errores == []
+
+
+def test_al_imprimir_todo_queda_en_su_estado_final(navegador, carpeta_edicion, tmp_path):
+    edicion = _con_dibujos_y_balance(carpeta_edicion)
+    web = escribir_edicion(edicion, carpeta_edicion, tmp_path / "web")
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+
+    pagina.emulate_media(media="print")
+
+    estado = pagina.evaluate(
+        """({
+        numeros: [...document.querySelectorAll('.balance__cifra b')].map(n => n.textContent.trim()),
+        barra: document.querySelector('.balance__pista i').getBoundingClientRect().width,
+        pista: document.querySelector('.balance__pista').getBoundingClientRect().width,
+        opacidad: getComputedStyle(document.querySelector('.proyecto')).opacity,
+        trazos: [...document.querySelectorAll('[data-trazo]')]
+            .map(t => getComputedStyle(t).strokeDashoffset).filter(v => v !== '0px').length,
+        tapiz: getComputedStyle(document.body, '::after').content,
+    })"""
+    )
+    assert estado["numeros"] == ["28", "1.171"]
+    assert abs(estado["barra"] - estado["pista"]) < 1
+    assert estado["opacidad"] == "1"
+    assert estado["trazos"] == 0
+    assert estado["tapiz"] == "none"
+
+
+def test_reducir_movimiento_deja_todo_quieto(navegador, carpeta_edicion, tmp_path):
+    web = escribir_edicion(cargar(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, _ = _abrir(navegador, web, 1440, 900, reduced_motion="reduce")
+
+    assert not pagina.evaluate("document.documentElement.classList.contains('con-movimiento')")
+
+
+@pytest.mark.parametrize("ancho", [390, 1440])
+def test_tapiz_fijo_solo_detras_de_las_franjas_de_datos(
+    navegador, carpeta_edicion, tmp_path, ancho
+):
+    web = escribir_edicion(cargar(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, _ = _abrir(navegador, web, ancho, 900)
+
+    tapiz = pagina.evaluate(
+        "(() => { const s = getComputedStyle(document.body, '::after');"
+        " return [s.position, s.backgroundImage.includes('svg')]; })()"
+    )
+    assert tapiz == ["fixed", True]
+    fondo = pagina.evaluate(
+        "id => getComputedStyle(document.getElementById(id)).backgroundColor", "seccion-01"
+    )
+    assert fondo == "rgba(0, 0, 0, 0)"  # cifras: deja ver el tapiz
+    fondo_texto = pagina.evaluate(
+        "id => getComputedStyle(document.getElementById(id)).backgroundColor", "seccion-02"
+    )
+    assert fondo_texto == "rgb(255, 255, 255)"  # texto: blanca
+
+
+def test_franjas_pasan_bajo_el_riel_y_la_contraportada_no(navegador, carpeta_edicion, tmp_path):
+    web = escribir_edicion(cargar(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, _ = _abrir(navegador, web, 1440, 900)
+
+    bordes = pagina.evaluate(
+        """({
+        seccion: document.getElementById('seccion-01').getBoundingClientRect().right,
+        contra: document.getElementById('contraportada').getBoundingClientRect().right,
+        riel: document.querySelector('.riel').getBoundingClientRect().left,
+        ancho: document.documentElement.clientWidth,
+    })"""
+    )
+    assert abs(bordes["seccion"] - bordes["ancho"]) <= 1
+    assert bordes["contra"] <= bordes["riel"] + 1
+
+
+def test_contraportada_conserva_su_azul_y_su_texto_blanco(navegador, carpeta_edicion, tmp_path):
+    web = escribir_edicion(cargar(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, _ = _abrir(navegador, web, 1905, 1085)
+
+    colores = pagina.evaluate(
+        """[getComputedStyle(document.getElementById('contraportada')).backgroundColor,
+            getComputedStyle(document.querySelector('.contraportada .marca__pro')).color]"""
+    )
+    assert colores == ["rgb(20, 61, 104)", "rgb(255, 255, 255)"]
+
+
+def test_sin_barra_de_scroll_clasica_en_el_computador(navegador, carpeta_edicion, tmp_path):
+    web = escribir_edicion(cargar(carpeta_edicion), carpeta_edicion, tmp_path / "web")
+
+    pagina, _ = _abrir(navegador, web, 1440, 900)
+
+    assert pagina.evaluate("getComputedStyle(document.documentElement).scrollbarWidth") == "none"

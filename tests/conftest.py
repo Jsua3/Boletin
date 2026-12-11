@@ -305,3 +305,52 @@ def edicion_con_docentes(carpeta_edicion: Path, docentes: dict | None = None) ->
     datos = leer_datos(carpeta_edicion)
     datos["secciones"].append(DOCENTES if docentes is None else docentes)
     return Edicion.model_validate(datos)
+
+
+BALANCE = {
+    "tipo": "balance",
+    "etiqueta": "Balance 2026",
+    "titulo": "Balance *2026*",
+    "dibujo": "grafica",
+    "introduccion": "Lo que sumaron en el año las actividades de proyección social.",
+    "cifras": [
+        {"valor": "28", "texto": "actividades", "dibujo": "pizarra"},
+        {"valor": "1.171", "texto": "personas beneficiadas", "dibujo": "personas"},
+    ],
+    "fuente": "Indicadores de Proyección Social 2026.",
+    "graficas": [
+        {
+            "titulo": "Personas beneficiadas por eje",
+            "barras": [
+                {
+                    "etiqueta": "Eje 3",
+                    "nombre": "Sostenibilidad ambiental",
+                    "valor": 540,
+                    "detalle": "11 actividades",
+                    "dibujo": "reciclaje",
+                },
+                {"etiqueta": "Eje 2", "nombre": "Desarrollo productivo", "valor": 135},
+            ],
+        },
+        {
+            "titulo": "Personas beneficiadas por ODS",
+            "nota": "32 % llegó por acción por el clima.",
+            "barras": [
+                {
+                    "insignia": "13",
+                    "nombre": "Acción por el clima",
+                    "valor": 376,
+                    "destacada": True,
+                },
+                {"insignia": "4", "nombre": "Educación de calidad", "valor": 94},
+            ],
+        },
+    ],
+}
+
+
+def edicion_con_balance(carpeta_edicion: Path, balance: dict | None = None) -> Edicion:
+    """La edición de prueba con el apartado de balance al final (queda como el 07)."""
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"].append(BALANCE if balance is None else balance)
+    return Edicion.model_validate(datos)

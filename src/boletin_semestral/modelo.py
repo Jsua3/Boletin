@@ -19,6 +19,7 @@ TIPOS_DE_SECCION = (
     "imagen",
     "sistema",
     "docentes",
+    "balance",
 )
 
 # Los iconos de línea que el programa sabe dibujar (plantillas/_iconos.html.j2).
@@ -41,6 +42,31 @@ ICONOS = (
 )
 Icono = Literal[ICONOS]
 
+# Los dibujos de trazo que adornan apartados, cifras y proyectos (plantillas/_dibujos.html.j2).
+DIBUJOS = (
+    "mundo",
+    "medalla",
+    "maletin",
+    "birrete",
+    "tapa",
+    "cohete",
+    "huella",
+    "reciclaje",
+    "brote",
+    "cafe",
+    "grafica",
+    "tienda",
+    "ave",
+    "barras",
+    "casas",
+    "pizarra",
+    "insignia",
+    "casco",
+    "personas",
+    "ubicacion",
+)
+Dibujo = Literal[DIBUJOS]
+
 
 class _Modelo(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -62,6 +88,7 @@ class Foto(_Modelo):
 class Cifra(_Modelo):
     valor: str
     texto: str
+    dibujo: Dibujo | None = None
 
 
 class Proyecto(_Modelo):
@@ -70,6 +97,8 @@ class Proyecto(_Modelo):
     programas: list[str] = []
     descripcion: str = ""
     foto: str | None = None
+    # Sale solo si el proyecto no tiene foto.
+    dibujo: Dibujo | None = None
 
 
 class Indicador(_Modelo):
@@ -100,6 +129,8 @@ class _Seccion(_Modelo):
     etiqueta: str
     titulo: str
     pendiente: str | None = None
+    # Dibujo de trazo junto al título.
+    dibujo: Dibujo | None = None
 
     def tiene_contenido(self) -> bool:
         raise NotImplementedError
@@ -251,6 +282,37 @@ class SeccionDocentes(_Seccion):
         return [d.foto for d in self.docentes if d.foto]
 
 
+class Barra(_Modelo):
+    nombre: str
+    valor: int = Field(ge=0)
+    # Texto corto en rojo antes del nombre, por ejemplo «Eje 3».
+    etiqueta: str = ""
+    detalle: str = ""
+    dibujo: Dibujo | None = None
+    # Texto corto dentro de un círculo, por ejemplo el número de un ODS.
+    insignia: str = ""
+    destacada: bool = False
+
+
+class Grafica(_Modelo):
+    titulo: str
+    barras: list[Barra] = []
+    nota: str = ""
+
+
+class SeccionBalance(_Seccion):
+    """El balance del año: números grandes y gráficas de barras (por eje, por ODS…)."""
+
+    tipo: Literal["balance"]
+    introduccion: str = ""
+    cifras: list[Cifra] = Field(default=[], max_length=6)
+    graficas: list[Grafica] = []
+    fuente: str = ""
+
+    def tiene_contenido(self) -> bool:
+        return bool(self.cifras) or any(g.barras for g in self.graficas)
+
+
 Seccion = Annotated[
     SeccionTexto
     | SeccionCifras
@@ -259,7 +321,8 @@ Seccion = Annotated[
     | SeccionVideos
     | SeccionImagen
     | SeccionSistema
-    | SeccionDocentes,
+    | SeccionDocentes
+    | SeccionBalance,
     Field(discriminator="tipo"),
 ]
 

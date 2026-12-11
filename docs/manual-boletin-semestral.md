@@ -107,7 +107,28 @@ tienen estos campos:
 
 No se puede escribir HTML: el programa lo muestra tal cual, como texto.
 
-**Los ocho tipos de sección**, cada uno con un ejemplo:
+**El balance del año** (tipo `balance`): números grandes con su dibujo y gráficas de barras, por
+ejemplo de personas beneficiadas por eje y por ODS. Cada barra lleva `nombre` y `valor`, y puede
+llevar `etiqueta` (en rojo, como «Eje 3»), `detalle`, `dibujo` o `insignia` (un número en un
+círculo) y `destacada = true`. El ejemplo completo está en `datos/semestral/2026-2/edicion.toml`.
+
+**Dibujos de trazo.** Cada apartado, cada cifra y cada proyecto sin foto pueden llevar un dibujo
+con el campo opcional `dibujo`. Los dibujos son de trazo simple, en azul, rojo y azul claro:
+`mundo`, `medalla`, `maletin`, `birrete`, `tapa`, `cohete`, `huella`, `reciclaje`, `brote`, `cafe`,
+`grafica`, `tienda`, `ave`, `barras`, `casas`, `pizarra`, `insignia` y `casco`.
+
+```toml
+[[secciones]]
+tipo = "cifras"
+etiqueta = "Cifras"
+dibujo = "barras"            # junto al título
+cifras = [{ valor = "39 kg", texto = "de tapas recolectadas", dibujo = "tapa" }]
+```
+
+En un proyecto, el dibujo sale solo si no tiene foto. La contraportada sin foto lleva un paisaje
+cafetero con palmas de cera.
+
+**Los nueve tipos de sección**, cada uno con un ejemplo:
 
 `texto`: un texto con fotos. La primera foto va grande arriba; las otras dos, abajo, con su pie.
 
@@ -360,7 +381,7 @@ ediciones anteriores.
 |---|---|
 | `edicion.toml, línea N: no es un TOML válido (...)` | Hay un error de escritura en esa línea: casi siempre una comilla sin cerrar o una coma de más. |
 | `Hay errores en edicion.toml:` seguido de `Sección N («...»), campo ...` | Ve a esa sección y corrige el campo que nombra; el mensaje dice qué esperaba. |
-| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen, sistema, docentes` | El `tipo` está mal escrito. Usa uno de los ocho. |
+| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen, sistema, docentes, balance` | El `tipo` está mal escrito. Usa uno de los nueve. |
 | `este campo no existe (¿está bien escrito?)` | Ese nombre de campo tiene un error de dedo, o el campo no es de ese tipo de sección. |
 | `vale 101.0 y debe ser como máximo 100.0` | Los valores del comparativo van de 0 a 100. |
 | `el enlace del video debe empezar con https://` | Copia el enlace completo desde el navegador. |

@@ -1,0 +1,51 @@
+{# El balance del año: números grandes con su dibujo y gráficas de barras horizontales. La barra
+   más larga ocupa todo el ancho y las demás van en proporción. Cada bloque sale solo si tiene datos. #}
+{% from "_dibujos.html.j2" import dibujo %}
+{% set c = s.seccion %}
+{% if c.tiene_contenido() %}
+{% if c.introduccion %}
+  <p class="balance__intro">{{ c.introduccion }}</p>
+{% endif %}
+{% if c.cifras %}
+  <ul class="balance__cifras">
+{% for cifra in c.cifras %}
+    <li class="balance__cifra">{% if cifra.dibujo %}{{ dibujo(cifra.dibujo, "balance__dibujo") }}{% endif %}<b>{{ cifra.valor }}</b><span>{{ cifra.texto }}</span></li>
+{% endfor %}
+  </ul>
+{% endif %}
+{% set graficas = c.graficas | selectattr("barras") | list %}
+{% if graficas %}
+  <div class="balance__graficas">
+{% for grafica in graficas %}
+{% set tope = grafica.barras | map(attribute="valor") | max %}
+    <div class="balance__grafica">
+      <h3 class="balance__subtitulo">{{ grafica.titulo }}</h3>
+      <ol class="balance__filas">
+{% for barra in grafica.barras %}
+        <li class="balance__fila{% if barra.destacada %} balance__fila--destacada{% endif %}">
+{% if barra.dibujo %}
+          {{ dibujo(barra.dibujo, "balance__fila-dibujo") }}
+{% elif barra.insignia %}
+          <span class="balance__insignia">{{ barra.insignia }}</span>
+{% else %}
+          <span></span>
+{% endif %}
+          <div class="balance__fila-info">
+            <span class="balance__fila-nombre">{% if barra.etiqueta %}<b>{{ barra.etiqueta }}</b> {% endif %}{{ barra.nombre }}</span>
+            <span class="balance__pista"><i style="--v:{{ '%.3f' | format(barra.valor / tope if tope else 0) }}"></i></span>
+          </div>
+          <span class="balance__fila-valor">{{ "{:,}".format(barra.valor) | replace(",", ".") }}{% if barra.detalle %}<small>{{ barra.detalle }}</small>{% endif %}</span>
+        </li>
+{% endfor %}
+      </ol>
+{% if grafica.nota %}
+      <p class="balance__nota">{{ grafica.nota }}</p>
+{% endif %}
+    </div>
+{% endfor %}
+  </div>
+{% endif %}
+{% if c.fuente %}
+  <p class="balance__fuente">Fuente: {{ c.fuente }}</p>
+{% endif %}
+{% endif %}
