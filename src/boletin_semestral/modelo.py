@@ -507,9 +507,13 @@ class Edicion(_Modelo):
         anclas = [sitio.ancla for s in self.secciones if s.tipo == "vitrina" for sitio in s.sitios]
         for ancla in anclas:
             if ancla in _ANCLAS_RESERVADAS or _ANCLA_DE_SECCION.fullmatch(ancla):
-                raise ValueError(f"El ancla «{ancla}» está reservada para otra parte del boletín; usa otra")
+                raise ValueError(
+                    f"El ancla «{ancla}» está reservada para otra parte del boletín; usa otra"
+                )
             if anclas.count(ancla) > 1:
-                raise ValueError(f"El ancla «{ancla}» se repite: cada bloque de una vitrina necesita la suya")
+                raise ValueError(
+                    f"El ancla «{ancla}» se repite: cada bloque de una vitrina necesita la suya"
+                )
         for seccion in self.secciones:
             if seccion.tipo != "monitores":
                 continue

@@ -392,7 +392,10 @@ VITRINA = {
                     "rol": "Con el acompañamiento de",
                     "personas": [
                         {"nombre": "Arle Morales Ortiz", "detalle": "docente"},
-                        {"nombre": "Jaime Andrés Echeverri Guerrero", "detalle": "coordinador de EmprendeLab"},
+                        {
+                            "nombre": "Jaime Andrés Echeverri Guerrero",
+                            "detalle": "coordinador de EmprendeLab",
+                        },
                     ],
                 },
             ],
@@ -471,7 +474,7 @@ def _con_secciones(carpeta_edicion: Path, secciones: list[dict], cambio=None) ->
 
 
 def edicion_con_vitrina(carpeta_edicion: Path, cambio=None) -> Edicion:
-    """La edición de prueba con la vitrina al final (queda como el 07); `cambio(datos)` la retoca."""
+    """La edición de prueba con la vitrina al final (el 07); `cambio(datos)` la retoca."""
     return _con_secciones(carpeta_edicion, [VITRINA], cambio)
 
 

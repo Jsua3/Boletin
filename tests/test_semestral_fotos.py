@@ -73,7 +73,14 @@ def test_captura_de_cursos_tapada():
     # gris (la misma de la presentación de EmprendeLab). El repositorio es público.
     from pathlib import Path
 
-    ruta = Path(__file__).parents[1] / "datos" / "semestral" / "2026-2" / "fotos" / "elab-cursos-antes.jpg"
+    ruta = (
+        Path(__file__).parents[1]
+        / "datos"
+        / "semestral"
+        / "2026-2"
+        / "fotos"
+        / "elab-cursos-antes.jpg"
+    )
     imagen = Image.open(ruta).convert("RGB")
 
     for punto in ((198, 445), (470, 445)):  # dentro de cada caja, a la izquierda de sus tres puntos
