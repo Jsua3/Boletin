@@ -7,7 +7,14 @@
 {% if borrador and pendiente_editorial %}
 {% with motivo=pendiente_editorial, falta_foto=false %}{% include "_pendiente.html.j2" %}{% endwith %}
 {% endif %}
-  <div class="cuerpo">{{ e.editorial.cuerpo | parrafos }}</div>
+{% set primero, resto = e.editorial.cuerpo | primero_y_resto %}
+  <div class="cuerpo">
+{{ primero | parrafos }}
+{% if e.editorial.cita %}
+<blockquote class="editorial__cita"><p>{{ e.editorial.cita }}</p></blockquote>
+{% endif %}
+{{ resto | parrafos }}
+  </div>
 {% if e.editorial.firma %}
   <p class="firma">{{ e.editorial.firma }}</p>
 {% endif %}

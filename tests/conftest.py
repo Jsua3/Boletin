@@ -272,3 +272,36 @@ def edicion_con_sistema(carpeta_edicion: Path, sistema: dict | None = None) -> E
     datos = leer_datos(carpeta_edicion)
     datos["secciones"].append(SISTEMA if sistema is None else sistema)
     return Edicion.model_validate(datos)
+
+
+DOCENTES = {
+    "tipo": "docentes",
+    "etiqueta": "Docentes",
+    "titulo": "Vinculación de *docentes*",
+    "introduccion": "Los docentes que lideran los proyectos postulados para 2027.",
+    "docentes": [
+        {
+            "nombre": "Andrea Gómez Escudero",
+            "foto": "docente-uno.jpg",
+            "proyectos": ["Más allá del grano, Café con Valor"],
+        },
+        {
+            "nombre": "Mónica María Vásquez Arias",
+            "foto": "docente-dos.jpg",
+            "proyectos": ["Economía popular del Quindío", "PRAE con biodiversidad y avifauna"],
+        },
+        {"nombre": "José Alfredo Ramírez", "proyectos": ["Economía popular del Quindío"]},
+    ],
+}
+
+
+def edicion_con_docentes(carpeta_edicion: Path, docentes: dict | None = None) -> Edicion:
+    """La edición de prueba con el apartado de docentes al final (queda como el 07).
+
+    Deja en `fotos/` los dos retratos que nombra `DOCENTES`.
+    """
+    for nombre in ("docente-uno.jpg", "docente-dos.jpg"):
+        foto_jpg(carpeta_edicion / "fotos" / nombre, 480, 600)
+    datos = leer_datos(carpeta_edicion)
+    datos["secciones"].append(DOCENTES if docentes is None else docentes)
+    return Edicion.model_validate(datos)

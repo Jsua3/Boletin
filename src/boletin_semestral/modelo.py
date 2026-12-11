@@ -10,7 +10,16 @@ from typing import Annotated, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-TIPOS_DE_SECCION = ("texto", "cifras", "proyectos", "comparativo", "videos", "imagen", "sistema")
+TIPOS_DE_SECCION = (
+    "texto",
+    "cifras",
+    "proyectos",
+    "comparativo",
+    "videos",
+    "imagen",
+    "sistema",
+    "docentes",
+)
 
 # Los iconos de línea que el programa sabe dibujar (plantillas/_iconos.html.j2).
 ICONOS = (
@@ -222,6 +231,26 @@ class SeccionSistema(_Seccion):
         return bool(self.objetivo.strip()) and bool(self.ejes)
 
 
+class Docente(_Modelo):
+    nombre: str
+    foto: str | None = None
+    proyectos: list[str] = []
+
+
+class SeccionDocentes(_Seccion):
+    """Los docentes de los proyectos, cada uno con su retrato y sus proyectos."""
+
+    tipo: Literal["docentes"]
+    introduccion: str = ""
+    docentes: list[Docente] = []
+
+    def tiene_contenido(self) -> bool:
+        return bool(self.docentes)
+
+    def nombres_de_fotos(self) -> list[str]:
+        return [d.foto for d in self.docentes if d.foto]
+
+
 Seccion = Annotated[
     SeccionTexto
     | SeccionCifras
@@ -229,7 +258,8 @@ Seccion = Annotated[
     | SeccionComparativo
     | SeccionVideos
     | SeccionImagen
-    | SeccionSistema,
+    | SeccionSistema
+    | SeccionDocentes,
     Field(discriminator="tipo"),
 ]
 
@@ -242,6 +272,8 @@ class Portada(_Modelo):
 class Editorial(_Modelo):
     titulo: str = ""
     cuerpo: str = ""
+    # Frase destacada que sale después del primer párrafo.
+    cita: str = ""
     firma: str = ""
 
 
@@ -307,3 +339,12 @@ def fotos_nombradas(edicion: Edicion) -> list[str]:
         nombres.extend(seccion.nombres_de_fotos())
     nombres.append(edicion.contraportada.foto)
     return list(dict.fromkeys(n for n in nombres if n))
+
+
+def fotos_de_retrato(edicion: Edicion) -> list[str]:
+    """Las fotos que se dibujan como retrato: piden menos ancho que una foto a lo ancho."""
+    nombres = []
+    for seccion in edicion.secciones:
+        if seccion.tipo == "docentes":
+            nombres.extend(seccion.nombres_de_fotos())
+    return list(dict.fromkeys(nombres))

@@ -1,0 +1,28 @@
+{# Los docentes de los proyectos: retrato, nombre y proyectos. Sin docentes no se dibuja nada
+   (el apartado sale como pendiente). Un docente sin foto muestra sus iniciales. #}
+{% set c = s.seccion %}
+{% if c.docentes %}
+{% if c.introduccion %}
+  <p class="docentes__intro">{{ c.introduccion }}</p>
+{% endif %}
+  <ul class="docentes">
+{% for d in c.docentes %}
+    <li class="docente">
+{% if d.foto %}
+      <img class="docente__foto" src="fotos/{{ d.foto }}" alt="">
+{% else %}
+{% set palabras = d.nombre.split() or [""] %}
+      <span class="docente__iniciales" aria-hidden="true">{{ (palabras[0][:1] ~ (palabras[-1][:1] if palabras | length > 1 else "")) | upper }}</span>
+{% endif %}
+      <h3 class="docente__nombre">{{ d.nombre }}</h3>
+{% if d.proyectos %}
+      <ul class="docente__proyectos">
+{% for proyecto in d.proyectos %}
+        <li>{{ proyecto }}</li>
+{% endfor %}
+      </ul>
+{% endif %}
+    </li>
+{% endfor %}
+  </ul>
+{% endif %}

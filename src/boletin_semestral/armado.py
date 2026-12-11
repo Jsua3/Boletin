@@ -13,7 +13,13 @@ from typing import NamedTuple
 
 from boletin_semestral.edicion import ErrorEdicion, cargar
 from boletin_semestral.fotos import pequenas, reducir
-from boletin_semestral.modelo import Estado, Pendiente, fotos_nombradas, pendientes
+from boletin_semestral.modelo import (
+    Estado,
+    Pendiente,
+    fotos_de_retrato,
+    fotos_nombradas,
+    pendientes,
+)
 from boletin_semestral.pdf import ResultadoPdf, generar_pdf
 from boletin_semestral.render import Modo, copiar_estaticos, nombre_pdf, renderizar
 
@@ -37,7 +43,7 @@ def armar(carpeta: Path, salida: Path, generar: GeneradorPdf | None = None) -> R
     carpeta_fotos = carpeta / "fotos"
     reducidas = reducir(carpeta_fotos) if carpeta_fotos.is_dir() else []
     nombradas = fotos_nombradas(edicion)
-    chicas = pequenas(carpeta_fotos, nombradas)
+    chicas = pequenas(carpeta_fotos, nombradas, retratos=set(fotos_de_retrato(edicion)))
     faltan = pendientes(edicion)
 
     publicada = edicion.estado is Estado.APROBADA

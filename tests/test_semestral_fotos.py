@@ -53,3 +53,16 @@ def test_pequenas_avisa_de_las_de_menos_de_mil(tmp_path):
     foto_jpg(tmp_path / "buena.jpg", 1200, 800)
 
     assert pequenas(tmp_path, ["chica.jpg", "buena.jpg"]) == ["chica.jpg"]
+
+
+def test_pequenas_usa_otro_minimo_para_retratos(tmp_path):
+    # Un retrato se dibuja a unos 55 mm: con 400 px basta; una foto ancha necesita 1000.
+    foto_jpg(tmp_path / "r500.jpg", 500, 625)
+    foto_jpg(tmp_path / "r300.jpg", 300, 375)
+    foto_jpg(tmp_path / "f500.jpg", 500, 375)
+
+    chicas = pequenas(
+        tmp_path, ["r500.jpg", "r300.jpg", "f500.jpg"], retratos={"r500.jpg", "r300.jpg"}
+    )
+
+    assert chicas == ["r300.jpg", "f500.jpg"]
