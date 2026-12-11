@@ -5,10 +5,11 @@ claves desconocidas: un error de dedo en un nombre de campo debe avisarse, no
 ignorarse en silencio.
 """
 
+import re
 from enum import StrEnum
 from typing import Annotated, Literal, NamedTuple
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 TIPOS_DE_SECCION = (
     "texto",
@@ -20,6 +21,8 @@ TIPOS_DE_SECCION = (
     "sistema",
     "docentes",
     "balance",
+    "vitrina",
+    "monitores",
 )
 
 # Los iconos de línea que el programa sabe dibujar (plantillas/_iconos.html.j2).
@@ -64,6 +67,7 @@ DIBUJOS = (
     "casco",
     "personas",
     "ubicacion",
+    "navegador",
 )
 Dibujo = Literal[DIBUJOS]
 
@@ -313,6 +317,148 @@ class SeccionBalance(_Seccion):
         return bool(self.cifras) or any(g.barras for g in self.graficas)
 
 
+# Los ids que ya usa la página: un bloque de vitrina no puede llamarse igual.
+_ANCLAS_RESERVADAS = {"portada", "editorial", "contraportada"}
+_ANCLA_DE_SECCION = re.compile(r"seccion-\d+")
+_USUARIO_INSTAGRAM = re.compile(r"^[A-Za-z0-9._]{1,30}$")
+_DIRECCION_INSTAGRAM = re.compile(r"^(https?://)?(www\.)?instagram\.com/", re.IGNORECASE)
+
+
+def _usuario_de_instagram(escrito: str) -> str:
+    """De «@suaa_35» o «https://www.instagram.com/suaa_35/?igsh=…» deja «suaa_35»."""
+    usuario = _DIRECCION_INSTAGRAM.sub("", escrito.strip())
+    usuario = re.split(r"[?#]", usuario)[0].strip("/").lstrip("@")
+    if usuario and not _USUARIO_INSTAGRAM.fullmatch(usuario):
+        raise ValueError("el Instagram debe ser un usuario, como suaa_35")
+    return usuario
+
+
+def _solo_https(enlace: str | None) -> str | None:
+    if enlace is not None and not enlace.startswith("https://"):
+        raise ValueError("el enlace debe empezar con https://")
+    return enlace
+
+
+class CifraCambio(_Modelo):
+    """Una cifra de antes y después («8 → 0»). Sin `antes`, sale solo el número de después."""
+
+    texto: str
+    despues: str
+    antes: str = ""
+
+
+class PersonaCredito(_Modelo):
+    nombre: str
+    detalle: str = ""
+    instagram: str = ""
+
+    @field_validator("instagram")
+    @classmethod
+    def _instagram(cls, escrito: str) -> str:
+        return _usuario_de_instagram(escrito)
+
+
+class Credito(_Modelo):
+    """Un rol de los créditos («Rediseño») con las personas que lo cumplieron."""
+
+    rol: str
+    personas: list[PersonaCredito] = Field(min_length=1)
+
+
+class Pantalla(_Modelo):
+    """Una pantalla del carrusel: la misma parte del sitio antes y después."""
+
+    nombre: str
+    # Nombre corto para la pestaña del carrusel; si falta, se usa el nombre.
+    pestana: str = ""
+    # Lo que se lee en la barra del navegador dibujado (solo texto, no es un enlace).
+    direccion: str
+    antes: str
+    despues: str
+    # Qué cambió, en una o dos frases.
+    cambio: str = ""
+    # Las de celular se muestran como dos teléfonos, no con la línea que se arrastra.
+    celular: bool = False
+
+    @property
+    def etiqueta_corta(self) -> str:
+        return self.pestana or self.nombre
+
+
+class Sitio(_Modelo):
+    """Un bloque de la vitrina: un sitio o herramienta web, con su carrusel o sus capturas."""
+
+    # El id del bloque en la página; los monitores enlazan a él («#nexo-humboldt»).
+    ancla: str = Field(pattern=r"^[a-z0-9-]+$")
+    antetitulo: str = ""
+    nombre: str
+    texto: str = ""
+    enlace: str | None = None
+    boton: str = ""
+    cifras: list[CifraCambio] = []
+    creditos: list[Credito] = []
+    pantallas: list[Pantalla] = []
+    # Sin pantallas: una captura en el marco y otra que flota encima.
+    captura: str | None = None
+    captura_flotante: str | None = None
+    nota: str = ""
+
+    @field_validator("enlace")
+    @classmethod
+    def _enlace(cls, enlace: str | None) -> str | None:
+        return _solo_https(enlace)
+
+
+class SeccionVitrina(_Seccion):
+    """Trabajos web mostrados en marcos de navegador: antes y después, cifras y créditos."""
+
+    tipo: Literal["vitrina"]
+    introduccion: str = ""
+    sitios: list[Sitio] = []
+    # Una línea al final del apartado; admite **negrita**.
+    cierre: str = ""
+
+    def tiene_contenido(self) -> bool:
+        return bool(self.sitios)
+
+    def nombres_de_fotos(self) -> list[str]:
+        nombres = []
+        for sitio in self.sitios:
+            for pantalla in sitio.pantallas:
+                nombres += [pantalla.antes, pantalla.despues]
+            nombres += [n for n in (sitio.captura, sitio.captura_flotante) if n]
+        return nombres
+
+
+class Monitor(_Modelo):
+    nombre: str
+    programa: str = ""
+    foto: str | None = None
+    # El proyecto y el ancla del bloque de una vitrina donde se ve; sin proyecto, no sale nada.
+    proyecto: str = ""
+    ancla: str = ""
+    instagram: str = ""
+
+    @field_validator("instagram")
+    @classmethod
+    def _instagram(cls, escrito: str) -> str:
+        return _usuario_de_instagram(escrito)
+
+
+class SeccionMonitores(_Seccion):
+    """Los monitores del semestre: foto pequeña, programa, su proyecto y su Instagram."""
+
+    tipo: Literal["monitores"]
+    introduccion: str = ""
+    monitores: list[Monitor] = []
+
+    def tiene_contenido(self) -> bool:
+        return bool(self.monitores)
+
+    def nombres_de_fotos(self) -> list[str]:
+        return [m.foto for m in self.monitores if m.foto]
+
+
 Seccion = Annotated[
     SeccionTexto
     | SeccionCifras
@@ -322,7 +468,9 @@ Seccion = Annotated[
     | SeccionImagen
     | SeccionSistema
     | SeccionDocentes
-    | SeccionBalance,
+    | SeccionBalance
+    | SeccionVitrina
+    | SeccionMonitores,
     Field(discriminator="tipo"),
 ]
 
@@ -353,6 +501,25 @@ class Edicion(_Modelo):
     editorial: Editorial
     contraportada: Contraportada = Contraportada()
     secciones: list[Seccion]
+
+    @model_validator(mode="after")
+    def _anclas_de_los_monitores(self) -> "Edicion":
+        anclas = [sitio.ancla for s in self.secciones if s.tipo == "vitrina" for sitio in s.sitios]
+        for ancla in anclas:
+            if ancla in _ANCLAS_RESERVADAS or _ANCLA_DE_SECCION.fullmatch(ancla):
+                raise ValueError(f"El ancla «{ancla}» está reservada para otra parte del boletín; usa otra")
+            if anclas.count(ancla) > 1:
+                raise ValueError(f"El ancla «{ancla}» se repite: cada bloque de una vitrina necesita la suya")
+        for seccion in self.secciones:
+            if seccion.tipo != "monitores":
+                continue
+            for monitor in seccion.monitores:
+                if monitor.ancla and monitor.ancla not in anclas:
+                    raise ValueError(
+                        f"El monitor «{monitor.nombre}» lleva a «#{monitor.ancla}», "
+                        "que no es ningún bloque de una vitrina"
+                    )
+        return self
 
 
 class Pendiente(NamedTuple):
@@ -408,6 +575,11 @@ def fotos_de_retrato(edicion: Edicion) -> list[str]:
     """Las fotos que se dibujan como retrato: piden menos ancho que una foto a lo ancho."""
     nombres = []
     for seccion in edicion.secciones:
-        if seccion.tipo == "docentes":
+        if seccion.tipo in ("docentes", "monitores"):
             nombres.extend(seccion.nombres_de_fotos())
+        elif seccion.tipo == "vitrina":
+            for sitio in seccion.sitios:
+                for pantalla in sitio.pantallas:
+                    if pantalla.celular:
+                        nombres += [pantalla.antes, pantalla.despues]
     return list(dict.fromkeys(nombres))

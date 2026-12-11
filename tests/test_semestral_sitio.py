@@ -123,3 +123,16 @@ def test_el_indice_del_sitio_lleva_la_cabecera(tmp_path):
     assert indice.css_first(".riel") is None
     assert indice.css_first(".hoja") is None
     assert indice.css_first('script[src="riel.js"]') is None
+
+
+def test_el_indice_del_sitio_lleva_el_icono(tmp_path):
+    base = tmp_path / "semestral"
+    edicion_publicada(base, "2026-2", 8)
+    destino = tmp_path / "sitio" / "semestral"
+
+    publicar(base, destino)
+
+    indice = HTMLParser((destino / "index.html").read_text(encoding="utf-8"))
+    assert indice.css_first('link[rel="icon"]').attributes["href"] == "icono-32.png"
+    assert indice.css_first('link[rel="apple-touch-icon"]').attributes["href"] == "icono-180.png"
+    assert (destino / "icono-32.png").is_file()

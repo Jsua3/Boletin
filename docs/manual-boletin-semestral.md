@@ -278,6 +278,70 @@ foto = "docente-andrea-gomez-escudero.jpg"
 proyectos = ["Más allá del grano, Café con Valor"]
 ```
 
+`vitrina`: trabajos web (un sitio, una herramienta) en marcos de navegador, un bloque por
+sitio. Un sitio con `pantallas` lleva un carrusel de antes y después: en la web se pasa con
+flechas y se compara arrastrando una línea; en el PDF, la primera pantalla sale partida por la
+mitad y las demás en pares. Cada pantalla es una captura de **antes** y otra de **después** de
+la misma parte del sitio, del mismo tamaño (1080 × 863 px las de computador; 750 × 1624 las de
+celular, con `celular = true`). Un sitio sin pantallas muestra `captura` y, encima,
+`captura_flotante`. El `ancla` (minúsculas, números y guiones) es el nombre del bloque: los
+monitores enlazan a él. `cierre` es una línea al final del apartado y admite `**negrita**`.
+**Nunca pongas en una captura datos privados** (usuarios de administración, correos personales):
+tápalos antes de copiarla a `fotos/`.
+
+```toml
+[[secciones]]
+tipo = "vitrina"
+etiqueta = "EmprendeLab"
+dibujo = "navegador"
+titulo = "Fortalecimiento *empresarial*"
+introduccion = "EmprendeLab es el ecosistema empresarial de la universidad."
+cierre = "Además, se desarrollaron retos empresariales con **dos empresas** de la región."
+
+[[secciones.sitios]]
+ancla = "emprendelab-co"
+antetitulo = "Sitio web"
+nombre = "emprendelab.co, renovado"
+texto = "Lo que se hizo, en dos o tres frases."
+enlace = "https://emprendelab.co/"
+boton = "Visitar emprendelab.co"
+cifras = [{ antes = "8", despues = "0", texto = "botones de la portada rotos" }]
+
+[[secciones.sitios.creditos]]
+rol = "Rediseño"
+personas = [{ nombre = "Juan José Sua Gómez", detalle = "monitor", instagram = "suaa_35" }]
+
+[[secciones.sitios.pantallas]]
+nombre = "Ruta de Emprendimiento"
+pestana = "Ruta"
+direccion = "emprendelab.co/ruta-de-emprendimiento"
+antes = "elab-ruta-antes.jpg"
+despues = "elab-ruta-despues.jpg"
+cambio = "Qué cambió, en una frase."
+```
+
+`monitores`: una tarjeta por monitor, con su foto pequeña y redonda (o sus iniciales), su
+programa, su proyecto e Instagram. Todo menos el nombre es opcional: lo que falta no sale. Con
+`ancla`, el proyecto lleva al bloque de la vitrina que tiene ese `ancla` (si no existe, el
+programa avisa). El Instagram se escribe como usuario (`suaa_35`); también sirve pegar el
+enlace del perfil o `@suaa_35`.
+
+```toml
+[[secciones]]
+tipo = "monitores"
+etiqueta = "Monitores"
+titulo = "Monitores de *proyección social*"
+introduccion = "Un reconocimiento especial a nuestros monitores."
+
+[[secciones.monitores]]
+nombre = "Juan José Sua Gómez"
+programa = "Ingeniería de Software"
+foto = "monitor-juan-jose-sua-gomez.jpg"
+proyecto = "Rediseño de emprendelab.co"
+ancla = "emprendelab-co"
+instagram = "suaa_35"
+```
+
 **Las fotos**
 
 - Cópialas en `datos/semestral/2026-2/fotos/`.
@@ -381,7 +445,9 @@ ediciones anteriores.
 |---|---|
 | `edicion.toml, línea N: no es un TOML válido (...)` | Hay un error de escritura en esa línea: casi siempre una comilla sin cerrar o una coma de más. |
 | `Hay errores en edicion.toml:` seguido de `Sección N («...»), campo ...` | Ve a esa sección y corrige el campo que nombra; el mensaje dice qué esperaba. |
-| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen, sistema, docentes, balance` | El `tipo` está mal escrito. Usa uno de los nueve. |
+| `el tipo «...» no existe; usa uno de estos: texto, cifras, proyectos, comparativo, videos, imagen, sistema, docentes, balance, vitrina, monitores` | El `tipo` está mal escrito. Usa uno de los once. |
+| `El monitor «...» lleva a «#...», que no es ningún bloque de una vitrina` | El `ancla` del monitor no coincide con el `ancla` de ningún sitio de la vitrina: corrígelo para que sea idéntico. |
+| `el Instagram debe ser un usuario, como suaa_35` | Escribe solo el usuario: letras, números, puntos y guiones bajos, sin espacios. |
 | `este campo no existe (¿está bien escrito?)` | Ese nombre de campo tiene un error de dedo, o el campo no es de ese tipo de sección. |
 | `vale 101.0 y debe ser como máximo 100.0` | Los valores del comparativo van de 0 a 100. |
 | `el enlace del video debe empezar con https://` | Copia el enlace completo desde el navegador. |

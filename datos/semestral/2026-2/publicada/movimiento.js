@@ -29,7 +29,7 @@
   });
 
   // Fichas que suben, una tras otra.
-  document.querySelectorAll(".proyecto, .docente, .balance__cifra").forEach(function (ficha) {
+  document.querySelectorAll(".proyecto, .docente, .monitor, .balance__cifra").forEach(function (ficha) {
     ficha.classList.add("anima-sube");
     ficha.style.transitionDelay = (posicion(ficha) % 6) * 80 + "ms";
     ver.observe(ficha);

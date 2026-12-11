@@ -117,9 +117,16 @@ def test_parrafos_y_negrita():
 def test_copiar_estaticos(tmp_path):
     copiar_estaticos(tmp_path)
 
-    for nombre in ("estilo.css", "movimiento.js", "riel.js", "logo-humboldt.png"):
+    for nombre in ("estilo.css", "movimiento.js", "riel.js", "vitrina.js", "logo-humboldt.png", "icono-32.png", "icono-180.png"):
         assert (tmp_path / nombre).is_file()
     assert len(list((tmp_path / "fuentes").glob("*.woff2"))) == 5
+
+
+def test_icono_de_la_pestana(carpeta_edicion):
+    html = HTMLParser(renderizar(cargar(carpeta_edicion), Modo.FINAL))
+
+    assert html.css_first('link[rel="icon"]').attributes["href"] == "icono-32.png"
+    assert html.css_first('link[rel="apple-touch-icon"]').attributes["href"] == "icono-180.png"
 
 
 ANCLAS = ["#portada", "#editorial"] + [f"#seccion-{n:02d}" for n in range(1, 7)]
@@ -492,3 +499,151 @@ def test_balance_escapa_el_texto(carpeta_edicion):
     assert "<script>x" not in crudo
     assert "A &amp; B &lt;script&gt;" in crudo
     assert "&lt;b&gt;t&lt;/b&gt;" in crudo
+
+
+# ---------- Apartado «vitrina» (EmprendeLab) ----------
+
+
+def test_vitrina_dibuja_el_carrusel(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    html = HTMLParser(renderizar(edicion_con_vitrina(carpeta_edicion), Modo.FINAL))
+
+    pantallas = html.css(".carrusel .pantalla")
+    assert len(pantallas) == 2
+    assert "activa" in pantallas[0].attributes["class"]
+    assert html.css_first(".marco__url [data-url]").text() == "emprendelab.co"
+    assert html.css_first("[data-cuenta]").text() == "1 / 2"
+    assert html.css_first(".comparador__control").attributes["value"] == "50"
+    assert [b.text() for b in html.css(".carrusel__pestanas button")] == ["Portada", "Celular"]
+    assert html.css_first(".pantalla .celulares") is not None
+    assert html.css_first("article.sitio#sitio-web") is not None
+    assert "sitio--invertido" in html.css_first("article.sitio#nexo-humboldt").attributes["class"]
+
+
+def test_carrusel_de_una_pantalla_sin_controles(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    def una(datos):
+        sitio = datos["secciones"][-1]["sitios"][0]
+        sitio["pantallas"] = sitio["pantallas"][:1]
+
+    html = HTMLParser(renderizar(edicion_con_vitrina(carpeta_edicion, una), Modo.FINAL))
+
+    assert html.css(".carrusel__flecha") == []
+    assert html.css_first(".carrusel__pestanas") is None
+    assert html.css_first("[data-cuenta]") is None
+    assert html.css_first(".carrusel .pantalla.activa") is not None
+
+
+def test_creditos_boton_y_qr(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    html = HTMLParser(renderizar(edicion_con_vitrina(carpeta_edicion), Modo.FINAL))
+
+    assert html.css_first("a.instagram").attributes["href"] == "https://www.instagram.com/suaa_35/"
+    assert "Jaime Andrés Echeverri Guerrero" in html.css_first(".creditos").text()
+    boton = html.css_first("a.sitio__boton")
+    assert boton.attributes["href"] == "https://emprendelab.co/"
+    assert boton.attributes["rel"] == "noopener"
+    assert boton.attributes["target"] == "_blank"
+    papel = html.css_first(".sitio__direccion.solo-impresion")
+    assert papel.css_first("svg") is not None
+    assert "emprendelab.co" in papel.text()
+
+
+def test_cifras_de_antes_y_despues(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    html = HTMLParser(renderizar(edicion_con_vitrina(carpeta_edicion), Modo.FINAL))
+
+    cifras = html.css(".cifra-cambio")
+    assert cifras[0].css_first("s").text() == "8"
+    assert cifras[1].css_first("s") is None
+
+
+def test_sitio_con_capturas_y_su_direccion(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    html = HTMLParser(renderizar(edicion_con_vitrina(carpeta_edicion), Modo.FINAL))
+
+    nexo = html.css_first("article.sitio#nexo-humboldt")
+    assert nexo.css_first("img.sitio__captura").attributes["src"] == "fotos/cap.jpg"
+    assert nexo.css_first("img.sitio__flotante").attributes["src"] == "fotos/flo.jpg"
+    assert nexo.css_first("[data-url]").text() == "nexohumboldt.ai.studio"
+
+
+def test_vitrina_escapa_y_pone_negrita_en_el_cierre(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    def cierre(datos):
+        datos["secciones"][-1]["cierre"] = "Retos con **Lenus** <b>x</b>"
+
+    crudo = renderizar(edicion_con_vitrina(carpeta_edicion, cierre), Modo.FINAL)
+
+    assert "<strong>Lenus</strong>" in crudo
+    assert "&lt;b&gt;x&lt;/b&gt;" in crudo
+
+
+# ---------- Apartado «monitores» ----------
+
+
+def test_monitores_tarjetas(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    html = HTMLParser(renderizar(edicion_con_monitores(carpeta_edicion), Modo.FINAL))
+
+    tarjetas = html.css("#seccion-08 li.monitor")
+    assert [t.css_first(".monitor__nombre").text() for t in tarjetas] == [
+        "Sebastián Ordóñez",
+        "Santiago Rojas Zabala",
+    ]
+    assert tarjetas[0].css_first(".monitor__programa").text() == "Ingeniería de Software"
+    assert tarjetas[0].css_first("img.monitor__foto").attributes["src"] == "fotos/monitor-a.jpg"
+    proyecto = tarjetas[0].css_first("a.monitor__proyecto")
+    assert proyecto.attributes["href"] == "#nexo-humboldt"
+    assert "resalta" in proyecto.attributes["class"]
+    assert "Nexo Humboldt" in proyecto.text()
+
+
+def test_monitor_sin_proyecto_ni_instagram_ni_foto(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    html = HTMLParser(renderizar(edicion_con_monitores(carpeta_edicion), Modo.FINAL))
+
+    santiago = html.css("#seccion-08 li.monitor")[1]
+    assert santiago.css_first(".monitor__proyecto") is None
+    assert santiago.css_first(".monitor__etiqueta") is None
+    assert santiago.css_first("a.instagram") is None
+    assert santiago.css_first(".monitor__iniciales").text(strip=True) == "SZ"
+
+
+def test_monitor_con_instagram_y_proyecto_sin_ancla(carpeta_edicion):
+    from conftest import edicion_con_monitores
+
+    def cambiar(datos):
+        datos["secciones"][-1]["monitores"][1].update(proyecto="Otro proyecto", instagram="@santi.rz")
+
+    html = HTMLParser(renderizar(edicion_con_monitores(carpeta_edicion, cambiar), Modo.FINAL))
+
+    santiago = html.css("#seccion-08 li.monitor")[1]
+    assert santiago.css_first("span.monitor__proyecto").text(strip=True) == "Otro proyecto"
+    assert santiago.css_first("a.instagram").attributes["href"] == "https://www.instagram.com/santi.rz/"
+
+
+def test_carrusel_accesible(carpeta_edicion):
+    from conftest import edicion_con_vitrina
+
+    html = HTMLParser(renderizar(edicion_con_vitrina(carpeta_edicion), Modo.FINAL))
+
+    carrusel = html.css_first(".carrusel")
+    assert carrusel.attributes["role"] == "region"
+    assert "tabindex" not in carrusel.attributes  # lo pone el script, que es el que lo hace útil
+    pantalla = html.css_first(".pantalla")
+    assert pantalla.attributes["role"] == "group"
+    assert pantalla.attributes["aria-label"] == "1 de 2: Portada"
+    assert html.css_first(".comparador__control").attributes["aria-valuetext"] == "Antes 50 %, después 50 %"
+    assert "1 de 2" in html.css_first(".carrusel__cambio").text()
+    cifra = html.css(".cifra-cambio")[0].css_first("b").text()
+    assert "antes 8" in cifra and "ahora 0" in cifra
+    assert "{% if" not in html.html
