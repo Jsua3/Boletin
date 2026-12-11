@@ -106,6 +106,16 @@ def qr(enlace: str, ajustable: bool = False) -> Markup:
     return Markup(codigo.svg_inline(scale=3, dark="#143D68", omitsize=ajustable))
 
 
+def instagram_url(usuario: str) -> str:
+    """El perfil de Instagram de un usuario («suaa_35»)."""
+    return f"https://www.instagram.com/{usuario}/"
+
+
+def direccion(enlace: str) -> str:
+    """Un enlace como se escribe en papel: «https://emprendelab.co/» → «emprendelab.co»."""
+    return enlace.removeprefix("https://").removeprefix("www.").removesuffix("/")
+
+
 _ENTORNO = Environment(
     loader=PackageLoader("boletin_semestral", "plantillas"),
     autoescape=True,
@@ -119,6 +129,8 @@ _ENTORNO.filters.update(
     porcentaje=porcentaje,
     id_youtube=id_youtube,
     qr=qr,
+    instagram_url=instagram_url,
+    direccion=direccion,
 )
 
 

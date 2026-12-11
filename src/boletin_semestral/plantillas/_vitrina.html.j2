@@ -1,0 +1,116 @@
+{# El apartado «vitrina»: trabajos web en marcos de navegador, un bloque por sitio, en zigzag.
+   Un sitio con pantallas lleva un carrusel de antes y después: en pantalla se pasa con flechas,
+   pestañas o teclado y se compara arrastrando la línea; en papel, la primera pantalla sale
+   partida al 50 % y las demás en pares. Un sitio sin pantallas muestra sus capturas.
+   Diseño: docs/superpowers/specs/2026-12-11-emprendelab-y-monitores-design.md #}
+{% from "_partes.html.j2" import instagram %}
+{% set c = s.seccion %}
+{% macro barra(texto, cuenta="") %}
+          <div class="marco__barra" aria-hidden="true">
+            <span class="marco__puntos"><i></i><i></i><i></i></span>
+            <span class="marco__url"><svg viewBox="0 0 10 10" focusable="false"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 0 1 4 0v1.5"/></svg><span data-url>{{ texto }}</span></span>
+{% if cuenta %}
+            <span class="marco__cuenta" data-cuenta>{{ cuenta }}</span>
+{% endif %}
+          </div>
+{%- endmacro %}
+{% if c.introduccion %}
+  <p class="vitrina__intro">{{ c.introduccion }}</p>
+{% endif %}
+{% for sitio in c.sitios %}
+  <article class="sitio{% if loop.index is even %} sitio--invertido{% endif %}" id="{{ sitio.ancla }}">
+    <div class="sitio__medios">
+{% if sitio.pantallas %}
+{% set total = sitio.pantallas | length %}
+{% set primera = sitio.pantallas[0] %}
+      <div class="carrusel" data-carrusel tabindex="0" aria-roledescription="carrusel" aria-label="{{ sitio.nombre }}: antes y después">
+        <div class="marco">
+{{ barra(primera.direccion, ("1 / " ~ total) if total > 1 else "") }}
+          <div class="carrusel__escena">
+{% for p in sitio.pantallas %}
+            <figure class="pantalla{% if p.celular %} pantalla--celular{% endif %}{% if loop.first %} activa{% endif %}" data-direccion="{{ p.direccion }}" data-nombre="{{ p.nombre }}" data-cambio="{{ p.cambio }}">
+{% if p.celular %}
+              <div class="celulares">
+                <figure class="celular"><div class="celular__marco"><img src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes" loading="lazy"></div><figcaption>Antes</figcaption></figure>
+                <figure class="celular celular--despues"><div class="celular__marco"><img src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después" loading="lazy"></div><figcaption>Después</figcaption></figure>
+              </div>
+{% else %}
+              <div class="comparador" data-comparador>
+                <img class="comparador__despues" src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después"{% if not loop.first %} loading="lazy"{% endif %}>
+                <img class="comparador__antes" src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes"{% if not loop.first %} loading="lazy"{% endif %}>
+                <span class="chip chip--antes" aria-hidden="true">Antes</span>
+                <span class="chip chip--despues" aria-hidden="true">Después</span>
+                <span class="comparador__linea" aria-hidden="true"></span>
+                <span class="comparador__perilla" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+                <input class="comparador__control" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: {{ p.nombre }}">
+              </div>
+{% endif %}
+              <figcaption class="pantalla__pie">{{ p.nombre }}</figcaption>
+            </figure>
+{% endfor %}
+{% if total > 1 %}
+            <button class="carrusel__flecha carrusel__flecha--ant" type="button" data-ir="-1" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="carrusel__flecha carrusel__flecha--sig" type="button" data-ir="1" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+{% endif %}
+          </div>
+        </div>
+{% if total > 1 %}
+        <div class="carrusel__pestanas" role="group" aria-label="Pantallas de {{ sitio.nombre }}">
+{% for p in sitio.pantallas %}
+          <button type="button"{% if loop.first %} class="activa" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ p.etiqueta_corta }}</button>
+{% endfor %}
+        </div>
+{% endif %}
+        <p class="carrusel__cambio" aria-live="polite"><strong>{{ primera.nombre }}.</strong> {{ primera.cambio }}</p>
+      </div>
+{% elif sitio.captura %}
+      <div class="sitio__capturas{% if sitio.captura_flotante %} sitio__capturas--flotante{% endif %}">
+        <div class="marco">
+{{ barra(sitio.enlace | direccion if sitio.enlace else sitio.nombre) }}
+          <img class="sitio__captura" src="fotos/{{ sitio.captura }}" alt="{{ sitio.nombre }}" loading="lazy">
+        </div>
+{% if sitio.captura_flotante %}
+        <img class="sitio__flotante" src="fotos/{{ sitio.captura_flotante }}" alt="" loading="lazy">
+{% endif %}
+      </div>
+{% endif %}
+    </div>
+    <div class="sitio__texto">
+{% if sitio.antetitulo %}
+      <p class="sitio__antetitulo">{{ sitio.antetitulo }}</p>
+{% endif %}
+      <h3 class="sitio__nombre">{{ sitio.nombre }}</h3>
+{% if sitio.texto %}
+      <div class="sitio__cuerpo">{{ sitio.texto | parrafos }}</div>
+{% endif %}
+{% if sitio.cifras %}
+      <ul class="cifras-cambio">
+{% for cifra in sitio.cifras %}
+        <li class="cifra-cambio"><b>{% if cifra.antes %}<s>{{ cifra.antes }}</s><em aria-hidden="true">→</em>{% endif %}{{ cifra.despues }}</b><span>{{ cifra.texto }}</span></li>
+{% endfor %}
+      </ul>
+{% endif %}
+{% if sitio.creditos %}
+      <div class="creditos">
+{% for credito in sitio.creditos %}
+        <p class="credito"><small>{{ credito.rol }}</small>
+{% for persona in credito.personas %}
+          <span class="credito__persona"><strong>{{ persona.nombre }}</strong>{% if persona.detalle %}, {{ persona.detalle }}{% endif %}{% if persona.instagram %} {{ instagram(persona.instagram) }}{% endif %}</span>{% if not loop.last %}<span class="credito__sep" aria-hidden="true"> · </span>{% endif %}
+{% endfor %}
+        </p>
+{% endfor %}
+      </div>
+{% endif %}
+{% if sitio.enlace %}
+      <a class="boton sitio__boton solo-pantalla" href="{{ sitio.enlace }}" target="_blank" rel="noopener">{{ sitio.boton or ("Visitar " ~ (sitio.enlace | direccion)) }} <span aria-hidden="true">↗</span></a>
+      <p class="sitio__direccion solo-papel">{{ sitio.enlace | qr(ajustable=True) }}<span>{{ sitio.enlace | direccion }}</span></p>
+{% endif %}
+{% if sitio.nota %}
+      <p class="sitio__nota">{{ sitio.nota }}</p>
+{% endif %}
+    </div>
+  </article>
+{% endfor %}
+{% if c.cierre %}
+  <div class="vitrina__cierre">{{ c.cierre | parrafos }}</div>
+{% endif %}
