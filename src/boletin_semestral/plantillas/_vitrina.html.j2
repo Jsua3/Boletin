@@ -31,13 +31,13 @@
             <figure class="pantalla{% if p.celular %} pantalla--celular{% endif %}{% if loop.first %} activa{% endif %}" data-direccion="{{ p.direccion }}" data-nombre="{{ p.nombre }}" data-cambio="{{ p.cambio }}">
 {% if p.celular %}
               <div class="celulares">
-                <figure class="celular"><div class="celular__marco"><img src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes" loading="lazy"></div><figcaption>Antes</figcaption></figure>
-                <figure class="celular celular--despues"><div class="celular__marco"><img src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después" loading="lazy"></div><figcaption>Después</figcaption></figure>
+                <figure class="celular"><div class="celular__marco"><img src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes"></div><figcaption>Antes</figcaption></figure>
+                <figure class="celular celular--despues"><div class="celular__marco"><img src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después"></div><figcaption>Después</figcaption></figure>
               </div>
 {% else %}
               <div class="comparador" data-comparador>
-                <img class="comparador__despues" src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después"{% if not loop.first %} loading="lazy"{% endif %}>
-                <img class="comparador__antes" src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes"{% if not loop.first %} loading="lazy"{% endif %}>
+                <img class="comparador__despues" src="fotos/{{ p.despues }}" alt="{{ p.nombre }}, después"{% if not loop.first %}{% endif %}>
+                <img class="comparador__antes" src="fotos/{{ p.antes }}" alt="{{ p.nombre }}, antes"{% if not loop.first %}{% endif %}>
                 <span class="chip chip--antes" aria-hidden="true">Antes</span>
                 <span class="chip chip--despues" aria-hidden="true">Después</span>
                 <span class="comparador__linea" aria-hidden="true"></span>
@@ -67,10 +67,10 @@
       <div class="sitio__capturas{% if sitio.captura_flotante %} sitio__capturas--flotante{% endif %}">
         <div class="marco">
 {{ barra(sitio.enlace | direccion if sitio.enlace else sitio.nombre) }}
-          <img class="sitio__captura" src="fotos/{{ sitio.captura }}" alt="{{ sitio.nombre }}" loading="lazy">
+          <img class="sitio__captura" src="fotos/{{ sitio.captura }}" alt="{{ sitio.nombre }}">
         </div>
 {% if sitio.captura_flotante %}
-        <img class="sitio__flotante" src="fotos/{{ sitio.captura_flotante }}" alt="" loading="lazy">
+        <img class="sitio__flotante" src="fotos/{{ sitio.captura_flotante }}" alt="">
 {% endif %}
       </div>
 {% endif %}

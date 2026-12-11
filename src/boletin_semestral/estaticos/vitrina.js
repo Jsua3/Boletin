@@ -48,6 +48,15 @@
         b.classList.toggle("activa", k === actual);
         b.setAttribute("aria-pressed", k === actual ? "true" : "false");
       });
+      // En el celular las pestañas se desplazan de lado: la activa queda centrada a la vista.
+      var activa = pestanas[actual];
+      if (activa && activa.parentElement.scrollWidth > activa.parentElement.clientWidth) {
+        var fila = activa.parentElement;
+        fila.scrollTo({
+          left: activa.offsetLeft - (fila.clientWidth - activa.offsetWidth) / 2,
+          behavior: quieto ? "auto" : "smooth",
+        });
+      }
       var pantalla = pantallas[actual];
       if (url) url.textContent = pantalla.dataset.direccion;
       if (cuenta) cuenta.textContent = actual + 1 + " / " + pantallas.length;

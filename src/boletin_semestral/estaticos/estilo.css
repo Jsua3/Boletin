@@ -1150,7 +1150,7 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
 .carrusel__flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .carrusel__flecha--ant { left: 12px; }
 .carrusel__flecha--sig { right: 12px; }
-.carrusel__pestanas { display: none; gap: 6px; margin-top: 14px; }
+.carrusel__pestanas { position: relative; display: none; gap: 6px; margin-top: 14px; }
 .con-vitrina .carrusel__pestanas { display: flex; flex-wrap: wrap; }
 .carrusel__pestanas button {
   flex: none; padding: 5px 11px; border: 1.5px solid var(--linea); border-radius: 999px;
@@ -1248,7 +1248,9 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
 }
 
 @media print {
-  .pagina.seccion.seccion--vitrina { break-inside: auto; }
+  .pagina.seccion.seccion--vitrina { break-inside: auto; break-before: page; }
+  .pagina.seccion + .pagina.seccion.seccion--vitrina { break-before: page; margin-top: 0; }
+  .vitrina__intro { break-after: avoid; }
   .seccion--vitrina > .encabezado { break-after: avoid; }
   .vitrina__intro { margin-bottom: 16px; font-size: .92rem; }
   .sitio + .sitio { margin-top: 24px; }
@@ -1257,6 +1259,7 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   .comparador__control, .comparador__perilla { display: none !important; }
   .comparador { --corte: 50% !important; animation: none !important; }
   .sitio__nombre { font-size: 1.2rem; }
+  .sitio__cuerpo { font-size: .9rem; }
   .sitio__cuerpo p { margin-bottom: 8px; }
   .cifras-cambio { gap: 8px 14px; margin: 10px 0 12px; }
   .cifra-cambio b { font-size: 1.35rem; }
@@ -1271,17 +1274,17 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   .sitio__direccion svg { flex: none; width: 21mm; height: 21mm; }
   .sitio__nota { font-size: .62rem; }
 
-  /* Sitio con carrusel: la primera pantalla, partida al 50 %, junto al texto; las demás, en
-     pares debajo (las de computador ocupan dos columnas y las de celular, una). */
+  /* Sitio con carrusel: la primera pantalla, partida al 50 %, junto al texto; las demás, de a
+     tres pares por fila (las de computador ocupan dos de seis columnas y las de celular, una). */
   .sitio:has(.carrusel) {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: row dense;
     gap: 14px 14px; align-items: start;
   }
   .sitio:has(.carrusel) :is(.sitio__medios, .carrusel, .marco, .carrusel__escena) { display: contents; }
   .sitio:has(.carrusel) .marco__barra { display: none; }
-  .sitio:has(.carrusel) .sitio__texto { grid-column: 3 / -1; grid-row: 1; break-inside: avoid; }
+  .sitio:has(.carrusel) .sitio__texto { grid-column: 4 / -1; grid-row: 1; break-inside: avoid; }
   .pantalla { break-inside: avoid; grid-column: span 2; }
-  .pantalla:first-child { grid-column: 1 / span 2; grid-row: 1; }
+  .pantalla:first-child { grid-column: 1 / span 3; grid-row: 1; }
   .pantalla:first-child .comparador { border: 1px solid var(--linea); border-radius: 8px; }
   .pantalla--celular { grid-column: span 1; }
   .pantalla:not(:first-child) .comparador { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; aspect-ratio: auto; overflow: visible; }
@@ -1296,7 +1299,7 @@ figcaption { margin-top: .35rem; font-size: .78rem; color: var(--texto-suave); }
   .pantalla:first-child .pantalla__pie { display: none; }
   .celulares { gap: 6px; }
   .celular { gap: 3px; }
-  .celular__marco { height: 40mm; border-width: 3px; border-radius: 9px; }
+  .celular__marco { height: 31mm; border-width: 3px; border-radius: 8px; }
   .celular__marco::before { display: none; }
   .celular figcaption { padding: 2px 6px; font-size: .5rem; }
 

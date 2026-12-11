@@ -1076,3 +1076,42 @@ def test_fotos_de_monitores_pequenas_en_computador(navegador, carpeta_edicion, t
     assert foto["ancho"] <= 120 and abs(foto["ancho"] - foto["alto"]) < 1
     columnas = pagina.evaluate("getComputedStyle(document.querySelector('.monitores')).gridTemplateColumns")
     assert len(columnas.split()) == 3
+
+
+def test_al_imprimir_cargan_todas_las_imagenes_de_la_vitrina(navegador, carpeta_edicion, tmp_path):
+    # Como lo imprime pdf.generar_pdf: al ancho útil de la hoja, sin desplazarse hasta la vitrina.
+    pagina, _ = _abrir(navegador, _web_vitrina(carpeta_edicion, tmp_path), pdf._ANCHO_UTIL_PX, 1000)
+    pagina.emulate_media(media="print")
+
+    sin_cargar = pagina.evaluate(
+        "[...document.querySelectorAll('.seccion--vitrina img')]"
+        ".filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src'))"
+    )
+    assert sin_cargar == []
+
+
+def test_la_vitrina_empieza_hoja_nueva_al_imprimir(navegador, carpeta_edicion, tmp_path):
+    pagina, _ = _abrir(navegador, _web_vitrina(carpeta_edicion, tmp_path), pdf._ANCHO_UTIL_PX, 1000)
+    pagina.emulate_media(media="print")
+
+    assert pagina.evaluate("getComputedStyle(document.querySelector('.seccion--vitrina')).breakBefore") == "page"
+
+
+def test_en_celular_la_pestana_activa_queda_a_la_vista(navegador, carpeta_edicion, tmp_path):
+    from conftest import edicion_con_vitrina
+
+    def ocho(datos):
+        sitio = datos["secciones"][-1]["sitios"][0]
+        base = sitio["pantallas"][0]
+        sitio["pantallas"] = [dict(base, nombre=f"Pantalla {n}", pestana=f"Pestaña {n}") for n in range(1, 9)]
+
+    web = escribir_edicion(edicion_con_vitrina(carpeta_edicion, ocho), carpeta_edicion, tmp_path / "web")
+    pagina, _ = _abrir(navegador, web, 390, 844, ancla="#seccion-07", reduced_motion="reduce")
+
+    pagina.click(".carrusel__pestanas button >> nth=0")
+    for _ in range(6):
+        pagina.click(".carrusel__flecha[data-ir='1']")
+
+    fila = _caja(pagina, ".carrusel__pestanas")
+    activa = _caja(pagina, ".carrusel__pestanas button.activa")
+    assert fila["x"] - 1 <= activa["x"] and activa["derecha"] <= fila["derecha"] + 1
