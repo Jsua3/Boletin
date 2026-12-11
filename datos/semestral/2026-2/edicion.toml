@@ -265,16 +265,11 @@ cierre = "Además, se desarrollaron retos empresariales con **Lenus Capital Part
 ancla = "emprendelab-co"
 antetitulo = "Sitio web"
 nombre = "emprendelab.co, renovado"
-texto = "Más de la mitad de las páginas estaban vacías, los botones de la portada llevaban a un sitio de pruebas y muchos títulos casi no se leían. En cuatro semanas el sitio se rehízo con la identidad de la universidad."
+# Sin texto ni cifras: el 11 de diciembre Juan José pidió no dar tanto detalle. Quedan el carrusel,
+# los créditos (quién lo hizo y quién lo acompañó) y el botón al sitio.
 enlace = "https://emprendelab.co/"
 boton = "Visitar emprendelab.co"
 nota = "Capturas: antes, 9 de noviembre de 2026; después, noviembre y diciembre de 2026."
-cifras = [
-  { antes = "8", despues = "0", texto = "botones de la portada rotos" },
-  { antes = "185", despues = "36", texto = "palabras en el bloque de texto más largo" },
-  { despues = "11 de 12", texto = "páginas con contenido reorganizadas" },
-  { despues = "28", texto = "páginas revisadas en computador y celular" },
-]
 
 [[secciones.sitios.creditos]]
 rol = "Rediseño"
@@ -302,7 +297,7 @@ pestana = "Ruta"
 direccion = "emprendelab.co/ruta-de-emprendimiento"
 antes = "elab-ruta-antes.jpg"
 despues = "elab-ruta-despues.jpg"
-cambio = "Los bloques de hasta 185 palabras se volvieron módulos cortos: hoy ninguno pasa de 36."
+cambio = "Los bloques largos de texto se volvieron módulos cortos."
 
 [[secciones.sitios.pantallas]]
 nombre = "Nosotros"
@@ -331,7 +326,7 @@ nombre = "Pie de página"
 direccion = "emprendelab.co"
 antes = "elab-pie-antes.jpg"
 despues = "elab-pie-despues.jpg"
-cambio = "Antes no decía de quién era el sitio; ahora lleva el logo de la universidad, la Cámara de Comercio y la línea del Ministerio, en las 28 páginas."
+cambio = "Antes no decía de quién era el sitio; ahora lleva el logo de la universidad, la Cámara de Comercio y la línea del Ministerio, en todas las páginas."
 
 [[secciones.sitios.pantallas]]
 nombre = "Ruta de Emprendimiento en el celular"
