@@ -1110,6 +1110,43 @@ def test_fotos_de_monitores_pequenas_en_computador(navegador, carpeta_edicion, t
     assert len(columnas.split()) == 3
 
 
+def _web_proyecto_sin_enlace(carpeta_edicion, tmp_path) -> Path:
+    """Como en el Vol. 8: Santiago con un proyecto que no es un bloque del boletín."""
+    from conftest import edicion_con_monitores
+
+    def sin_enlace(datos):
+        datos["secciones"][-1]["monitores"][1]["proyecto"] = "Renovación de puntos ecológicos"
+
+    return escribir_edicion(
+        edicion_con_monitores(carpeta_edicion, sin_enlace), carpeta_edicion, tmp_path / "web"
+    )
+
+
+def test_en_el_pdf_el_proyecto_sin_enlace_no_lleva_borde(navegador, carpeta_edicion, tmp_path):
+    """Al imprimir, los proyectos son texto azul; el que no lleva enlace perdía el relleno pero no
+    el borde, que quedaba pegado a las letras."""
+    web = _web_proyecto_sin_enlace(carpeta_edicion, tmp_path)
+    pagina, _ = _abrir(navegador, web, pdf._ANCHO_UTIL_PX, 1000)
+    pagina.emulate_media(media="print")
+
+    borde = "getComputedStyle(document.querySelector('span.monitor__proyecto')).borderTopWidth"
+    assert pagina.evaluate(borde) == "0px"
+
+
+def test_un_proyecto_largo_se_parte_en_lineas_parejas(navegador, carpeta_edicion, tmp_path):
+    """A 720 px, con tres tarjetas por fila, «Renovación de puntos ecológicos» no cabe en una
+    línea: las dos quedan parejas en vez de dejar «ecológicos» sola."""
+    web = _web_proyecto_sin_enlace(carpeta_edicion, tmp_path)
+    pagina, _ = _abrir(navegador, web, 720, 900, ancla="#seccion-08")
+
+    anchos = pagina.evaluate(
+        "(() => { const r = document.createRange();"
+        " r.selectNodeContents(document.querySelector('span.monitor__proyecto'));"
+        " return [...r.getClientRects()].map(c => c.width); })()"
+    )
+    assert len(anchos) >= 2 and min(anchos) / max(anchos) >= 0.6
+
+
 def test_al_imprimir_cargan_todas_las_imagenes_de_la_vitrina(navegador, carpeta_edicion, tmp_path):
     # Como lo imprime pdf.generar_pdf: al ancho útil de la hoja, sin desplazarse hasta la vitrina.
     pagina, _ = _abrir(navegador, _web_vitrina(carpeta_edicion, tmp_path), pdf._ANCHO_UTIL_PX, 1000)
@@ -1130,6 +1167,22 @@ def test_la_vitrina_empieza_hoja_nueva_al_imprimir(navegador, carpeta_edicion, t
         pagina.evaluate("getComputedStyle(document.querySelector('.seccion--vitrina')).breakBefore")
         == "page"
     )
+
+
+def test_al_imprimir_las_tildes_del_antetitulo_no_pasan_a_la_hoja_anterior(
+    navegador, carpeta_edicion, tmp_path
+):
+    """Con `line-height: 1`, la tilde de «DIAGNÓSTICO» sobresalía de su línea y, como el bloque
+    abría hoja, Chromium la pintaba al pie de la anterior. Al imprimir, el texto cabe en su caja."""
+    pagina, _ = _abrir(navegador, _web_vitrina(carpeta_edicion, tmp_path), pdf._ANCHO_UTIL_PX, 1000)
+    pagina.emulate_media(media="print")
+
+    sobresale = pagina.evaluate(
+        "[...document.querySelectorAll('.sitio__antetitulo')].map(e => {"
+        " const r = document.createRange(); r.selectNodeContents(e);"
+        " return e.getBoundingClientRect().top - r.getBoundingClientRect().top; })"
+    )
+    assert sobresale and max(sobresale) <= 0
 
 
 def test_en_celular_la_pestana_activa_queda_a_la_vista(navegador, carpeta_edicion, tmp_path):
